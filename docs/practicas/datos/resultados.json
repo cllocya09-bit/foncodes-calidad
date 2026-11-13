@@ -1,11 +1,11 @@
 {
  "totales": {
-  "total": 46,
-  "aprobado": 44,
+  "total": 47,
+  "aprobado": 45,
   "fallido": 0,
   "bloqueado": 0,
   "no_ejecutado": 2,
-  "ejecutados": 44,
+  "ejecutados": 45,
   "pct_ejec": 95.7,
   "pct_aprob": 100.0
  },
@@ -334,6 +334,14 @@
    "id": "CP-062",
    "estado": "Aprobado",
    "ok": 7,
+   "fail": 0,
+   "skip": 0,
+   "nota": ""
+  },
+  {
+   "id": "CP-072",
+   "estado": "Aprobado",
+   "ok": 5,
    "fail": 0,
    "skip": 0,
    "nota": ""

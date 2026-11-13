@@ -42,6 +42,7 @@ async function main() {
 
     // ---------- Portal público ----------
     await page.goto(BASE);
+    await page.waitForTimeout(2500); // deja terminar la animación de las cifras del inicio
     await foto(page, 'portal-01-inicio');
     await page.locator('#proyectos').scrollIntoViewIfNeeded();
     await page.locator('#proyectos').getByRole('button', { name: /^Cusco/ }).first().click();

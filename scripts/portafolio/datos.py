@@ -156,6 +156,9 @@ CRITERIOS = [
     ('CA-13.3', 'HU-13', 'Filtro de obras por departamento', 'Mapa de obras visible.',
      'Dado el mapa de obras\nCuando selecciono el departamento "Cusco"\nEntonces el directorio muestra solo las obras de Cusco',
      'El filtro combina criterios con AND.', 'RN-34 Filtros combinados por intersección.'),
+    ('CA-13.4', 'HU-13', 'Cifras animadas del inicio', 'Portal público abierto.',
+     'Dado el portal público\nCuando se animan las cifras del inicio (familias, núcleos, inversión, yachachiqs)\nEntonces suben desde 0 hasta su valor final y nunca muestran valores negativos',
+     'Las cifras se ven correctas durante y después de la animación.', 'RN-37 Los contadores nunca son negativos y terminan en el valor exacto.'),
     ('CA-14.1', 'HU-14', 'Validación y ticket', 'Mesa de partes abierta.',
      'Dado la mesa de partes\nCuando ingreso DNI/RUC, correo y celular válidos y una descripción de al menos 15 caracteres\nEntonces recibo un ticket con formato FONCODES-AAAA-T-NNNNN',
      'El ticket es único.', 'RN-35 RUC con dígito verificador; celular de 9 dígitos que empieza con 9.'),
@@ -320,6 +323,10 @@ CASOS = [
     dict(id='CP-062', nombre='Filtrar las obras por departamento y criterios combinados', modulo='M8', hu='HU-13', ca='CA-13.3', tipo='Funcional', suite='S08 Portal público', prioridad='Media',
          pre='Mapa visible.', datos='Departamento Cusco; programa Haku Wiñay', pasos='1. Elegir Cusco.', esperado='Solo obras de Cusco; AND entre criterios.',
          auto=[A('playwright', 'portal', r'el mapa filtra'), A('cucumber-js', '', r'El mapa filtra'), A('vitest', 'projects.test', r'^filterProjects '), A('vitest', 'suite.test', r'CP-FUNC-01')]),
+    dict(id='CP-072', nombre='Los contadores animados del inicio nunca muestran números negativos', modulo='M8', hu='HU-13', ca='CA-13.4', tipo='Funcional', suite='S08 Portal público', prioridad='Media',
+         pre='Portal abierto.', datos='Marcas de tiempo anteriores o decrecientes durante la animación; valores 382450, 1845 y 1245,8 con prefijo y sufijo',
+         pasos='1. Abrir el inicio.\n2. Observar las cuatro cifras mientras se animan.', esperado='Suben de 0 al valor final con el formato del idioma; nunca son negativas.',
+         auto=[A('vitest', 'Reveal', r'')]),
     dict(id='CP-063', nombre='Mesa de partes: validación en vivo y ticket único', modulo='M8', hu='HU-14', ca='CA-14.1', tipo='Funcional', suite='S08 Portal público', prioridad='Media',
          pre='Mesa de partes abierta.', datos='DNI 45812903; RUC 20100070970; correo; celular 984512301', pasos='1. Completar el formulario.\n2. Generar el expediente.', esperado='Ticket FONCODES-AAAA-T-NNNNN único.',
          auto=[A('playwright', 'portal', r'Mesa de partes valida'), A('vitest', 'validators.test', r'validateRuc|validateDniOrRuc|correo y celular'), A('vitest', 'projects.test', r'generateTicketCode'), A('vitest', 'suite.test', r'CP-FORM-01|CP-VAL-02')]),
@@ -384,6 +391,10 @@ DEFECTOS = [
          descripcion='"vite preview" hereda server.proxy por defecto. Con la API encendida, las pruebas E2E, BDD y Selenium habrían escrito en MySQL.',
          pasos='1. Compilar y ejecutar vite preview.\n2. Pedir /api/health.\n3. Ejecutar Lighthouse sobre el sistema de gestión.', esperado='/api no se reenvía (200 con HTML, modo local).', obtenido='502 Bad Gateway (el reenvío al puerto 3100); Lighthouse: buenas prácticas 96.',
          detectado_por='Lighthouse (error en consola) y revisión de la causa en la Práctica 10', cp=['CP-046', 'CP-045'], evidencia='vite.config.ts (preview.proxy = {}); prueba viteConfig.test.ts; Lighthouse buenas prácticas 96 → 100', estado='Corregido'),
+    dict(id='DEF-15', titulo='Los contadores animados de la portada mostraban números negativos', modulo='M8', tipo='Funcional', severidad='Alta', prioridad='Alta',
+         descripcion='El progreso de la animación se calculaba con performance.now(), pero la marca de tiempo que recibe requestAnimationFrame puede ser anterior; el progreso salía negativo y la cifra también.',
+         pasos='1. Abrir el portal.\n2. Mirar las cuatro cifras del inicio durante la animación (o en una captura de pantalla).', esperado='Cada cifra sube de 0 a su valor final.', obtenido='Se veían "-5,683", "-27", "S/ -18.5 M" y "-61".',
+         detectado_por='Revisión visual de las capturas de evidencia de la Práctica 6 (las pruebas automáticas no lo detectaban)', cp=['CP-072'], evidencia='src/components/Reveal.tsx; Reveal.test.tsx: 2 de 5 pruebas fallan con el código anterior y pasan con la corrección', estado='Corregido'),
 ]
 
 # ---------------------------------------------------------------------------------------------- Riesgos pendientes

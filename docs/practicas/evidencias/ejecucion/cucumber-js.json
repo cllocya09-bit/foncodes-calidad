@@ -12,7 +12,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 728360700
+              "duration": 584668399
             },
             "keyword": "Before",
             "hidden": true
@@ -20,7 +20,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 705067300
+              "duration": 977789000
             },
             "arguments": [],
             "keyword": "Dado ",
@@ -33,7 +33,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 623970499
+              "duration": 683175699
             },
             "arguments": [],
             "keyword": "Cuando ",
@@ -46,7 +46,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 10798299
+              "duration": 10652299
             },
             "arguments": [],
             "keyword": "Entonces ",
@@ -59,7 +59,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 42953400
+              "duration": 37801200
             },
             "keyword": "After",
             "hidden": true
@@ -83,7 +83,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 496527099
+              "duration": 477661000
             },
             "keyword": "Before",
             "hidden": true
@@ -91,7 +91,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 605491999
+              "duration": 651450999
             },
             "arguments": [],
             "keyword": "Dado ",
@@ -104,7 +104,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 344504300
+              "duration": 344524300
             },
             "arguments": [],
             "keyword": "Cuando ",
@@ -117,7 +117,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 9342300
+              "duration": 8143500
             },
             "arguments": [],
             "keyword": "Entonces ",
@@ -130,7 +130,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 31417900
+              "duration": 39315399
             },
             "keyword": "After",
             "hidden": true
@@ -154,7 +154,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 467046899
+              "duration": 462981400
             },
             "keyword": "Before",
             "hidden": true
@@ -162,7 +162,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 617076800
+              "duration": 558733800
             },
             "arguments": [],
             "keyword": "Dado ",
@@ -175,7 +175,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 155384600
+              "duration": 272965999
             },
             "arguments": [],
             "keyword": "Cuando ",
@@ -188,7 +188,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 8917999
+              "duration": 6454200
             },
             "arguments": [],
             "keyword": "Entonces ",
@@ -201,7 +201,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 30835399
+              "duration": 36222299
             },
             "keyword": "After",
             "hidden": true
@@ -225,7 +225,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 448932200
+              "duration": 472525599
             },
             "keyword": "Before",
             "hidden": true
@@ -233,7 +233,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 653336199
+              "duration": 626028800
             },
             "arguments": [],
             "keyword": "Dado ",
@@ -246,7 +246,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 362630400
+              "duration": 355010900
             },
             "arguments": [],
             "keyword": "Cuando ",
@@ -259,7 +259,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 7448199
+              "duration": 7121000
             },
             "arguments": [],
             "keyword": "Entonces ",
@@ -272,7 +272,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 41774300
+              "duration": 42158600
             },
             "keyword": "After",
             "hidden": true
@@ -307,7 +307,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 436596200
+              "duration": 458295100
             },
             "keyword": "Before",
             "hidden": true
@@ -315,7 +315,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 654089599
+              "duration": 676942699
             },
             "arguments": [],
             "keyword": "Dado ",
@@ -328,7 +328,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 5237100
+              "duration": 6601099
             },
             "arguments": [],
             "keyword": "Entonces ",
@@ -341,7 +341,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 6508000
+              "duration": 6892600
             },
             "arguments": [],
             "keyword": "Y ",
@@ -354,7 +354,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 31138599
+              "duration": 32322899
             },
             "keyword": "After",
             "hidden": true
@@ -378,7 +378,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 443495600
+              "duration": 465516199
             },
             "keyword": "Before",
             "hidden": true
@@ -386,7 +386,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 660645999
+              "duration": 645088599
             },
             "arguments": [],
             "keyword": "Dado ",
@@ -399,7 +399,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 318378300
+              "duration": 335498299
             },
             "arguments": [],
             "keyword": "Cuando ",
@@ -412,7 +412,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 9375599
+              "duration": 11719900
             },
             "arguments": [],
             "keyword": "Entonces ",
@@ -425,7 +425,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 30647899
+              "duration": 35387800
             },
             "keyword": "After",
             "hidden": true
@@ -449,7 +449,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 430756900
+              "duration": 478745099
             },
             "keyword": "Before",
             "hidden": true
@@ -457,7 +457,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 650144599
+              "duration": 654997200
             },
             "arguments": [],
             "keyword": "Dado ",
@@ -470,7 +470,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 285016100
+              "duration": 307842599
             },
             "arguments": [],
             "keyword": "Cuando ",
@@ -483,7 +483,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 7263899
+              "duration": 7450899
             },
             "arguments": [],
             "keyword": "Entonces ",
@@ -496,7 +496,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 31543400
+              "duration": 33316000
             },
             "keyword": "After",
             "hidden": true
@@ -524,7 +524,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 456638599
+              "duration": 480209300
             },
             "keyword": "Before",
             "hidden": true
@@ -532,7 +532,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 661298399
+              "duration": 650867800
             },
             "arguments": [],
             "keyword": "Dado ",
@@ -545,7 +545,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 154306499
+              "duration": 131750099
             },
             "arguments": [],
             "keyword": "Cuando ",
@@ -558,7 +558,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 33662299
+              "duration": 30606800
             },
             "arguments": [],
             "keyword": "Y ",
@@ -571,7 +571,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 292616700
+              "duration": 273408899
             },
             "arguments": [],
             "keyword": "Entonces ",
@@ -584,7 +584,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 32343899
+              "duration": 32804000
             },
             "keyword": "After",
             "hidden": true
@@ -608,7 +608,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 694550699
+              "duration": 492276600
             },
             "keyword": "Before",
             "hidden": true
@@ -616,7 +616,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 658232299
+              "duration": 690573400
             },
             "arguments": [],
             "keyword": "Dado ",
@@ -629,7 +629,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 224296399
+              "duration": 204025000
             },
             "arguments": [],
             "keyword": "Cuando ",
@@ -642,7 +642,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 1937000
+              "duration": 1521899
             },
             "arguments": [],
             "keyword": "Entonces ",
@@ -655,7 +655,7 @@
           {
             "result": {
               "status": "passed",
-              "duration": 53905399
+              "duration": 56445500
             },
             "keyword": "After",
             "hidden": true

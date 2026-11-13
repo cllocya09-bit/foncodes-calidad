@@ -9,11 +9,11 @@ La práctica permite "una plantilla estructurada equivalente" siempre que conten
 | Hoja | Contenido |
 |---|---|
 | Resumen | Totales: casos, ejecutados, aprobados, fallidos, no ejecutados, % de ejecución, defectos |
-| Casos de prueba | **46 casos** con todos los campos solicitados y su estado |
+| Casos de prueba | **47 casos** con todos los campos solicitados y su estado |
 | Pruebas automatizadas | Cada prueba automatizada asociada a su caso, con su estado real |
 | Trazabilidad | RQ → HU → CA → CP → Defectos |
-| Historias y criterios | 14 historias y 37 criterios en formato Gherkin |
-| Defectos | 14 defectos con todos sus campos |
+| Historias y criterios | 14 historias y 38 criterios en formato Gherkin |
+| Defectos | 15 defectos con todos sus campos |
 | Riesgos pendientes | Riesgos y acciones recomendadas |
 
 ### Campos registrados en cada caso
@@ -57,7 +57,7 @@ El estado de cada caso **no se escribe a mano**: lo calcula el script `scripts/p
 | S05 Evidencias | CP-030, CP-031 | M5 |
 | S06 Reportes | CP-035 a CP-037 | M6 |
 | S07 API y base de datos | CP-040 a CP-046 | M7 |
-| S08 Portal público | CP-060 a CP-064 | M8 |
+| S08 Portal público | CP-060 a CP-064, CP-072 | M8 |
 | S09 Accesibilidad y transversales | CP-050 a CP-055, CP-070, CP-071 | M9 |
 | S10 Flujo principal (Selenium) | CP-065 | M1 |
 
@@ -67,7 +67,7 @@ El estado de cada caso **no se escribe a mano**: lo calcula el script `scripts/p
 
 | Tipo | Casos |
 |---|---|
-| Funcional | 20 |
+| Funcional | 21 |
 | Valores límite | 7 |
 | Accesibilidad | 6 |
 | Aceptación | 5 |
@@ -81,7 +81,7 @@ El estado de cada caso **no se escribe a mano**: lo calcula el script `scripts/p
 | Prioridad | Casos |
 |---|---|
 | Alta | 24 |
-| Media | 20 |
+| Media | 21 |
 | Baja | 2 |
 
 **Por módulo**
@@ -95,7 +95,7 @@ El estado de cada caso **no se escribe a mano**: lo calcula el script `scripts/p
 | M5 Evidencias e historial | 2 |
 | M6 Reportes e indicadores | 3 |
 | M7 Persistencia (API y MySQL) | 7 |
-| M8 Portal público | 5 |
+| M8 Portal público | 6 |
 | M9 Accesibilidad y calidad transversal | 8 |
 
 **Por suite**
@@ -109,7 +109,7 @@ El estado de cada caso **no se escribe a mano**: lo calcula el script `scripts/p
 | S05 Evidencias | 2 |
 | S06 Reportes | 3 |
 | S07 API y base de datos | 7 |
-| S08 Portal público | 5 |
+| S08 Portal público | 6 |
 | S09 Accesibilidad | 8 |
 | S10 Flujo principal (Selenium) | 1 |
 
@@ -160,6 +160,7 @@ Resumen (la tabla completa con todos los campos está en el libro de Excel):
 | CP-060 | S08 Portal público | Consultar un beneficiario con DNI válido | HU-13 | CA-13.1 | Aceptación | Alta |
 | CP-061 | S08 Portal público | Validar el DNI (7, 8 y 9 dígitos, letras, vacío) | HU-13 | CA-13.2 | Valores límite | Alta |
 | CP-062 | S08 Portal público | Filtrar las obras por departamento y criterios combinados | HU-13 | CA-13.3 | Funcional | Media |
+| CP-072 | S08 Portal público | Los contadores animados del inicio nunca muestran números negativos | HU-13 | CA-13.4 | Funcional | Media |
 | CP-063 | S08 Portal público | Mesa de partes: validación en vivo y ticket único | HU-14 | CA-14.1 | Funcional | Media |
 | CP-064 | S08 Portal público | El texto con HTML malicioso se muestra como texto | HU-14 | CA-14.2 | Seguridad | Alta |
 | CP-065 | S10 Flujo principal (Selenium) | Flujo principal completo con Selenium WebDriver (registrar y dar seguimiento) | HU-01 | CA-01.1 | Funcional | Alta |
@@ -787,6 +788,20 @@ Resumen (la tabla completa con todos los campos está en el libro de Excel):
 | Datos de prueba | Departamento Cusco; programa Haku Wiñay |
 | Pasos de ejecución | 1. Elegir Cusco. |
 | Resultado esperado | Solo obras de Cusco; AND entre criterios. |
+
+**CP-072 — Los contadores animados del inicio nunca muestran números negativos**
+
+| Campo | Valor |
+|---|---|
+| Módulo | M8 Portal público |
+| Historia de usuario | HU-13 |
+| Criterio de aceptación | CA-13.4 |
+| Tipo de prueba | Funcional |
+| Prioridad | Media |
+| Precondiciones | Portal abierto. |
+| Datos de prueba | Marcas de tiempo anteriores o decrecientes durante la animación; valores 382450, 1845 y 1245,8 con prefijo y sufijo |
+| Pasos de ejecución | 1. Abrir el inicio.<br>2. Observar las cuatro cifras mientras se animan. |
+| Resultado esperado | Suben de 0 al valor final con el formato del idioma; nunca son negativas. |
 
 **CP-063 — Mesa de partes: validación en vivo y ticket único**
 

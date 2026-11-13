@@ -40,7 +40,7 @@
     }
   ],
   "statistics": {
-    "detectionDate": "2026-11-13T00:39:50.113Z",
+    "detectionDate": "2026-11-13T01:01:46.421Z",
     "formats": {
       "css": {
         "clones": 0,
@@ -58,13 +58,13 @@
         "clones": 1,
         "duplicatedLines": 11,
         "duplicatedTokens": 95,
-        "lines": 5392,
+        "lines": 5395,
         "newClones": 0,
         "newDuplicatedLines": 0,
-        "percentage": 0.2040059347181009,
-        "percentageTokens": 0.24811951525282072,
+        "percentage": 0.20389249304911955,
+        "percentageTokens": 0.248015873015873,
         "sources": 34,
-        "tokens": 38288
+        "tokens": 38304
       },
       "typescript": {
         "clones": 0,
@@ -83,13 +83,13 @@
       "clones": 1,
       "duplicatedLines": 11,
       "duplicatedTokens": 95,
-      "lines": 7946,
+      "lines": 7949,
       "newClones": 0,
       "newDuplicatedLines": 0,
-      "percentage": 0.13843443241882708,
-      "percentageTokens": 0.1607825880919338,
+      "percentage": 0.13838218643854572,
+      "percentageTokens": 0.1607390612838821,
       "sources": 59,
-      "tokens": 59086
+      "tokens": 59102
     }
   }
 }

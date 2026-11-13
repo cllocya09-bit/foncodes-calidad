@@ -44,10 +44,13 @@ export const CountUp: React.FC<CountUpProps> = ({ value, decimals = 0, prefix = 
       return;
     }
     let frame = 0;
-    const start = performance.now();
+    // La marca de tiempo del primer cuadro es la referencia. Antes se usaba performance.now(), y como la marca
+    // que recibe requestAnimationFrame puede ser anterior, el progreso salía negativo y el número también (DEF-15).
+    let start: number | undefined;
     const tick = (now: number) => {
-      const t = Math.min(1, (now - start) / duration);
-      setN(value * (1 - Math.pow(1 - t, 3)));
+      start ??= now;
+      const t = Math.min(1, Math.max(0, (now - start) / duration));
+      setN(Math.max(0, value * (1 - Math.pow(1 - t, 3))));
       if (t < 1) frame = requestAnimationFrame(tick);
     };
     frame = requestAnimationFrame(tick);

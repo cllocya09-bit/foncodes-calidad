@@ -230,11 +230,11 @@
    202
   ]
  ],
- "total_lineas": 7804,
+ "total_lineas": 7807,
  "duplicacion": {
   "clones": 1,
   "lineas_duplicadas": 11,
-  "lineas_totales": 7946,
-  "porcentaje": 0.13843443241882708
+  "lineas_totales": 7949,
+  "porcentaje": 0.13838218643854572
  }
 }

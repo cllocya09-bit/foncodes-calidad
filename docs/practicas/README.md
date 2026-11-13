@@ -7,13 +7,13 @@
 
 | Indicador | Valor |
 |---|---|
-| Requisitos · historias · criterios de aceptación | 12 · 14 · 37 |
-| Casos de prueba registrados | 46 |
-| Casos ejecutados / aprobados / fallidos / no ejecutados | 44 / 44 / 0 / 2 (95.7 % de ejecución) |
-| Pruebas automatizadas ejecutadas | 291 (Vitest 205, Playwright 15, Cucumber JS 9, Selenium 5, JUnit 35, Cucumber-JVM 22) |
+| Requisitos · historias · criterios de aceptación | 12 · 14 · 38 |
+| Casos de prueba registrados | 47 |
+| Casos ejecutados / aprobados / fallidos / no ejecutados | 45 / 45 / 0 / 2 (95.7 % de ejecución) |
+| Pruebas automatizadas ejecutadas | 296 (Vitest 210, Playwright 15, Cucumber JS 9, Selenium 5, JUnit 35, Cucumber-JVM 22) |
 | Pruebas omitidas (requieren MySQL real) | 22 |
 | Cobertura de código (TypeScript, sentencias) | 89.4 % |
-| Defectos encontrados / abiertos | 14 / 0 |
+| Defectos encontrados / abiertos | 15 / 0 |
 
 ## Índice
 

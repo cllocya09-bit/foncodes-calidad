@@ -257,7 +257,7 @@ Formato: *Como [tipo de usuario], quiero [funcionalidad], para [beneficio].*
 
 ## 3. Criterios de aceptación
 
-Cada criterio se puede comprobar con una prueba (ver trazabilidad en la Práctica 3 y los casos en la Práctica 9). Hay **37 criterios** para **14 historias**.
+Cada criterio se puede comprobar con una prueba (ver trazabilidad en la Práctica 3 y los casos en la Práctica 9). Hay **38 criterios** para **14 historias**.
 
 ### HU-01 — Como jefe de proyecto, quiero registrar un proyecto con sus datos de identificación, ubicación, periodo, presupuesto y responsable, para centralizar la información del proyecto.
 
@@ -703,6 +703,18 @@ Entonces veo un mensaje de validación y no se consulta
 Dado el mapa de obras
 Cuando selecciono el departamento "Cusco"
 Entonces el directorio muestra solo las obras de Cusco
+```
+
+**CA-13.4 — Cifras animadas del inicio**
+
+- *Condiciones previas:* Portal público abierto.
+- *Resultado esperado:* Las cifras se ven correctas durante y después de la animación.
+- *Regla de negocio:* RN-37 Los contadores nunca son negativos y terminan en el valor exacto.
+
+```gherkin
+Dado el portal público
+Cuando se animan las cifras del inicio (familias, núcleos, inversión, yachachiqs)
+Entonces suben desde 0 hasta su valor final y nunca muestran valores negativos
 ```
 
 ### HU-14 — Como ciudadano, quiero presentar un trámite con validaciones, para recibir un código de seguimiento confiable.

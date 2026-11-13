@@ -57,7 +57,7 @@ El estado de cada caso **no se escribe a mano**: lo calcula el script `scripts/p
 | S05 Evidencias | CP-030, CP-031 | M5 |
 | S06 Reportes | CP-035 a CP-037 | M6 |
 | S07 API y base de datos | CP-040 a CP-046 | M7 |
-| S08 Portal público | CP-060 a CP-064 | M8 |
+| S08 Portal público | CP-060 a CP-064, CP-072 | M8 |
 | S09 Accesibilidad y transversales | CP-050 a CP-055, CP-070, CP-071 | M9 |
 | S10 Flujo principal (Selenium) | CP-065 | M1 |
 

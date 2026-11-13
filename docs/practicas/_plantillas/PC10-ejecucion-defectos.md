@@ -74,7 +74,7 @@ Los {{N_DEFECTOS}} defectos fueron **encontrados y corregidos durante el desarro
 
 | Situación | Cómo se trató |
 |---|---|
-| Una prueba falló por un error del producto | Se registró como defecto (DEF-02 a DEF-12, DEF-14) |
+| Una prueba falló por un error del producto | Se registró como defecto (DEF-02 a DEF-12, DEF-14 y DEF-15) |
 | Una prueba falló por un error de la propia prueba | Se registró como "Defecto de prueba" (DEF-13) |
 | Una prueba **no se pudo ejecutar** (falta MySQL) | **No** es un defecto: figura como "No ejecutado" y como riesgo R-01 |
 | Un comportamiento intencional (por ejemplo, el modo local sin API) | No es defecto; está documentado |
@@ -100,7 +100,7 @@ El reporte está exportado en [`casos-de-prueba.xlsx`](casos-de-prueba.xlsx) (ho
 
 - Se ejecutaron {{N_EJECUTADOS}} de {{N_CASOS}} casos ({{PCT_EJECUCION}} %), y todos los ejecutados aprobaron.
 - Los {{N_NO_EJECUTADOS}} casos sin ejecutar tienen causa conocida: dependen de MySQL real (CP-044) o son revisiones manuales (CP-054).
-- Los defectos más graves (DEF-01, DEF-03, DEF-05, DEF-14) se encontraron por **revisión de código y por herramientas**, no por fallos visibles al usuario. Esto indica que la revisión de código y las herramientas automáticas (ESLint, Lighthouse) aportan mucho valor en este proyecto.
+- Los defectos más graves (DEF-01, DEF-03, DEF-05, DEF-14) se encontraron por **revisión de código y por herramientas** (ESLint, Lighthouse), no por fallos visibles al usuario. En cambio DEF-15 (cifras negativas en la portada) era un defecto **visible** que ninguna prueba automática detectaba: se halló al **revisar las capturas de evidencia** de la Práctica 6. Mirar los resultados, y no solo leer "aprobado", es parte de la inspección.
 - El defecto DEF-13 (prueba que dependía de la fecha) se detectó al **repetir la ejecución en otra fecha**: conviene volver a ejecutar la suite periódicamente.
 - Una prueba que "pasa" no equivale a "sin defectos": las pruebas verifican las reglas que se pensaron; no hay garantía sobre lo que no se probó (ver riesgos).
 

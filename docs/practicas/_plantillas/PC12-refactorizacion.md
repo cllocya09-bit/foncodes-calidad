@@ -48,6 +48,7 @@ Archivos más largos **antes**:
 | Reportes como módulo puro, incluida la prueba de extensibilidad (OCP) | 11 |
 | Generador del informe del panel QA | 5 |
 | Configuración de Vite (regresión de DEF-14) | 2 |
+| Contador animado de la portada (regresión de DEF-15, hallado después de refactorizar al revisar las capturas) | 5 |
 | Pruebas previas que se **mantuvieron sin cambios** | Todas las de lógica, API, interfaz, E2E, BDD y Selenium |
 
 Pruebas de **regresión**: no se modificó ninguna aserción existente para que pasara. Lo único que se cambió en pruebas previas fue fijar la fecha de referencia de las pruebas de la API (DEF-13), que es un defecto de esas pruebas y no del comportamiento.

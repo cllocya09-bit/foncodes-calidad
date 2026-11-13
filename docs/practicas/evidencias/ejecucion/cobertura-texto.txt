@@ -1,9 +1,9 @@
  RUN  v5.0.5 C:/Users/ale2702/Downloads/foncodes-pro
       Coverage enabled with v8
- Test Files  16 passed | 1 skipped (17)
-      Tests  205 passed | 22 skipped (227)
-   Start at  19:36:58
-   Duration  18.29s (environment 37%, tests 34%, setup 12%, import 11%, transform 5%, worker 2%)
+ Test Files  17 passed | 1 skipped (18)
+      Tests  210 passed | 22 skipped (232)
+   Start at  19:57:50
+   Duration  18.27s (environment 41%, tests 32%, setup 12%, import 11%, worker 2%, transform 2%)
  % Coverage report from v8
 -------------------|---------|----------|---------|---------|-------------------
 File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 

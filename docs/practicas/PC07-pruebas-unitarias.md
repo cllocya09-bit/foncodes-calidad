@@ -44,6 +44,7 @@
 | Vitest | __tests__/api.test.ts | 26 | 0 | 0 | 26 |
 | Vitest | __tests__/mysql.integration.test.ts | 0 | 0 | 10 | 10 |
 | Vitest | __tests__/repoContract.test.ts | 12 | 0 | 12 | 24 |
+| Vitest | components/__tests__/Reveal.test.tsx | 5 | 0 | 0 | 5 |
 | Vitest | components/__tests__/SoftwareQualitySuite.test.tsx | 3 | 0 | 0 | 3 |
 | Vitest | gestion/__tests__/GestionApp.test.tsx | 6 | 0 | 0 | 6 |
 | Vitest | gestion/__tests__/ProjectDetail.test.tsx | 18 | 0 | 0 | 18 |
@@ -186,9 +187,9 @@ La cobertura mide qué líneas se ejecutan, **no** si las pruebas verifican lo c
 
 | Métrica | Valor |
 |---|---|
-| Total de casos | 46 |
-| Ejecutados | 44 |
-| Aprobados | 44 |
+| Total de casos | 47 |
+| Ejecutados | 45 |
+| Aprobados | 45 |
 | Fallidos | 0 |
 | Bloqueados | 0 |
 | No ejecutados | 2 |
@@ -207,14 +208,14 @@ La cobertura mide qué líneas se ejecutan, **no** si las pruebas verifican lo c
 | S06 Reportes | 3 | 3 | 0 | 0 |
 | S07 API y base de datos | 7 | 6 | 0 | 1 |
 | S09 Accesibilidad | 8 | 7 | 0 | 1 |
-| S08 Portal público | 5 | 5 | 0 | 0 |
+| S08 Portal público | 6 | 6 | 0 | 0 |
 | S10 Flujo principal (Selenium) | 1 | 1 | 0 | 0 |
 
 **Por tipo de prueba**
 
 | Tipo | Casos | Aprobados | Fallidos | No ejecutados |
 |---|---|---|---|---|
-| Funcional | 20 | 20 | 0 | 0 |
+| Funcional | 21 | 21 | 0 | 0 |
 | Valores límite | 7 | 7 | 0 | 0 |
 | Aceptación | 5 | 5 | 0 | 0 |
 | Integración | 3 | 2 | 0 | 1 |
@@ -227,29 +228,29 @@ La cobertura mide qué líneas se ejecutan, **no** si las pruebas verifican lo c
 
 | Herramienta | Aprobadas | Fallidas | Omitidas | Total |
 |---|---|---|---|---|
-| Vitest (unitarias, componentes, API) | 205 | 0 | 22 | 227 |
+| Vitest (unitarias, componentes, API) | 210 | 0 | 22 | 232 |
 | Playwright (E2E) | 15 | 0 | 0 | 15 |
 | Cucumber JS + Playwright (BDD) | 9 | 0 | 0 | 9 |
 | Selenium WebDriver | 5 | 0 | 0 | 5 |
 | JUnit 5 (Java) | 35 | 0 | 0 | 35 |
 | Cucumber-JVM (Java) | 22 | 0 | 0 | 22 |
-| **Total** | 291 | 0 | 22 | 313 |
+| **Total** | 296 | 0 | 22 | 318 |
 
 **Defectos por severidad**
 
 | Severidad | Cantidad |
 |---|---|
 | Crítica | 1 |
-| Alta | 3 |
+| Alta | 4 |
 | Media | 7 |
 | Baja | 3 |
-| **Total** | 14 |
+| **Total** | 15 |
 
 **Defectos por estado**
 
 | Estado | Cantidad |
 |---|---|
-| Corregido | 14 |
+| Corregido | 15 |
 
 
 Evidencias: `evidencias/ejecucion/vitest.json`, `vitest.txt`, `maven.txt`, `cobertura-texto.txt`, `java-tests/target/site/jacoco/`.

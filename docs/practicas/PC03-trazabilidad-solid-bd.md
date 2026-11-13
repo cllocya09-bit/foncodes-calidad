@@ -66,6 +66,7 @@ Cómo leerla: cada fila une un requisito con su historia de usuario, su criterio
 | RQ-11 | HU-13 | CA-13.1 | CP-060 (Aprobado), CP-070 (Aprobado) | DEF-02 |
 | RQ-11 | HU-13 | CA-13.2 | CP-061 (Aprobado) | — |
 | RQ-11 | HU-13 | CA-13.3 | CP-062 (Aprobado) | DEF-06 |
+| RQ-11 | HU-13 | CA-13.4 | CP-072 (Aprobado) | DEF-15 |
 | RQ-12 | HU-14 | CA-14.1 | CP-063 (Aprobado) | DEF-03 |
 | RQ-12 | HU-14 | CA-14.2 | CP-064 (Aprobado) | DEF-04 |
 
@@ -75,9 +76,9 @@ Cómo leerla: cada fila une un requisito con su historia de usuario, su criterio
 |---|---|
 | Requisitos | 12 |
 | Historias de usuario (todas enlazadas a un requisito) | 14 |
-| Criterios de aceptación (todos enlazados a una historia) | 37 |
-| Casos de prueba (todos enlazados a un criterio) | 46 |
-| Defectos registrados (todos enlazados a casos de prueba) | 14 |
+| Criterios de aceptación (todos enlazados a una historia) | 38 |
+| Casos de prueba (todos enlazados a un criterio) | 47 |
+| Defectos registrados (todos enlazados a casos de prueba) | 15 |
 
 ### A.3 Principios SOLID aplicados
 

@@ -57,6 +57,7 @@ Archivos más largos **antes**:
 | Reportes como módulo puro, incluida la prueba de extensibilidad (OCP) | 11 |
 | Generador del informe del panel QA | 5 |
 | Configuración de Vite (regresión de DEF-14) | 2 |
+| Contador animado de la portada (regresión de DEF-15, hallado después de refactorizar al revisar las capturas) | 5 |
 | Pruebas previas que se **mantuvieron sin cambios** | Todas las de lógica, API, interfaz, E2E, BDD y Selenium |
 
 Pruebas de **regresión**: no se modificó ninguna aserción existente para que pasara. Lo único que se cambió en pruebas previas fue fijar la fecha de referencia de las pruebas de la API (DEF-13), que es un defecto de esas pruebas y no del comportamiento.
@@ -78,7 +79,7 @@ Los resultados de esta práctica son los de las ejecuciones reales, no los que d
 
 | Medición | Antes de refactorizar (12/11/2026) | Después (12/11/2026) |
 |---|---|---|
-| Vitest: pruebas aprobadas | 171 | 205 |
+| Vitest: pruebas aprobadas | 171 | 210 |
 | Vitest: pruebas fallidas | 0 | 0 |
 | Vitest: omitidas (MySQL real) | 10 | 22 |
 | E2E Playwright | 15 de 15 | 15 de 15 |
@@ -95,7 +96,7 @@ Los resultados de esta práctica son los de las ejecuciones reales, no los que d
 | Funciones con complejidad mayor que 12 | 11 | 5 |
 | Funciones de más de 80 líneas | 21 | 20 |
 | Archivos de más de 400 líneas | 5 | 3 |
-| Líneas de código del producto (sin pruebas ni datos) | 7633 | 7804 |
+| Líneas de código del producto (sin pruebas ni datos) | 7633 | 7807 |
 | Líneas duplicadas (jscpd) | 11 | 11 |
 | Porcentaje de duplicación (jscpd) | 0.14 % | 0.14 % |
 

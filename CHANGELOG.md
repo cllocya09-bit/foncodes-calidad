@@ -20,6 +20,7 @@ Todos los cambios relevantes del proyecto. Las fechas son las de la sesión de d
 ### Corregido
 - DEF-13: una prueba de la API dependía de la fecha actual.
 - DEF-14: `vite preview` reenviaba `/api` a la API real (las pruebas E2E podían modificar la base de datos).
+- DEF-15: los contadores animados de la portada podían mostrar números negativos (`Reveal.tsx`); se halló al revisar las capturas de evidencia.
 
 ### Eliminado
 - Dependencia sin uso `motion`.

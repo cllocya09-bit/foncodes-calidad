@@ -15,7 +15,7 @@
 | M5 Evidencias e historial | 2 | 2 | 0 | 0 |
 | M6 Reportes e indicadores | 3 | 3 | 0 | 0 |
 | M7 Persistencia (API y MySQL) | 7 | 6 | 0 | 1 |
-| M8 Portal público | 5 | 5 | 0 | 0 |
+| M8 Portal público | 6 | 6 | 0 | 0 |
 | M9 Accesibilidad y calidad transversal | 8 | 7 | 0 | 1 |
 
 ### 1.2 Cumplimiento de requisitos
@@ -34,7 +34,7 @@ Veredicto: **Verificado** = todos sus casos aprobaron · **Verificado parcialmen
 | RQ-08 | Reportes e indicadores | 3 | 3 | 0 | 0 | Verificado |
 | RQ-09 | Persistencia (API y MySQL) | 8 | 7 | 0 | 1 | Verificado parcialmente |
 | RQ-10 | Accesibilidad y calidad transversal | 6 | 5 | 0 | 1 | Verificado parcialmente |
-| RQ-11 | Portal público | 4 | 4 | 0 | 0 | Verificado |
+| RQ-11 | Portal público | 5 | 5 | 0 | 0 | Verificado |
 | RQ-12 | Portal público | 2 | 2 | 0 | 0 | Verificado |
 
 ### 1.3 Funcionalidades principales
@@ -47,7 +47,7 @@ Veredicto: **Verificado** = todos sus casos aprobaron · **Verificado parcialmen
 | Responsables, evidencias e historial | Funciona (evidencias: solo el nombre del archivo) | CP-025 a CP-031 aprobados |
 | Reportes e indicadores | Funciona | CP-035 a CP-037 aprobados |
 | Persistencia con API | Funciona con repositorio en memoria; **MySQL real sin comprobar** | CP-040 a CP-043, CP-045, CP-046 aprobados; CP-044 sin ejecutar |
-| Portal público | Funciona | CP-060 a CP-064 aprobados |
+| Portal público | Funciona | CP-060 a CP-064 y CP-072 aprobados |
 | Accesibilidad | Estructura y contraste verificados; lector de pantalla sin probar | CP-050 a CP-053 y CP-055 aprobados; CP-054 sin ejecutar |
 
 ### 1.4 Problemas pendientes
@@ -125,7 +125,7 @@ Totales: **89.4 % de sentencias**, 81.3 % de ramas, 87.03 % de funciones y 91.54
 | HU-10 | 3 | 3 | 3 | Sí |
 | HU-11 | 4 | 8 | 7 | Sí |
 | HU-12 | 4 | 6 | 5 | Sí |
-| HU-13 | 3 | 4 | 4 | Sí |
+| HU-13 | 4 | 5 | 5 | Sí |
 | HU-14 | 2 | 2 | 2 | Sí |
 
 ## 3. Análisis de defectos
@@ -135,7 +135,7 @@ Totales: **89.4 % de sentencias**, 81.3 % de ramas, 87.03 % de funciones y 91.54
 | Severidad | Cantidad |
 |---|---|
 | Media | 7 |
-| Alta | 3 |
+| Alta | 4 |
 | Baja | 3 |
 | Crítica | 1 |
 
@@ -144,7 +144,7 @@ Totales: **89.4 % de sentencias**, 81.3 % de ramas, 87.03 % de funciones y 91.54
 | Prioridad | Cantidad |
 |---|---|
 | Media | 8 |
-| Alta | 4 |
+| Alta | 5 |
 | Baja | 2 |
 
 **Por módulo**
@@ -152,21 +152,21 @@ Totales: **89.4 % de sentencias**, 81.3 % de ramas, 87.03 % de funciones y 91.54
 | Módulo | Cantidad |
 |---|---|
 | M9 | 7 |
-| M8 | 5 |
+| M8 | 6 |
 | M7 | 2 |
 
 **Por estado**
 
 | Estado | Cantidad |
 |---|---|
-| Corregido | 14 |
+| Corregido | 15 |
 
 **Por tipo de problema**
 
 | Tipo de problema | Cantidad |
 |---|---|
 | Accesibilidad | 4 |
-| Funcional | 2 |
+| Funcional | 3 |
 | Proceso de pruebas | 1 |
 | Datos | 1 |
 | Validación | 1 |
@@ -179,7 +179,7 @@ Totales: **89.4 % de sentencias**, 81.3 % de ramas, 87.03 % de funciones y 91.54
 
 | Observación | Detalle |
 |---|---|
-| Estado | Los 14 defectos están corregidos y tienen un caso de prueba asociado que hoy aprueba (prevención de regresión). |
+| Estado | Los 15 defectos están corregidos y tienen un caso de prueba asociado que hoy aprueba (prevención de regresión). |
 | Concentración | La mayoría está en accesibilidad (M9) y en el portal público (M8): se encontraron por herramientas (ESLint, Lighthouse) más que por pruebas funcionales. |
 | Tipo | Hay problemas de accesibilidad, validación, configuración, datos y del propio proceso de pruebas. |
 
@@ -232,6 +232,7 @@ Totales: **89.4 % de sentencias**, 81.3 % de ramas, 87.03 % de funciones y 91.54
 | RQ-11 | HU-13 | CA-13.1 | CP-060 (Aprobado), CP-070 (Aprobado) | DEF-02 |
 | RQ-11 | HU-13 | CA-13.2 | CP-061 (Aprobado) | — |
 | RQ-11 | HU-13 | CA-13.3 | CP-062 (Aprobado) | DEF-06 |
+| RQ-11 | HU-13 | CA-13.4 | CP-072 (Aprobado) | DEF-15 |
 | RQ-12 | HU-14 | CA-14.1 | CP-063 (Aprobado) | DEF-03 |
 | RQ-12 | HU-14 | CA-14.2 | CP-064 (Aprobado) | DEF-04 |
 
@@ -255,7 +256,7 @@ Totales: **89.4 % de sentencias**, 81.3 % de ramas, 87.03 % de funciones y 91.54
 | Comprobado | R-01 (MySQL real sin ejecutar), R-02 (API sin autenticación: es una característica conocida del código), R-03 (evidencias sin contenido) |
 | Potencial | R-04 (accesibilidad con lector de pantalla), R-05 (rendimiento bajo carga real), R-06 (CI sin ejecutar), R-07 (otros navegadores), R-08 (datos reales) |
 
-Riesgos de **regresión**: mitigados por una suite automatizada de 291 pruebas que se ejecuta en cada cambio (el CI está definido, pero aún no se ejecutó en un repositorio remoto).
+Riesgos de **regresión**: mitigados por una suite automatizada de 296 pruebas que se ejecuta en cada cambio (el CI está definido, pero aún no se ejecutó en un repositorio remoto).
 
 ## 7. Evaluación final
 
@@ -263,11 +264,11 @@ Riesgos de **regresión**: mitigados por una suite automatizada de 291 pruebas q
 
 | Dimensión | Evaluación basada en datos |
 |---|---|
-| Funcionalidad | 44 de 44 casos ejecutados aprobados; 0 fallidos |
+| Funcionalidad | 45 de 45 casos ejecutados aprobados; 0 fallidos |
 | Cobertura de código | 89.4 % de sentencias en la lógica y el servidor (mínimo exigido: 85 %) |
-| Trazabilidad | 12 requisitos, 14 historias, 37 criterios y 46 casos enlazados |
+| Trazabilidad | 12 requisitos, 14 historias, 38 criterios y 47 casos enlazados |
 | Accesibilidad | Lighthouse 100 en las cuatro páginas medidas; sin prueba con lector de pantalla |
-| Defectos | 14 encontrados y corregidos; 0 abiertos |
+| Defectos | 15 encontrados y corregidos; 0 abiertos |
 | Mantenibilidad | Ver Práctica 12 (métricas antes y después) |
 
 ### 7.2 Mejoras necesarias (en orden de prioridad)

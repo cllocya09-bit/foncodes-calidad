@@ -75,6 +75,7 @@ Aprobado · Fallido · Bloqueado · No ejecutado. (Bloqueado: 0 casos.)
 | CP-060 | Consultar un beneficiario con DNI válido | Aprobado | 3 / 0 / 0 |  |
 | CP-061 | Validar el DNI (7, 8 y 9 dígitos, letras, vacío) | Aprobado | 13 / 0 / 0 |  |
 | CP-062 | Filtrar las obras por departamento y criterios combinados | Aprobado | 7 / 0 / 0 |  |
+| CP-072 | Los contadores animados del inicio nunca muestran números negativos | Aprobado | 5 / 0 / 0 |  |
 | CP-063 | Mesa de partes: validación en vivo y ticket único | Aprobado | 14 / 0 / 0 |  |
 | CP-064 | El texto con HTML malicioso se muestra como texto | Aprobado | 4 / 0 / 0 |  |
 | CP-065 | Flujo principal completo con Selenium WebDriver (registrar y dar seguimiento) | Aprobado | 5 / 0 / 0 |  |
@@ -85,23 +86,23 @@ Aprobado · Fallido · Bloqueado · No ejecutado. (Bloqueado: 0 casos.)
 
 | Indicador | Valor |
 |---|---|
-| Total de casos | 46 |
-| Casos ejecutados | 44 |
-| Casos aprobados | 44 |
+| Total de casos | 47 |
+| Casos ejecutados | 45 |
+| Casos aprobados | 45 |
 | Casos fallidos | 0 |
 | Casos bloqueados | 0 |
 | Casos no ejecutados | 2 |
 | **Porcentaje de ejecución** | **95.7 %** |
-| Pruebas automatizadas ejecutadas | 291 (más 22 omitidas por requerir MySQL real) |
-| Defectos registrados | 14 (todos corregidos) |
+| Pruebas automatizadas ejecutadas | 296 (más 22 omitidas por requerir MySQL real) |
+| Defectos registrados | 15 (todos corregidos) |
 
 **Casos de prueba registrados**
 
 | Métrica | Valor |
 |---|---|
-| Total de casos | 46 |
-| Ejecutados | 44 |
-| Aprobados | 44 |
+| Total de casos | 47 |
+| Ejecutados | 45 |
+| Aprobados | 45 |
 | Fallidos | 0 |
 | Bloqueados | 0 |
 | No ejecutados | 2 |
@@ -120,14 +121,14 @@ Aprobado · Fallido · Bloqueado · No ejecutado. (Bloqueado: 0 casos.)
 | S06 Reportes | 3 | 3 | 0 | 0 |
 | S07 API y base de datos | 7 | 6 | 0 | 1 |
 | S09 Accesibilidad | 8 | 7 | 0 | 1 |
-| S08 Portal público | 5 | 5 | 0 | 0 |
+| S08 Portal público | 6 | 6 | 0 | 0 |
 | S10 Flujo principal (Selenium) | 1 | 1 | 0 | 0 |
 
 **Por tipo de prueba**
 
 | Tipo | Casos | Aprobados | Fallidos | No ejecutados |
 |---|---|---|---|---|
-| Funcional | 20 | 20 | 0 | 0 |
+| Funcional | 21 | 21 | 0 | 0 |
 | Valores límite | 7 | 7 | 0 | 0 |
 | Aceptación | 5 | 5 | 0 | 0 |
 | Integración | 3 | 2 | 0 | 1 |
@@ -140,29 +141,29 @@ Aprobado · Fallido · Bloqueado · No ejecutado. (Bloqueado: 0 casos.)
 
 | Herramienta | Aprobadas | Fallidas | Omitidas | Total |
 |---|---|---|---|---|
-| Vitest (unitarias, componentes, API) | 205 | 0 | 22 | 227 |
+| Vitest (unitarias, componentes, API) | 210 | 0 | 22 | 232 |
 | Playwright (E2E) | 15 | 0 | 0 | 15 |
 | Cucumber JS + Playwright (BDD) | 9 | 0 | 0 | 9 |
 | Selenium WebDriver | 5 | 0 | 0 | 5 |
 | JUnit 5 (Java) | 35 | 0 | 0 | 35 |
 | Cucumber-JVM (Java) | 22 | 0 | 0 | 22 |
-| **Total** | 291 | 0 | 22 | 313 |
+| **Total** | 296 | 0 | 22 | 318 |
 
 **Defectos por severidad**
 
 | Severidad | Cantidad |
 |---|---|
 | Crítica | 1 |
-| Alta | 3 |
+| Alta | 4 |
 | Media | 7 |
 | Baja | 3 |
-| **Total** | 14 |
+| **Total** | 15 |
 
 **Defectos por estado**
 
 | Estado | Cantidad |
 |---|---|
-| Corregido | 14 |
+| Corregido | 15 |
 
 
 ### Auditoría Lighthouse (evidencia de CP-055)
@@ -176,7 +177,7 @@ Aprobado · Fallido · Bloqueado · No ejecutado. (Bloqueado: 0 casos.)
 
 ## 3. Registro de defectos
 
-Los 14 defectos fueron **encontrados y corregidos durante el desarrollo**. La columna "Cómo se detectó" indica la fuente real (prueba, herramienta o revisión). La severidad y la prioridad son una clasificación propuesta por el equipo según su impacto; el docente puede ajustarla.
+Los 15 defectos fueron **encontrados y corregidos durante el desarrollo**. La columna "Cómo se detectó" indica la fuente real (prueba, herramienta o revisión). La severidad y la prioridad son una clasificación propuesta por el equipo según su impacto; el docente puede ajustarla.
 
 **Criterio de severidad:** Crítica = invalida resultados o la prueba no prueba nada · Alta = pérdida de funcionalidad o de seguridad · Media = funciona con fallas o afecta a un grupo de usuarios · Baja = aspecto menor.
 
@@ -196,6 +197,7 @@ Los 14 defectos fueron **encontrados y corregidos durante el desarrollo**. La co
 | DEF-12 | Desborde horizontal en móvil por el enlace "Sistema de gestión" de la cabecera | M9 | Media | Media | Corregido |
 | DEF-13 | Una prueba de la API dependía de la fecha actual y falló el 12/11/2026 | M7 | Media | Media | Corregido |
 | DEF-14 | La vista previa reenviaba /api a la API real: las pruebas E2E podían modificar la base de datos | M7 | Alta | Alta | Corregido |
+| DEF-15 | Los contadores animados de la portada mostraban números negativos | M8 | Alta | Alta | Corregido |
 
 ### 3.1 Distribución de los defectos
 
@@ -204,7 +206,7 @@ Los 14 defectos fueron **encontrados y corregidos durante el desarrollo**. La co
 | Severidad | Cantidad |
 |---|---|
 | Media | 7 |
-| Alta | 3 |
+| Alta | 4 |
 | Baja | 3 |
 | Crítica | 1 |
 
@@ -213,7 +215,7 @@ Los 14 defectos fueron **encontrados y corregidos durante el desarrollo**. La co
 | Prioridad | Cantidad |
 |---|---|
 | Media | 8 |
-| Alta | 4 |
+| Alta | 5 |
 | Baja | 2 |
 
 **Por módulo**
@@ -221,21 +223,21 @@ Los 14 defectos fueron **encontrados y corregidos durante el desarrollo**. La co
 | Módulo | Cantidad |
 |---|---|
 | M9 | 7 |
-| M8 | 5 |
+| M8 | 6 |
 | M7 | 2 |
 
 **Por estado**
 
 | Estado | Cantidad |
 |---|---|
-| Corregido | 14 |
+| Corregido | 15 |
 
 **Por tipo de problema**
 
 | Tipo de problema | Cantidad |
 |---|---|
 | Accesibilidad | 4 |
-| Funcional | 2 |
+| Funcional | 3 |
 | Proceso de pruebas | 1 |
 | Datos | 1 |
 | Validación | 1 |
@@ -486,12 +488,29 @@ Los 14 defectos fueron **encontrados y corregidos durante el desarrollo**. La co
 | Evidencia | vite.config.ts (preview.proxy = {}); prueba viteConfig.test.ts; Lighthouse buenas prácticas 96 → 100 |
 | Casos de prueba que lo cubren hoy | CP-046 (Aprobado), CP-045 (Aprobado) |
 
+### DEF-15 — Los contadores animados de la portada mostraban números negativos
+
+| Campo | Valor |
+|---|---|
+| Módulo afectado | M8 Portal público |
+| Tipo | Funcional |
+| Severidad | Alta |
+| Prioridad | Alta |
+| Estado | Corregido |
+| Descripción | El progreso de la animación se calculaba con performance.now(), pero la marca de tiempo que recibe requestAnimationFrame puede ser anterior; el progreso salía negativo y la cifra también. |
+| Pasos para reproducirlo | 1. Abrir el portal.<br>2. Mirar las cuatro cifras del inicio durante la animación (o en una captura de pantalla). |
+| Resultado esperado | Cada cifra sube de 0 a su valor final. |
+| Resultado obtenido | Se veían "-5,683", "-27", "S/ -18.5 M" y "-61". |
+| Cómo se detectó | Revisión visual de las capturas de evidencia de la Práctica 6 (las pruebas automáticas no lo detectaban) |
+| Evidencia | src/components/Reveal.tsx; Reveal.test.tsx: 2 de 5 pruebas fallan con el código anterior y pasan con la corrección |
+| Casos de prueba que lo cubren hoy | CP-072 (Aprobado) |
+
 
 ## 4. Defectos reales frente a resultados esperados
 
 | Situación | Cómo se trató |
 |---|---|
-| Una prueba falló por un error del producto | Se registró como defecto (DEF-02 a DEF-12, DEF-14) |
+| Una prueba falló por un error del producto | Se registró como defecto (DEF-02 a DEF-12, DEF-14 y DEF-15) |
 | Una prueba falló por un error de la propia prueba | Se registró como "Defecto de prueba" (DEF-13) |
 | Una prueba **no se pudo ejecutar** (falta MySQL) | **No** es un defecto: figura como "No ejecutado" y como riesgo R-01 |
 | Un comportamiento intencional (por ejemplo, el modo local sin API) | No es defecto; está documentado |
@@ -515,9 +534,9 @@ El reporte está exportado en [`casos-de-prueba.xlsx`](casos-de-prueba.xlsx) (ho
 
 ## 7. Análisis de resultados
 
-- Se ejecutaron 44 de 46 casos (95.7 %), y todos los ejecutados aprobaron.
+- Se ejecutaron 45 de 47 casos (95.7 %), y todos los ejecutados aprobaron.
 - Los 2 casos sin ejecutar tienen causa conocida: dependen de MySQL real (CP-044) o son revisiones manuales (CP-054).
-- Los defectos más graves (DEF-01, DEF-03, DEF-05, DEF-14) se encontraron por **revisión de código y por herramientas**, no por fallos visibles al usuario. Esto indica que la revisión de código y las herramientas automáticas (ESLint, Lighthouse) aportan mucho valor en este proyecto.
+- Los defectos más graves (DEF-01, DEF-03, DEF-05, DEF-14) se encontraron por **revisión de código y por herramientas** (ESLint, Lighthouse), no por fallos visibles al usuario. En cambio DEF-15 (cifras negativas en la portada) era un defecto **visible** que ninguna prueba automática detectaba: se halló al **revisar las capturas de evidencia** de la Práctica 6. Mirar los resultados, y no solo leer "aprobado", es parte de la inspección.
 - El defecto DEF-13 (prueba que dependía de la fecha) se detectó al **repetir la ejecución en otra fecha**: conviene volver a ejecutar la suite periódicamente.
 - Una prueba que "pasa" no equivale a "sin defectos": las pruebas verifican las reglas que se pensaron; no hay garantía sobre lo que no se probó (ver riesgos).
 

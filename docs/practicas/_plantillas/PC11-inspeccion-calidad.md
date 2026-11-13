@@ -24,7 +24,7 @@ Veredicto: **Verificado** = todos sus casos aprobaron · **Verificado parcialmen
 | Responsables, evidencias e historial | Funciona (evidencias: solo el nombre del archivo) | CP-025 a CP-031 aprobados |
 | Reportes e indicadores | Funciona | CP-035 a CP-037 aprobados |
 | Persistencia con API | Funciona con repositorio en memoria; **MySQL real sin comprobar** | CP-040 a CP-043, CP-045, CP-046 aprobados; CP-044 sin ejecutar |
-| Portal público | Funciona | CP-060 a CP-064 aprobados |
+| Portal público | Funciona | CP-060 a CP-064 y CP-072 aprobados |
 | Accesibilidad | Estructura y contraste verificados; lector de pantalla sin probar | CP-050 a CP-053 y CP-055 aprobados; CP-054 sin ejecutar |
 
 ### 1.4 Problemas pendientes

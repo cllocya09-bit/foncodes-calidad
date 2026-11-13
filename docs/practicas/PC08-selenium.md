@@ -88,12 +88,12 @@ Salida de la ejecución:
 
 ```
 ▶ CP-SEL-01: registrar un proyecto y dar seguimiento (Selenium + Edge)
-  ✔ 1. abre el sistema de gestión y muestra el tablero (921.1905ms)
-  ✔ 2. registra un proyecto válido y aparece en la lista (2128.8534ms)
-  ✔ 3. agrega una actividad al proyecto (833.5937ms)
-  ✔ 4. actualiza el avance y queda registrado en el historial (769.9661ms)
-  ✔ 5. rechaza un proyecto con código duplicado (flujo de error) (1269.0651ms)
-✔ CP-SEL-01: registrar un proyecto y dar seguimiento (Selenium + Edge) (12585.789ms)
+  ✔ 1. abre el sistema de gestión y muestra el tablero (1098.0965ms)
+  ✔ 2. registra un proyecto válido y aparece en la lista (2146.6021ms)
+  ✔ 3. agrega una actividad al proyecto (934.8959ms)
+  ✔ 4. actualiza el avance y queda registrado en el historial (841.2314ms)
+  ✔ 5. rechaza un proyecto con código duplicado (flujo de error) (1336.0864ms)
+✔ CP-SEL-01: registrar un proyecto y dar seguimiento (Selenium + Edge) (13795.1838ms)
 ℹ tests 5
 ℹ suites 1
 ℹ pass 5
@@ -101,7 +101,7 @@ Salida de la ejecución:
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 14185.865
+ℹ duration_ms 15426.5951
 ```
 
 ## 5. Limitaciones de esta prueba
