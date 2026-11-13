@@ -1,0 +1,95 @@
+{
+  "duplicates": [
+    {
+      "firstFile": {
+        "end": 126,
+        "endLoc": {
+          "column": 12,
+          "line": 126,
+          "position": 4629
+        },
+        "name": "gestion\\ui.tsx",
+        "start": 116,
+        "startLoc": {
+          "column": 17,
+          "line": 116,
+          "position": 4267
+        }
+      },
+      "format": "tsx",
+      "fragment": "    <input id={id} aria-invalid={!!error} aria-describedby={error ? `${id}-err` : undefined} className={inputCls(error)} {...rest} />\n    {hint && !error && <p className=\"mt-1 text-[11px] text-stone-500\">{hint}</p>}\n    {error && (\n      <p id={`${id}-err`} role=\"alert\" className=\"mt-1 text-xs text-red-700\">\n        {error}\n      </p>\n    )}\n  </div>\n);\n\nexport const TextAreaField: React.FC<FieldBase & React.TextareaHTMLAttributes<HTMLTextAreaElement>> = ({",
+      "isNew": false,
+      "kind": "exact",
+      "lines": 11,
+      "secondFile": {
+        "end": 147,
+        "endLoc": {
+          "column": 12,
+          "line": 147,
+          "position": 5292
+        },
+        "name": "gestion\\ui.tsx",
+        "start": 137,
+        "startLoc": {
+          "column": 29,
+          "line": 137,
+          "position": 4930
+        }
+      },
+      "tokens": 95
+    }
+  ],
+  "statistics": {
+    "detectionDate": "2026-11-13T00:39:50.113Z",
+    "formats": {
+      "css": {
+        "clones": 0,
+        "duplicatedLines": 0,
+        "duplicatedTokens": 0,
+        "lines": 146,
+        "newClones": 0,
+        "newDuplicatedLines": 0,
+        "percentage": 0.0,
+        "percentageTokens": 0.0,
+        "sources": 1,
+        "tokens": 1365
+      },
+      "tsx": {
+        "clones": 1,
+        "duplicatedLines": 11,
+        "duplicatedTokens": 95,
+        "lines": 5392,
+        "newClones": 0,
+        "newDuplicatedLines": 0,
+        "percentage": 0.2040059347181009,
+        "percentageTokens": 0.24811951525282072,
+        "sources": 34,
+        "tokens": 38288
+      },
+      "typescript": {
+        "clones": 0,
+        "duplicatedLines": 0,
+        "duplicatedTokens": 0,
+        "lines": 2408,
+        "newClones": 0,
+        "newDuplicatedLines": 0,
+        "percentage": 0.0,
+        "percentageTokens": 0.0,
+        "sources": 24,
+        "tokens": 19433
+      }
+    },
+    "total": {
+      "clones": 1,
+      "duplicatedLines": 11,
+      "duplicatedTokens": 95,
+      "lines": 7946,
+      "newClones": 0,
+      "newDuplicatedLines": 0,
+      "percentage": 0.13843443241882708,
+      "percentageTokens": 0.1607825880919338,
+      "sources": 59,
+      "tokens": 59086
+    }
+  }
+}

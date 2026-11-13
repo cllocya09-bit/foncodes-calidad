@@ -1,0 +1,184 @@
+classDiagram
+  direction LR
+
+  class Person {
+    +string id
+    +string name
+    +string role
+    +string email
+  }
+  class Project {
+    +string id
+    +string code
+    +string name
+    +string department
+    +string province
+    +string district
+    +string description
+    +ProjectStatus status
+    +Date startDate
+    +Date endDate
+    +number budget
+    +string responsibleId
+  }
+  class Activity {
+    +string id
+    +string projectId
+    +string name
+    +string responsibleId
+    +Date startDate
+    +Date endDate
+    +number progress
+    +number goalTarget
+    +number goalAchieved
+    +string goalUnit
+  }
+  class BudgetEntry {
+    +string id
+    +string projectId
+    +string concept
+    +number planned
+    +number executed
+  }
+  class Evidence {
+    +string id
+    +string projectId
+    +string activityId
+    +string description
+    +Date date
+    +string fileName
+    +string authorId
+  }
+  class HistoryEntry {
+    +string id
+    +string projectId
+    +DateTime at
+    +string action
+    +string detail
+  }
+  class ProjectStatus {
+    <<enumeration>>
+    Planificado
+    EnEjecucion
+    Culminado
+    Paralizado
+  }
+  class ActivityStatus {
+    <<enumeration>>
+    Pendiente
+    EnCurso
+    Retrasada
+    Completada
+  }
+  class Health {
+    <<enumeration>>
+    Normal
+    EnRiesgo
+    Critico
+  }
+
+  class GestionLogic {
+    <<module>>
+    +activityStatus(a, hoy) ActivityStatus
+    +expectedProgress(a, hoy) number
+    +activityDelayDays(a, hoy) number
+    +projectProgress(acts) number
+    +goalCompliance(acts) number
+    +budgetSummary(entries) BudgetSummary
+    +projectHealth(p, acts, entries, hoy) Health
+    +computeIndicators(state, hoy) Indicators
+    +validateProject(input, existentes) Errors
+    +validateActivity(input, project) Errors
+    +validateBudgetEntry(input) Errors
+    +findDuplicateProjects(projects) Pair[]
+    +toCsv(rows) string
+  }
+
+  class GestionService {
+    -Repo repo
+    +getState() GestionState
+    +createProject(body) Project
+    +updateProject(id, body) Project
+    +deleteProject(id) void
+    +createActivity(body) Activity
+    +updateActivity(id, body) Activity
+    +setProgress(id, body) Activity
+    +deleteActivity(id) void
+    +createBudgetEntry(body) BudgetEntry
+    +createEvidence(body) Evidence
+    +createPerson(body) Person
+    +deletePerson(id) void
+    -log(projectId, action, detail) void
+  }
+  class Repo {
+    <<interface>>
+    +getState() GestionState
+    +listProjects() Project[]
+    +insertProject(p) void
+    +updateProject(p) void
+    +deleteProject(id) void
+    +insertActivity(a) void
+    +insertBudgetEntry(b) void
+    +insertEvidence(e) void
+    +insertPerson(p) void
+    +addHistory(h) void
+    +resetDemo() void
+    +ping() void
+  }
+  class MysqlRepo {
+    -Pool pool
+    +close() void
+  }
+  class MemoryRepo {
+    -GestionState s
+  }
+  class HttpError {
+    +number status
+    +string message
+    +Errors errors
+  }
+  class ExpressApp {
+    <<createApp>>
+    +GET api/gestion
+    +POST api/proyectos
+    +PUT api/proyectos/:id
+    +PATCH api/actividades/:id/avance
+    +DELETE api/responsables/:id
+  }
+
+  class GestionStore {
+    <<reducer>>
+    +reducer(state, action) GestionState
+    +dispatch(action) void
+    +mode Mode
+  }
+  class ApiClient {
+    <<module>>
+    +health() void
+    +getState() GestionState
+    +apply(action) void
+  }
+
+  Person "1" <-- "0..*" Project : responsable
+  Person "1" <-- "0..*" Activity : responsable
+  Person "1" <-- "0..*" Evidence : autor
+  Project "1" *-- "0..*" Activity : tiene
+  Project "1" *-- "0..*" BudgetEntry : presupuesta
+  Project "1" *-- "0..*" Evidence : sustenta
+  Project "1" *-- "0..*" HistoryEntry : registra
+  Activity "0..1" <-- "0..*" Evidence : respalda
+  Project --> ProjectStatus
+  GestionLogic ..> ActivityStatus
+  GestionLogic ..> Health
+  GestionLogic ..> Project
+  GestionLogic ..> Activity
+  GestionLogic ..> BudgetEntry
+  GestionService ..> GestionLogic : valida con
+  GestionService --> Repo : usa
+  MysqlRepo ..|> Repo
+  MemoryRepo ..|> Repo
+  GestionService ..> HttpError : lanza
+  ExpressApp --> GestionService : delega
+  GestionStore ..> ApiClient : en modo API
+  GestionStore ..> GestionLogic : calcula en la interfaz
+  ApiClient ..> ExpressApp : HTTP/JSON

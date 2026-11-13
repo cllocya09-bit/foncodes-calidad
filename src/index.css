@@ -1,0 +1,146 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-serif: 'Source Serif 4', Georgia, serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  body {
+    font-family: var(--font-sans);
+  }
+
+  /* High contrast mode for accessibility (WCAG AAA) */
+  body.high-contrast {
+    filter: contrast(125%);
+    background-color: #ffffff !important;
+    color: #000000 !important;
+  }
+}
+
+@layer utilities {
+  .font-serif {
+    font-family: var(--font-serif);
+  }
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f1efe7;
+}
+::-webkit-scrollbar-thumb {
+  background: #c5beae;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #9c9586;
+}
+
+/* Foco visible y movimiento reducido (WCAG 2.4.7 / 2.3.3) */
+:focus-visible {
+  outline: 3px solid #b45309;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Los encabezados fijos no deben tapar el destino de los enlaces internos */
+html {
+  scroll-behavior: smooth;
+}
+[id] {
+  scroll-margin-top: 8.5rem;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-fade-up {
+  animation: fade-up 0.6s ease-out both;
+}
+
+/* Modo oscuro: se invierte la escala de grises y se oscurecen los tonos claros de color */
+html.dark {
+  color-scheme: dark;
+  --color-white: #1f1b19;
+  --color-stone-50: #171412;
+  --color-stone-100: #221e1c;
+  --color-stone-200: #342f2c;
+  --color-stone-300: #4a443f;
+  --color-stone-400: #8a837c;
+  --color-stone-500: #a8a29e;
+  --color-stone-600: #c4beb9;
+  --color-stone-700: #d6d1cc;
+  --color-stone-800: #e7e3df;
+  --color-stone-900: #f5f3f0;
+  --color-stone-950: #fafaf9;
+  --color-red-50: #3a1a1a;
+  --color-red-100: #4a2020;
+  --color-red-800: #f87171;
+  --color-red-900: #fca5a5;
+  --color-amber-50: #3a2a10;
+  --color-amber-100: #4a3512;
+  --color-emerald-50: #10301f;
+  --color-emerald-100: #134029;
+  --color-sky-50: #10283a;
+}
+html.dark .text-white {
+  color: #fff;
+}
+html.dark img {
+  filter: brightness(0.9);
+}
+/* Botones primarios: se mantiene el rojo con texto blanco legible */
+html.dark .bg-red-800 {
+  background-color: #b91c1c;
+}
+html.dark .hover\:bg-red-900:hover {
+  background-color: #991b1b;
+}
+html.dark body {
+  background-color: #171412;
+  color: #f5f3f0;
+}
+
+/* Superficies que siguen siendo oscuras en modo oscuro: se restaura la escala original dentro de ellas */
+html.dark [class~="bg-stone-900"],
+html.dark [class~="bg-stone-950"] {
+  --color-white: #ffffff;
+  --color-stone-50: #fafaf9;
+  --color-stone-100: #f5f5f4;
+  --color-stone-200: #e7e5e4;
+  --color-stone-300: #d6d3d1;
+  --color-stone-400: #a8a29e;
+  --color-stone-500: #79716b;
+  --color-stone-600: #57534e;
+  --color-stone-700: #44403b;
+  --color-stone-800: #292524;
+  --color-stone-900: #1c1917;
+  --color-stone-950: #0c0a09;
+  --color-red-800: #991b1b;
+  --color-red-900: #7f1d1d;
+}

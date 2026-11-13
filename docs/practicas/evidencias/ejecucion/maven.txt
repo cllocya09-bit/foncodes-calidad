@@ -1,0 +1,265 @@
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by org.fusesource.jansi.internal.JansiLoader in an unnamed module (file:/C:/Users/ale2702/.m2/wrapper/dists/apache-maven-3.9.9/3477a4f1/lib/jansi-2.4.1.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by com.google.common.util.concurrent.AbstractFuture$UnsafeAtomicHelper (file:/C:/Users/ale2702/.m2/wrapper/dists/apache-maven-3.9.9/3477a4f1/lib/guava-33.2.1-jre.jar)
+WARNING: Please consider reporting this to the maintainers of class com.google.common.util.concurrent.AbstractFuture$UnsafeAtomicHelper
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] --------------------< pe.foncodes:gestion-pruebas >---------------------
+[INFO] Building FONCODES - Reglas de gestión (JUnit 5 + Cucumber) 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ gestion-pruebas ---
+[INFO] Deleting C:\Users\ale2702\Downloads\foncodes-pro\java-tests\target
+[INFO] 
+[INFO] --- jacoco:0.8.13:prepare-agent (default) @ gestion-pruebas ---
+[INFO] argLine set to -javaagent:C:\\Users\\ale2702\\.m2\\repository\\org\\jacoco\\org.jacoco.agent\\0.8.13\\org.jacoco.agent-0.8.13-runtime.jar=destfile=C:\\Users\\ale2702\\Downloads\\foncodes-pro\\java-tests\\target\\jacoco.exec
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ gestion-pruebas ---
+[INFO] skip non existing resourceDirectory C:\Users\ale2702\Downloads\foncodes-pro\java-tests\src\main\resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ gestion-pruebas ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 3 source files with javac [debug release 21] to target\classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ gestion-pruebas ---
+[INFO] Copying 1 resource from src\test\resources to target\test-classes
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ gestion-pruebas ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 4 source files with javac [debug release 21] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.5.2:test (default-test) @ gestion-pruebas ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running pe.foncodes.gestion.RegistroProyectosTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.212 s -- in pe.foncodes.gestion.RegistroProyectosTest
+[INFO] Running pe.foncodes.gestion.ServicioGestionTest
+[INFO] Running pe.foncodes.gestion.ServicioGestionTest$Validacion
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.320 s -- in pe.foncodes.gestion.ServicioGestionTest$Validacion
+[INFO] Running pe.foncodes.gestion.ServicioGestionTest$SituacionDelProyecto
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.046 s -- in pe.foncodes.gestion.ServicioGestionTest$SituacionDelProyecto
+[INFO] Running pe.foncodes.gestion.ServicioGestionTest$Presupuesto
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.015 s -- in pe.foncodes.gestion.ServicioGestionTest$Presupuesto
+[INFO] Running pe.foncodes.gestion.ServicioGestionTest$AvanceYMetas
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.013 s -- in pe.foncodes.gestion.ServicioGestionTest$AvanceYMetas
+[INFO] Running pe.foncodes.gestion.ServicioGestionTest$EstadoDeActividades
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.039 s -- in pe.foncodes.gestion.ServicioGestionTest$EstadoDeActividades
+[INFO] Tests run: 0, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.460 s -- in pe.foncodes.gestion.ServicioGestionTest
+[INFO] Running pe.foncodes.gestion.EjecutarCucumberTest
+
+@registro
+Escenario: Registrar un proyecto válido                                                                                                   # features/gestion.feature:14
+  Dado que hoy es 22/10/2026                                                                                                              # pe.foncodes.gestion.steps.GestionSteps.queHoyEs(java.time.LocalDate)
+  Y un registro de proyectos vacío                                                                                                        # pe.foncodes.gestion.steps.GestionSteps.unRegistroDeProyectosVacio()
+  Cuando registro el proyecto "PRY-2026-001" llamado "Biohuertos en Ccatcca" del 01/01/2026 al 31/12/2026 con presupuesto de 500000 soles # pe.foncodes.gestion.steps.GestionSteps.registroElProyecto(java.lang.String,java.lang.String,java.time.LocalDate,java.time.LocalDate,int)
+  Entonces el proyecto queda registrado                                                                                                   # pe.foncodes.gestion.steps.GestionSteps.elProyectoQuedaRegistrado()
+  Y el historial indica "Proyecto creado: Biohuertos en Ccatcca"                                                                          # pe.foncodes.gestion.steps.GestionSteps.elHistorialIndica(java.lang.String)
+
+@registro @duplicados
+Escenario: No se permite registrar un código duplicado                                                                                     # features/gestion.feature:20
+  Dado que hoy es 22/10/2026                                                                                                               # pe.foncodes.gestion.steps.GestionSteps.queHoyEs(java.time.LocalDate)
+  Y un registro de proyectos vacío                                                                                                         # pe.foncodes.gestion.steps.GestionSteps.unRegistroDeProyectosVacio()
+  Dado que existe el proyecto "PRY-2026-001" llamado "Biohuertos en Ccatcca" del 01/01/2026 al 31/12/2026 con presupuesto de 500000 soles  # pe.foncodes.gestion.steps.GestionSteps.queExisteElProyecto(java.lang.String,java.lang.String,java.time.LocalDate,java.time.LocalDate,int)
+  Cuando registro el proyecto "pry-2026-001" llamado "Otro proyecto distinto" del 01/02/2026 al 30/11/2026 con presupuesto de 100000 soles # pe.foncodes.gestion.steps.GestionSteps.registroElProyecto(java.lang.String,java.lang.String,java.time.LocalDate,java.time.LocalDate,int)
+  Entonces el sistema rechaza el registro con el mensaje "Ya existe un proyecto con ese código (registro duplicado)."                      # pe.foncodes.gestion.steps.GestionSteps.elSistemaRechazaElRegistro(java.lang.String)
+  Y solo hay 1 proyecto registrado                                                                                                         # pe.foncodes.gestion.steps.GestionSteps.soloHayProyectos(int)
+
+@registro
+Esquema del escenario: No se permiten datos inválidos en un proyecto                                                               # features/gestion.feature:34
+  Dado que hoy es 22/10/2026                                                                                                       # pe.foncodes.gestion.steps.GestionSteps.queHoyEs(java.time.LocalDate)
+  Y un registro de proyectos vacío                                                                                                 # pe.foncodes.gestion.steps.GestionSteps.unRegistroDeProyectosVacio()
+  Cuando registro el proyecto "PRY-2026-009" llamado "Canal de riego" del 01/06/2026 al 01/03/2026 con presupuesto de 100000 soles # pe.foncodes.gestion.steps.GestionSteps.registroElProyecto(java.lang.String,java.lang.String,java.time.LocalDate,java.time.LocalDate,int)
+  Entonces el sistema rechaza el registro con el mensaje "La fecha de fin no puede ser anterior al inicio."                        # pe.foncodes.gestion.steps.GestionSteps.elSistemaRechazaElRegistro(java.lang.String)
+  Y solo hay 0 proyecto registrado                                                                                                 # pe.foncodes.gestion.steps.GestionSteps.soloHayProyectos(int)
+
+@registro
+Esquema del escenario: No se permiten datos inválidos en un proyecto                                                          # features/gestion.feature:35
+  Dado que hoy es 22/10/2026                                                                                                  # pe.foncodes.gestion.steps.GestionSteps.queHoyEs(java.time.LocalDate)
+  Y un registro de proyectos vacío                                                                                            # pe.foncodes.gestion.steps.GestionSteps.unRegistroDeProyectosVacio()
+  Cuando registro el proyecto "PRY-2026-009" llamado "Canal de riego" del 01/01/2026 al 01/03/2026 con presupuesto de 0 soles # pe.foncodes.gestion.steps.GestionSteps.registroElProyecto(java.lang.String,java.lang.String,java.time.LocalDate,java.time.LocalDate,int)
+  Entonces el sistema rechaza el registro con el mensaje "El presupuesto debe ser mayor que cero."                            # pe.foncodes.gestion.steps.GestionSteps.elSistemaRechazaElRegistro(java.lang.String)
+  Y solo hay 0 proyecto registrado                                                                                            # pe.foncodes.gestion.steps.GestionSteps.soloHayProyectos(int)
+
+@registro
+Esquema del escenario: No se permiten datos inválidos en un proyecto                                                    # features/gestion.feature:36
+  Dado que hoy es 22/10/2026                                                                                            # pe.foncodes.gestion.steps.GestionSteps.queHoyEs(java.time.LocalDate)
+  Y un registro de proyectos vacío                                                                                      # pe.foncodes.gestion.steps.GestionSteps.unRegistroDeProyectosVacio()
+  Cuando registro el proyecto "PRY-2026-009" llamado "Rio" del 01/01/2026 al 01/03/2026 con presupuesto de 100000 soles # pe.foncodes.gestion.steps.GestionSteps.registroElProyecto(java.lang.String,java.lang.String,java.time.LocalDate,java.time.LocalDate,int)
+  Entonces el sistema rechaza el registro con el mensaje "El nombre debe tener al menos 5 caracteres."                  # pe.foncodes.gestion.steps.GestionSteps.elSistemaRechazaElRegistro(java.lang.String)
+  Y solo hay 0 proyecto registrado                                                                                      # pe.foncodes.gestion.steps.GestionSteps.soloHayProyectos(int)
+
+@registro
+Escenario: Todo proyecto necesita un responsable                                  # features/gestion.feature:39
+  Dado que hoy es 22/10/2026                                                      # pe.foncodes.gestion.steps.GestionSteps.queHoyEs(java.time.LocalDate)
+  Y un registro de proyectos vacío                                                # pe.foncodes.gestion.steps.GestionSteps.unRegistroDeProyectosVacio()
+  Cuando intento registrar un proyecto sin responsable                            # pe.foncodes.gestion.steps.GestionSteps.intentoRegistrarSinResponsable()
+  Entonces el sistema rechaza el registro con el mensaje "Asigne un responsable." # pe.foncodes.gestion.steps.GestionSteps.elSistemaRechazaElRegistro(java.lang.String)
+
+@avance
+Esquema del escenario: Estado de una actividad según su plazo y avance                                                                    # features/gestion.feature:54
+  Dado que hoy es 22/10/2026                                                                                                              # pe.foncodes.gestion.steps.GestionSteps.queHoyEs(java.time.LocalDate)
+  Y un registro de proyectos vacío                                                                                                        # pe.foncodes.gestion.steps.GestionSteps.unRegistroDeProyectosVacio()
+  Dado que existe el proyecto "PRY-2026-001" llamado "Biohuertos en Ccatcca" del 01/01/2026 al 31/12/2026 con presupuesto de 500000 soles # pe.foncodes.gestion.steps.GestionSteps.queExisteElProyecto(java.lang.String,java.lang.String,java.time.LocalDate,java.time.LocalDate,int)
+  Y una actividad "Riego" del 12/10/2026 al 01/11/2026 con avance de 45 %                                                                 # pe.foncodes.gestion.steps.GestionSteps.unaActividad(java.lang.String,java.time.LocalDate,java.time.LocalDate,int)
+  Cuando consulto el estado de la actividad "Riego"                                                                                       # pe.foncodes.gestion.steps.GestionSteps.consultoElEstado(java.lang.String)
+  Entonces el estado de la actividad es "EN_CURSO"                                                                                        # pe.foncodes.gestion.steps.GestionSteps.elEstadoDeLaActividadEs(java.lang.String)
+
+@avance
+Esquema del escenario: Estado de una actividad según su plazo y avance                                                                    # features/gestion.feature:55
+  Dado que hoy es 22/10/2026                                                                                                              # pe.foncodes.gestion.steps.GestionSteps.queHoyEs(java.time.LocalDate)
+  Y un registro de proyectos vacío                                                                                                        # pe.foncodes.gestion.steps.GestionSteps.unRegistroDeProyectosVacio()
+  Dado que existe el proyecto "PRY-2026-001" llamado "Biohuertos en Ccatcca" del 01/01/2026 al 31/12/2026 con presupuesto de 500000 soles # pe.foncodes.gestion.steps.GestionSteps.queExisteElProyecto(java.lang.String,java.lang.String,java.time.LocalDate,java.time.LocalDate,int)
+  Y una actividad "Riego" del 12/10/2026 al 01/11/2026 con avance de 29 %                                                                 # pe.foncodes.gestion.steps.GestionSteps.unaActividad(java.lang.String,java.time.LocalDate,java.time.LocalDate,int)
+  Cuando consulto el estado de la actividad "Riego"                                                                                       # pe.foncodes.gestion.steps.GestionSteps.consultoElEstado(java.lang.String)
+  Entonces el estado de la actividad es "RETRASADA"                                                                                       # pe.foncodes.gestion.steps.GestionSteps.elEstadoDeLaActividadEs(java.lang.String)
+
+@avance
+Esquema del escenario: Estado de una actividad según su plazo y avance                                                                    # features/gestion.feature:56
+  Dado que hoy es 22/10/2026                                                                                                              # pe.foncodes.gestion.steps.GestionSteps.queHoyEs(java.time.LocalDate)
+  Y un registro de proyectos vacío                                                                                                        # pe.foncodes.gestion.steps.GestionSteps.unRegistroDeProyectosVacio()
+  Dado que existe el proyecto "PRY-2026-001" llamado "Biohuertos en Ccatcca" del 01/01/2026 al 31/12/2026 con presupuesto de 500000 soles # pe.foncodes.gestion.steps.GestionSteps.queExisteElProyecto(java.lang.String,java.lang.String,java.time.LocalDate,java.time.LocalDate,int)
+  Y una actividad "Riego" del 01/08/2026 al 01/10/2026 con avance de 80 %                                                                 # pe.foncodes.gestion.steps.GestionSteps.unaActividad(java.lang.String,java.time.LocalDate,java.time.LocalDate,int)
+  Cuando consulto el estado de la actividad "Riego"                                                                                       # pe.foncodes.gestion.steps.GestionSteps.consultoElEstado(java.lang.String)
+  Entonces el estado de la actividad es "RETRASADA"                                                                                       # pe.foncodes.gestion.steps.GestionSteps.elEstadoDeLaActividadEs(java.lang.String)
+
+@avance
+Esquema del escenario: Estado de una actividad según su plazo y avance                                                                    # features/gestion.feature:57
+  Dado que hoy es 22/10/2026                                                                                                              # pe.foncodes.gestion.steps.GestionSteps.queHoyEs(java.time.LocalDate)
+  Y un registro de proyectos vacío                                                                                                        # pe.foncodes.gestion.steps.GestionSteps.unRegistroDeProyectosVacio()
+  Dado que existe el proyecto "PRY-2026-001" llamado "Biohuertos en Ccatcca" del 01/01/2026 al 31/12/2026 con presupuesto de 500000 soles # pe.foncodes.gestion.steps.GestionSteps.queExisteElProyecto(java.lang.String,java.lang.String,java.time.LocalDate,java.time.LocalDate,int)
+  Y una actividad "Riego" del 01/08/2026 al 01/10/2026 con avance de 100 %                                                                # pe.foncodes.gestion.steps.GestionSteps.unaActividad(java.lang.String,java.time.LocalDate,java.time.LocalDate,int)
+  Cuando consulto el estado de la actividad "Riego"                                                                                       # pe.foncodes.gestion.steps.GestionSteps.consultoElEstado(java.lang.String)
+  Entonces el estado de la actividad es "COMPLETADA"                                                                                      # pe.foncodes.gestion.steps.GestionSteps.elEstadoDeLaActividadEs(java.lang.String)
+
+@avance
+Esquema del escenario: Estado de una actividad según su plazo y avance                                                                    # features/gestion.feature:58
+  Dado que hoy es 22/10/2026                                                                                                              # pe.foncodes.gestion.steps.GestionSteps.queHoyEs(java.time.LocalDate)
+  Y un registro de proyectos vacío                                                                                                        # pe.foncodes.gestion.steps.GestionSteps.unRegistroDeProyectosVacio()
+  Dado que existe el proyecto "PRY-2026-001" llamado "Biohuertos en Ccatcca" del 01/01/2026 al 31/12/2026 con presupuesto de 500000 soles # pe.foncodes.gestion.steps.GestionSteps.queExisteElProyecto(java.lang.String,java.lang.String,java.time.LocalDate,java.time.LocalDate,int)
+  Y una actividad "Riego" del 01/11/2026 al 01/12/2026 con avance de 0 %                                                                  # pe.foncodes.gestion.steps.GestionSteps.unaActividad(java.lang.String,java.time.LocalDate,java.time.LocalDate,int)
+  Cuando consulto el estado de la actividad "Riego"                                                                                       # pe.foncodes.gestion.steps.GestionSteps.consultoElEstado(java.lang.String)
+  Entonces el estado de la actividad es "PENDIENTE"                                                                                       # pe.foncodes.gestion.steps.GestionSteps.elEstadoDeLaActividadEs(java.lang.String)
+
+@avance
+Escenario: Una actividad vencida informa sus días de atraso                                                                               # features/gestion.feature:61
+  Dado que hoy es 22/10/2026                                                                                                              # pe.foncodes.gestion.steps.GestionSteps.queHoyEs(java.time.LocalDate)
+  Y un registro de proyectos vacío                                                                                                        # pe.foncodes.gestion.steps.GestionSteps.unRegistroDeProyectosVacio()
+  Dado que existe el proyecto "PRY-2026-001" llamado "Biohuertos en Ccatcca" del 01/01/2026 al 31/12/2026 con presupuesto de 500000 soles # pe.foncodes.gestion.steps.GestionSteps.queExisteElProyecto(java.lang.String,java.lang.String,java.time.LocalDate,java.time.LocalDate,int)
+  Y una actividad "Cloración" del 01/08/2026 al 01/10/2026 con avance de 80 %                                                             # pe.foncodes.gestion.steps.GestionSteps.unaActividad(java.lang.String,java.time.LocalDate,java.time.LocalDate,int)
+  Cuando consulto el estado de la actividad "Cloración"                                                                                   # pe.foncodes.gestion.steps.GestionSteps.consultoElEstado(java.lang.String)
+  Entonces la actividad tiene 21 días de atraso                                                                                           # pe.foncodes.gestion.steps.GestionSteps.laActividadTieneDiasDeAtraso(int)
+
+@avance
+Escenario: El avance del proyecto se pondera por la duración de las actividades                                                           # features/gestion.feature:68
+  Dado que hoy es 22/10/2026                                                                                                              # pe.foncodes.gestion.steps.GestionSteps.queHoyEs(java.time.LocalDate)
+  Y un registro de proyectos vacío                                                                                                        # pe.foncodes.gestion.steps.GestionSteps.unRegistroDeProyectosVacio()
+  Dado que existe el proyecto "PRY-2026-001" llamado "Biohuertos en Ccatcca" del 01/01/2026 al 31/12/2026 con presupuesto de 500000 soles # pe.foncodes.gestion.steps.GestionSteps.queExisteElProyecto(java.lang.String,java.lang.String,java.time.LocalDate,java.time.LocalDate,int)
+  Y una actividad "Captación" del 01/01/2026 al 30/01/2026 con avance de 100 %                                                            # pe.foncodes.gestion.steps.GestionSteps.unaActividad(java.lang.String,java.time.LocalDate,java.time.LocalDate,int)
+  Y una actividad "Capacitación" del 01/02/2026 al 10/02/2026 con avance de 0 %                                                           # pe.foncodes.gestion.steps.GestionSteps.unaActividad(java.lang.String,java.time.LocalDate,java.time.LocalDate,int)
+  Entonces el avance del proyecto es 75 %                                                                                                 # pe.foncodes.gestion.steps.GestionSteps.elAvanceDelProyectoEs(int)
+
+@avance @historial
+Escenario: Actualizar el avance queda registrado en el historial                                                                          # features/gestion.feature:75
+  Dado que hoy es 22/10/2026                                                                                                              # pe.foncodes.gestion.steps.GestionSteps.queHoyEs(java.time.LocalDate)
+  Y un registro de proyectos vacío                                                                                                        # pe.foncodes.gestion.steps.GestionSteps.unRegistroDeProyectosVacio()
+  Dado que existe el proyecto "PRY-2026-001" llamado "Biohuertos en Ccatcca" del 01/01/2026 al 31/12/2026 con presupuesto de 500000 soles # pe.foncodes.gestion.steps.GestionSteps.queExisteElProyecto(java.lang.String,java.lang.String,java.time.LocalDate,java.time.LocalDate,int)
+  Y una actividad "Riego" del 01/02/2026 al 01/06/2026 con avance de 18 %                                                                 # pe.foncodes.gestion.steps.GestionSteps.unaActividad(java.lang.String,java.time.LocalDate,java.time.LocalDate,int)
+  Cuando actualizo el avance de la actividad "Riego" a 55 %                                                                               # pe.foncodes.gestion.steps.GestionSteps.actualizoElAvance(java.lang.String,int)
+  Entonces el historial indica "Avance actualizado: Riego: 18 % ? 55 %"                                                                   # pe.foncodes.gestion.steps.GestionSteps.elHistorialIndica(java.lang.String)
+
+@avance
+Escenario: Una actividad no puede salirse del periodo del proyecto                                                                        # features/gestion.feature:82
+  Dado que hoy es 22/10/2026                                                                                                              # pe.foncodes.gestion.steps.GestionSteps.queHoyEs(java.time.LocalDate)
+  Y un registro de proyectos vacío                                                                                                        # pe.foncodes.gestion.steps.GestionSteps.unRegistroDeProyectosVacio()
+  Dado que existe el proyecto "PRY-2026-001" llamado "Biohuertos en Ccatcca" del 01/01/2026 al 31/12/2026 con presupuesto de 500000 soles # pe.foncodes.gestion.steps.GestionSteps.queExisteElProyecto(java.lang.String,java.lang.String,java.time.LocalDate,java.time.LocalDate,int)
+  Cuando intento registrar la actividad "Fuera de plazo" del 01/03/2026 al 01/02/2027                                                     # pe.foncodes.gestion.steps.GestionSteps.intentoRegistrarLaActividad(java.lang.String,java.time.LocalDate,java.time.LocalDate)
+  Entonces el sistema rechaza la actividad con el mensaje "La actividad no puede terminar después del proyecto."                          # pe.foncodes.gestion.steps.GestionSteps.elSistemaRechazaLaActividad(java.lang.String)
+
+@situacion
+Esquema del escenario: Situación del proyecto según sus actividades retrasadas                                                            # features/gestion.feature:97
+  Dado que hoy es 22/10/2026                                                                                                              # pe.foncodes.gestion.steps.GestionSteps.queHoyEs(java.time.LocalDate)
+  Y un registro de proyectos vacío                                                                                                        # pe.foncodes.gestion.steps.GestionSteps.unRegistroDeProyectosVacio()
+  Dado que existe el proyecto "PRY-2026-001" llamado "Biohuertos en Ccatcca" del 01/01/2026 al 31/12/2026 con presupuesto de 500000 soles # pe.foncodes.gestion.steps.GestionSteps.queExisteElProyecto(java.lang.String,java.lang.String,java.time.LocalDate,java.time.LocalDate,int)
+  Y 0 actividades retrasadas                                                                                                              # pe.foncodes.gestion.steps.GestionSteps.actividadesRetrasadas(int)
+  Entonces la situación del proyecto es "NORMAL"                                                                                          # pe.foncodes.gestion.steps.GestionSteps.laSituacionDelProyectoEs(java.lang.String)
+
+@situacion
+Esquema del escenario: Situación del proyecto según sus actividades retrasadas                                                            # features/gestion.feature:98
+  Dado que hoy es 22/10/2026                                                                                                              # pe.foncodes.gestion.steps.GestionSteps.queHoyEs(java.time.LocalDate)
+  Y un registro de proyectos vacío                                                                                                        # pe.foncodes.gestion.steps.GestionSteps.unRegistroDeProyectosVacio()
+  Dado que existe el proyecto "PRY-2026-001" llamado "Biohuertos en Ccatcca" del 01/01/2026 al 31/12/2026 con presupuesto de 500000 soles # pe.foncodes.gestion.steps.GestionSteps.queExisteElProyecto(java.lang.String,java.lang.String,java.time.LocalDate,java.time.LocalDate,int)
+  Y 1 actividades retrasadas                                                                                                              # pe.foncodes.gestion.steps.GestionSteps.actividadesRetrasadas(int)
+  Entonces la situación del proyecto es "EN_RIESGO"                                                                                       # pe.foncodes.gestion.steps.GestionSteps.laSituacionDelProyectoEs(java.lang.String)
+
+@situacion
+Esquema del escenario: Situación del proyecto según sus actividades retrasadas                                                            # features/gestion.feature:99
+  Dado que hoy es 22/10/2026                                                                                                              # pe.foncodes.gestion.steps.GestionSteps.queHoyEs(java.time.LocalDate)
+  Y un registro de proyectos vacío                                                                                                        # pe.foncodes.gestion.steps.GestionSteps.unRegistroDeProyectosVacio()
+  Dado que existe el proyecto "PRY-2026-001" llamado "Biohuertos en Ccatcca" del 01/01/2026 al 31/12/2026 con presupuesto de 500000 soles # pe.foncodes.gestion.steps.GestionSteps.queExisteElProyecto(java.lang.String,java.lang.String,java.time.LocalDate,java.time.LocalDate,int)
+  Y 2 actividades retrasadas                                                                                                              # pe.foncodes.gestion.steps.GestionSteps.actividadesRetrasadas(int)
+  Entonces la situación del proyecto es "CRITICO"                                                                                         # pe.foncodes.gestion.steps.GestionSteps.laSituacionDelProyectoEs(java.lang.String)
+
+@situacion
+Escenario: Un proyecto con el plazo vencido es crítico                                                                                       # features/gestion.feature:102
+  Dado que hoy es 22/10/2026                                                                                                                 # pe.foncodes.gestion.steps.GestionSteps.queHoyEs(java.time.LocalDate)
+  Y un registro de proyectos vacío                                                                                                           # pe.foncodes.gestion.steps.GestionSteps.unRegistroDeProyectosVacio()
+  Dado que existe el proyecto "PRY-2026-002" llamado "Agua clorada en Cangalli" del 01/01/2026 al 01/10/2026 con presupuesto de 480000 soles # pe.foncodes.gestion.steps.GestionSteps.queExisteElProyecto(java.lang.String,java.lang.String,java.time.LocalDate,java.time.LocalDate,int)
+  Entonces la situación del proyecto es "CRITICO"                                                                                            # pe.foncodes.gestion.steps.GestionSteps.laSituacionDelProyectoEs(java.lang.String)
+
+@presupuesto
+Esquema del escenario: Presupuesto programado frente al ejecutado                                                                         # features/gestion.feature:117
+  Dado que hoy es 22/10/2026                                                                                                              # pe.foncodes.gestion.steps.GestionSteps.queHoyEs(java.time.LocalDate)
+  Y un registro de proyectos vacío                                                                                                        # pe.foncodes.gestion.steps.GestionSteps.unRegistroDeProyectosVacio()
+  Dado que existe el proyecto "PRY-2026-001" llamado "Biohuertos en Ccatcca" del 01/01/2026 al 31/12/2026 con presupuesto de 500000 soles # pe.foncodes.gestion.steps.GestionSteps.queExisteElProyecto(java.lang.String,java.lang.String,java.time.LocalDate,java.time.LocalDate,int)
+  Y una partida "Obras" con 100000 programados y 40000 ejecutados                                                                         # pe.foncodes.gestion.steps.GestionSteps.unaPartida(java.lang.String,int,int)
+  Entonces el saldo es 60000 soles y la ejecución es 40 %                                                                                 # pe.foncodes.gestion.steps.GestionSteps.elSaldoYLaEjecucion(int,int)
+  Y no excede lo programado                                                                                                               # pe.foncodes.gestion.steps.GestionSteps.excedeLoProgramado(java.lang.String)
+
+@presupuesto
+Esquema del escenario: Presupuesto programado frente al ejecutado                                                                         # features/gestion.feature:118
+  Dado que hoy es 22/10/2026                                                                                                              # pe.foncodes.gestion.steps.GestionSteps.queHoyEs(java.time.LocalDate)
+  Y un registro de proyectos vacío                                                                                                        # pe.foncodes.gestion.steps.GestionSteps.unRegistroDeProyectosVacio()
+  Dado que existe el proyecto "PRY-2026-001" llamado "Biohuertos en Ccatcca" del 01/01/2026 al 31/12/2026 con presupuesto de 500000 soles # pe.foncodes.gestion.steps.GestionSteps.queExisteElProyecto(java.lang.String,java.lang.String,java.time.LocalDate,java.time.LocalDate,int)
+  Y una partida "Obras" con 100000 programados y 100000 ejecutados                                                                        # pe.foncodes.gestion.steps.GestionSteps.unaPartida(java.lang.String,int,int)
+  Entonces el saldo es 0 soles y la ejecución es 100 %                                                                                    # pe.foncodes.gestion.steps.GestionSteps.elSaldoYLaEjecucion(int,int)
+  Y no excede lo programado                                                                                                               # pe.foncodes.gestion.steps.GestionSteps.excedeLoProgramado(java.lang.String)
+
+@presupuesto
+Esquema del escenario: Presupuesto programado frente al ejecutado                                                                         # features/gestion.feature:119
+  Dado que hoy es 22/10/2026                                                                                                              # pe.foncodes.gestion.steps.GestionSteps.queHoyEs(java.time.LocalDate)
+  Y un registro de proyectos vacío                                                                                                        # pe.foncodes.gestion.steps.GestionSteps.unRegistroDeProyectosVacio()
+  Dado que existe el proyecto "PRY-2026-001" llamado "Biohuertos en Ccatcca" del 01/01/2026 al 31/12/2026 con presupuesto de 500000 soles # pe.foncodes.gestion.steps.GestionSteps.queExisteElProyecto(java.lang.String,java.lang.String,java.time.LocalDate,java.time.LocalDate,int)
+  Y una partida "Obras" con 100000 programados y 120000 ejecutados                                                                        # pe.foncodes.gestion.steps.GestionSteps.unaPartida(java.lang.String,int,int)
+  Entonces el saldo es -20000 soles y la ejecución es 120 %                                                                               # pe.foncodes.gestion.steps.GestionSteps.elSaldoYLaEjecucion(int,int)
+  Y sí excede lo programado                                                                                                               # pe.foncodes.gestion.steps.GestionSteps.excedeLoProgramado(java.lang.String)
+
+22 Scenarios (22 passed)
+120 Steps (120 passed)
+0m0.788s
+
+
+[INFO] Tests run: 22, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.937 s -- in pe.foncodes.gestion.EjecutarCucumberTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 57, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jacoco:0.8.13:report (report) @ gestion-pruebas ---
+[INFO] Loading execution data file C:\Users\ale2702\Downloads\foncodes-pro\java-tests\target\jacoco.exec
+[INFO] Analyzed bundle 'FONCODES - Reglas de gestión (JUnit 5 + Cucumber)' with 9 classes
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  14.200 s
+[INFO] Finished at: 2026-11-12T19:39:32-05:00
+[INFO] ------------------------------------------------------------------------

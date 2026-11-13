@@ -1,0 +1,53 @@
+flowchart TB
+  subgraph NAV["NAVEGADOR (React + TypeScript)"]
+    direction TB
+    subgraph PRES["Presentación"]
+      P1["src/components<br/>Portal público"]
+      P2["src/gestion/pages<br/>Tablero, Proyectos, Detalle,<br/>Responsables, Reportes"]
+      P3["src/gestion/ui y src/hooks<br/>Componentes y hooks compartidos"]
+    end
+    subgraph APP["Aplicación"]
+      A1["src/gestion/store<br/>Estado y modo API/local"]
+      A2["src/gestion/api<br/>Cliente HTTP"]
+    end
+  end
+
+  subgraph DOM["DOMINIO (compartido por navegador y servidor)"]
+    D1["src/gestion/logic y types<br/>Reglas de negocio"]
+    D2["src/lib<br/>Validadores, contraste, tickets"]
+  end
+
+  subgraph SRV["SERVIDOR (Node + Express)"]
+    direction TB
+    subgraph SERV["Servicios"]
+      S1["server/app<br/>Rutas REST y errores"]
+      S2["server/service<br/>Casos de uso e historial"]
+    end
+    subgraph ACC["Acceso a datos"]
+      R1["server/repo<br/>Puertos (interfaces)"]
+      R2["server/mysqlRepo"]
+      R3["server/memoryRepo<br/>(pruebas)"]
+    end
+  end
+
+  DB[("MySQL 8.4<br/>database/schema.sql")]
+
+  P2 --> P3
+  P1 --> P3
+  P2 --> A1
+  A1 --> A2
+  A1 --> D1
+  P1 --> D2
+  A2 -- "HTTP/JSON" --> S1
+  S1 --> S2
+  S2 --> D1
+  S2 --> D2
+  S2 --> R1
+  R2 -. implementa .-> R1
+  R3 -. implementa .-> R1
+  R2 --> DB
+
+  QA["PRUEBAS: Vitest, Playwright, Cucumber,<br/>Selenium, JUnit 5"]
+  QA -. "verifica" .-> NAV
+  QA -. "verifica" .-> SRV
+  QA -. "verifica" .-> DOM

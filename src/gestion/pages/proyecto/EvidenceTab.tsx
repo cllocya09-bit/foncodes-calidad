@@ -1,0 +1,84 @@
+import React, { useState } from 'react';
+import { Trash2 } from 'lucide-react';
+import { useGestion } from '../../store';
+import { toISODate } from '../../logic';
+import type { Project } from '../../types';
+import { Button, EmptyState, fmtDate, SelectField, TextAreaField } from '../../ui';
+
+// ---------- Evidencias ----------
+
+export const EvidenceTab: React.FC<{ project: Project }> = ({ project }) => {
+  const { state, dispatch } = useGestion();
+  const acts = state.activities.filter((a) => a.projectId === project.id);
+  const items = state.evidence.filter((e) => e.projectId === project.id);
+  const [description, setDescription] = useState('');
+  const [activityId, setActivityId] = useState('');
+  const [authorId, setAuthorId] = useState(project.responsibleId);
+  const [fileName, setFileName] = useState('');
+  const [error, setError] = useState('');
+  const [filter, setFilter] = useState('');
+
+  const submit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (description.trim().length < 5) {
+      setError('Describa la evidencia (mínimo 5 caracteres).');
+      return;
+    }
+    setError('');
+    dispatch({
+      type: 'addEvidence',
+      evidence: { projectId: project.id, activityId: activityId || undefined, description: description.trim(), date: toISODate(new Date()), fileName: fileName || undefined, authorId },
+    });
+    setDescription('');
+    setFileName('');
+  };
+
+  const shown = items.filter((e) => !filter || e.activityId === filter);
+
+  return (
+    <div className="space-y-4">
+      <form onSubmit={submit} noValidate className="bg-white rounded-2xl border border-stone-200 p-4 grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="md:col-span-2">
+          <TextAreaField id="e-desc" label="Descripción de la evidencia" value={description} onChange={(e) => setDescription(e.target.value)} error={error} />
+        </div>
+        <SelectField id="e-act" label="Actividad relacionada" value={activityId} onChange={(e) => setActivityId(e.target.value)} placeholder="General del proyecto" options={acts.map((a) => ({ value: a.id, label: a.name }))} />
+        <SelectField id="e-author" label="Registrado por" value={authorId} onChange={(e) => setAuthorId(e.target.value)} options={state.people.map((p) => ({ value: p.id, label: p.name }))} />
+        <div className="md:col-span-2">
+          <label htmlFor="e-file" className="block text-xs font-medium text-stone-700 mb-1">Archivo de sustento (opcional)</label>
+          <input id="e-file" type="file" onChange={(e) => setFileName(e.target.files?.[0]?.name ?? '')} className="text-xs" />
+          <p className="mt-1 text-[11px] text-stone-500">En este prototipo solo se guarda el nombre del archivo, no su contenido.</p>
+        </div>
+        <div className="md:col-span-2 flex justify-end"><Button type="submit">Registrar evidencia</Button></div>
+      </form>
+
+      <div className="max-w-xs">
+        <SelectField id="e-filter" label="Filtrar por actividad" value={filter} onChange={(e) => setFilter(e.target.value)} placeholder="Todas" options={acts.map((a) => ({ value: a.id, label: a.name }))} />
+      </div>
+
+      {shown.length === 0 ? (
+        <EmptyState>No hay evidencias registradas.</EmptyState>
+      ) : (
+        <ul className="space-y-2">
+          {shown.map((ev) => (
+            <li key={ev.id} className="bg-white rounded-xl border border-stone-200 p-3 flex items-start justify-between gap-3">
+              <div>
+                <p className="font-medium text-stone-900">{ev.description}</p>
+                <p className="text-xs text-stone-600 mt-0.5">
+                  {fmtDate(ev.date)} · {state.people.find((p) => p.id === ev.authorId)?.name ?? 'Sin asignar'}
+                  {ev.activityId && ` · ${acts.find((a) => a.id === ev.activityId)?.name ?? ''}`}
+                  {ev.fileName && ` · ${ev.fileName}`}
+                </p>
+              </div>
+              <button
+                aria-label={`Eliminar evidencia: ${ev.description}`}
+                onClick={() => window.confirm('¿Eliminar esta evidencia?') && dispatch({ type: 'deleteEvidence', id: ev.id })}
+                className="p-1.5 rounded hover:bg-red-50 text-red-800 shrink-0"
+              ><Trash2 className="w-4 h-4" aria-hidden="true" /></button>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+};
+

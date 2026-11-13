@@ -1,0 +1,128 @@
+classDiagram
+  direction TB
+
+  %% ---------- SRP: cada clase/módulo con una sola razón de cambio ----------
+  class ProjectDetail {
+    <<page>>
+    +projectId string
+    +onBack() void
+  }
+  class ActivitiesTab { <<component>> }
+  class BudgetTab { <<component>> }
+  class EvidenceTab { <<component>> }
+  class HistoryTab { <<component>> }
+  ProjectDetail *-- ActivitiesTab
+  ProjectDetail *-- BudgetTab
+  ProjectDetail *-- EvidenceTab
+  ProjectDetail *-- HistoryTab
+
+  %% ---------- OCP: nuevos reportes sin modificar el código existente ----------
+  class ReportDefinition {
+    <<interface>>
+    +id string
+    +titulo string
+    +construir(state, hoy) ReportTable
+  }
+  class ReportRegistry {
+    <<module>>
+    +REPORTES ReportDefinition[]
+    +buildReport(id, state, hoy) ReportTable
+  }
+  class ReportsPage {
+    <<page>>
+    +usa ReportRegistry
+    +exportarCsv() void
+  }
+  ReportRegistry o-- "6" ReportDefinition
+  ReportsPage --> ReportRegistry
+
+  %% ---------- ISP: interfaces pequeñas por agregado ----------
+  class ProjectRepo {
+    <<interface>>
+    +listProjects()
+    +getProject(id)
+    +insertProject(p)
+    +updateProject(p)
+    +deleteProject(id)
+  }
+  class ActivityRepo {
+    <<interface>>
+    +getActivity(id)
+    +insertActivity(a)
+    +updateActivity(a)
+    +deleteActivity(id)
+  }
+  class BudgetRepo {
+    <<interface>>
+    +getBudgetEntry(id)
+    +insertBudgetEntry(b)
+    +updateBudgetEntry(b)
+    +deleteBudgetEntry(id)
+  }
+  class EvidenceRepo {
+    <<interface>>
+    +getEvidence(id)
+    +insertEvidence(e)
+    +deleteEvidence(id)
+  }
+  class PersonRepo {
+    <<interface>>
+    +listPeople()
+    +getPerson(id)
+    +insertPerson(p)
+    +deletePerson(id)
+    +countAssignments(id)
+  }
+  class HistoryRepo {
+    <<interface>>
+    +addHistory(h)
+  }
+  class MaintenanceRepo {
+    <<interface>>
+    +getState()
+    +resetDemo()
+    +ping()
+  }
+  class Repo {
+    <<interface>>
+  }
+  Repo --|> ProjectRepo
+  Repo --|> ActivityRepo
+  Repo --|> BudgetRepo
+  Repo --|> EvidenceRepo
+  Repo --|> PersonRepo
+  Repo --|> HistoryRepo
+  Repo --|> MaintenanceRepo
+
+  %% ---------- LSP: toda implementación respeta el mismo contrato ----------
+  class MysqlRepo
+  class MemoryRepo
+  class RepoContractTest {
+    <<test>>
+    +se ejecuta sobre MemoryRepo
+    +se ejecuta sobre MysqlRepo si hay credenciales
+  }
+  MysqlRepo ..|> Repo
+  MemoryRepo ..|> Repo
+  RepoContractTest ..> Repo : mismas expectativas
+
+  %% ---------- DIP: la interfaz de usuario depende de abstracciones ----------
+  class GestionGateway {
+    <<interface>>
+    +health() void
+    +getState() GestionState
+    +apply(action) void
+  }
+  class ApiClient {
+    <<module>>
+  }
+  class GestionProvider {
+    <<component>>
+    +gateway GestionGateway
+  }
+  class GestionService {
+    -repo Repo
+  }
+  ApiClient ..|> GestionGateway
+  GestionProvider --> GestionGateway
+  GestionService --> Repo

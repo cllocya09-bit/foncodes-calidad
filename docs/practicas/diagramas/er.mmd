@@ -1,0 +1,65 @@
+erDiagram
+  RESPONSABLES ||--o{ PROYECTOS : "dirige"
+  RESPONSABLES ||--o{ ACTIVIDADES : "ejecuta"
+  RESPONSABLES ||--o{ EVIDENCIAS : "registra"
+  PROYECTOS ||--o{ ACTIVIDADES : "tiene"
+  PROYECTOS ||--o{ PARTIDAS : "presupuesta"
+  PROYECTOS ||--o{ EVIDENCIAS : "sustenta"
+  PROYECTOS ||--o{ HISTORIAL : "registra cambios"
+  ACTIVIDADES |o--o{ EVIDENCIAS : "se respalda con"
+
+  RESPONSABLES {
+    varchar_40 id PK
+    varchar_120 nombre UK
+    varchar_80 cargo
+    varchar_120 correo
+  }
+  PROYECTOS {
+    varchar_40 id PK
+    varchar_30 codigo UK
+    varchar_200 nombre
+    varchar_40 departamento
+    varchar_60 provincia
+    varchar_60 distrito
+    text descripcion
+    enum estado
+    date fecha_inicio
+    date fecha_fin
+    decimal_14_2 presupuesto
+    varchar_40 responsable_id FK
+  }
+  ACTIVIDADES {
+    varchar_40 id PK
+    varchar_40 proyecto_id FK
+    varchar_200 nombre
+    varchar_40 responsable_id FK
+    date fecha_inicio
+    date fecha_fin
+    tinyint avance
+    decimal_12_2 meta_programada
+    decimal_12_2 meta_lograda
+    varchar_40 meta_unidad
+  }
+  PARTIDAS {
+    varchar_40 id PK
+    varchar_40 proyecto_id FK
+    varchar_160 concepto
+    decimal_14_2 programado
+    decimal_14_2 ejecutado
+  }
+  EVIDENCIAS {
+    varchar_40 id PK
+    varchar_40 proyecto_id FK
+    varchar_40 actividad_id FK
+    varchar_500 descripcion
+    date fecha
+    varchar_255 archivo
+    varchar_40 autor_id FK
+  }
+  HISTORIAL {
+    varchar_40 id PK
+    varchar_40 proyecto_id FK
+    datetime_3 fecha_hora
+    varchar_80 accion
+    varchar_500 detalle
+  }

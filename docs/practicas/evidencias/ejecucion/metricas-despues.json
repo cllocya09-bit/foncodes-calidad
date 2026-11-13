@@ -1,0 +1,240 @@
+{
+ "etapa": "despues",
+ "umbrales": {
+  "complexity": 12,
+  "max_lines_per_function": 80,
+  "max_lines": 400
+ },
+ "advertencias": {
+  "complexity": 5,
+  "max-lines-per-function": 20,
+  "max-lines": 3
+ },
+ "detalle": [
+  {
+   "archivo": "server/mysqlRepo.ts",
+   "regla": "complexity",
+   "linea": 255,
+   "mensaje": "Function 'splitStatements' has a complexity of 17. Maximum allowed is 12."
+  },
+  {
+   "archivo": "src/App.tsx",
+   "regla": "max-lines-per-function",
+   "linea": 22,
+   "mensaje": "Function 'App' has too many lines (155). Maximum allowed is 80."
+  },
+  {
+   "archivo": "src/components/AnalysisModal.tsx",
+   "regla": "max-lines-per-function",
+   "linea": 15,
+   "mensaje": "Arrow function has too many lines (171). Maximum allowed is 80."
+  },
+  {
+   "archivo": "src/components/CitizenConsultation.tsx",
+   "regla": "max-lines-per-function",
+   "linea": 20,
+   "mensaje": "Arrow function has too many lines (355). Maximum allowed is 80."
+  },
+  {
+   "archivo": "src/components/CitizenConsultation.tsx",
+   "regla": "complexity",
+   "linea": 20,
+   "mensaje": "Arrow function has a complexity of 14. Maximum allowed is 12."
+  },
+  {
+   "archivo": "src/components/DigitalFilingModal.tsx",
+   "regla": "max-lines-per-function",
+   "linea": 21,
+   "mensaje": "Arrow function has too many lines (322). Maximum allowed is 80."
+  },
+  {
+   "archivo": "src/components/DigitalFilingModal.tsx",
+   "regla": "complexity",
+   "linea": 21,
+   "mensaje": "Arrow function has a complexity of 17. Maximum allowed is 12."
+  },
+  {
+   "archivo": "src/components/DigitalFilingModal.tsx",
+   "regla": "complexity",
+   "linea": 81,
+   "mensaje": "Arrow function has a complexity of 16. Maximum allowed is 12."
+  },
+  {
+   "archivo": "src/components/Footer.tsx",
+   "regla": "max-lines-per-function",
+   "linea": 14,
+   "mensaje": "Arrow function has too many lines (107). Maximum allowed is 80."
+  },
+  {
+   "archivo": "src/components/Header.tsx",
+   "regla": "max-lines-per-function",
+   "linea": 39,
+   "mensaje": "Arrow function has too many lines (186). Maximum allowed is 80."
+  },
+  {
+   "archivo": "src/components/Hero.tsx",
+   "regla": "max-lines-per-function",
+   "linea": 17,
+   "mensaje": "Arrow function has too many lines (173). Maximum allowed is 80."
+  },
+  {
+   "archivo": "src/components/PeruMapVector.tsx",
+   "regla": "max-lines-per-function",
+   "linea": 14,
+   "mensaje": "Arrow function has too many lines (172). Maximum allowed is 80."
+  },
+  {
+   "archivo": "src/components/PeruMapVector.tsx",
+   "regla": "complexity",
+   "linea": 14,
+   "mensaje": "Arrow function has a complexity of 23. Maximum allowed is 12."
+  },
+  {
+   "archivo": "src/components/ProgramsShowcase.tsx",
+   "regla": "max-lines-per-function",
+   "linea": 15,
+   "mensaje": "Arrow function has too many lines (413). Maximum allowed is 80."
+  },
+  {
+   "archivo": "src/components/ProgramsShowcase.tsx",
+   "regla": "max-lines",
+   "linea": 431,
+   "mensaje": "File has too many lines (422). Maximum allowed is 400."
+  },
+  {
+   "archivo": "src/components/ProjectsMapExplorer.tsx",
+   "regla": "max-lines-per-function",
+   "linea": 23,
+   "mensaje": "Arrow function has too many lines (331). Maximum allowed is 80."
+  },
+  {
+   "archivo": "src/components/QualityComparisonSection.tsx",
+   "regla": "max-lines-per-function",
+   "linea": 12,
+   "mensaje": "Arrow function has too many lines (161). Maximum allowed is 80."
+  },
+  {
+   "archivo": "src/components/SoftwareQualitySuite.tsx",
+   "regla": "max-lines-per-function",
+   "linea": 20,
+   "mensaje": "Arrow function has too many lines (163). Maximum allowed is 80."
+  },
+  {
+   "archivo": "src/components/qa/TestsTab.tsx",
+   "regla": "max-lines-per-function",
+   "linea": 22,
+   "mensaje": "Arrow function has too many lines (166). Maximum allowed is 80."
+  },
+  {
+   "archivo": "src/components/qa/TestsTab.tsx",
+   "regla": "max-lines-per-function",
+   "linea": 94,
+   "mensaje": "Arrow function has too many lines (95). Maximum allowed is 80."
+  },
+  {
+   "archivo": "src/data/mockData.ts",
+   "regla": "max-lines",
+   "linea": 406,
+   "mensaje": "File has too many lines (446). Maximum allowed is 400."
+  },
+  {
+   "archivo": "src/gestion/GestionApp.tsx",
+   "regla": "max-lines-per-function",
+   "linea": 20,
+   "mensaje": "Arrow function has too many lines (94). Maximum allowed is 80."
+  },
+  {
+   "archivo": "src/gestion/pages/Dashboard.tsx",
+   "regla": "max-lines-per-function",
+   "linea": 16,
+   "mensaje": "Arrow function has too many lines (167). Maximum allowed is 80."
+  },
+  {
+   "archivo": "src/gestion/pages/ProjectDetail.tsx",
+   "regla": "max-lines-per-function",
+   "linea": 16,
+   "mensaje": "Arrow function has too many lines (84). Maximum allowed is 80."
+  },
+  {
+   "archivo": "src/gestion/pages/Projects.tsx",
+   "regla": "max-lines-per-function",
+   "linea": 20,
+   "mensaje": "Arrow function has too many lines (82). Maximum allowed is 80."
+  },
+  {
+   "archivo": "src/gestion/pages/Projects.tsx",
+   "regla": "max-lines-per-function",
+   "linea": 105,
+   "mensaje": "Arrow function has too many lines (102). Maximum allowed is 80."
+  },
+  {
+   "archivo": "src/gestion/seed.ts",
+   "regla": "max-lines-per-function",
+   "linea": 5,
+   "mensaje": "Function 'createSeed' has too many lines (85). Maximum allowed is 80."
+  },
+  {
+   "archivo": "src/qa/testSuite.ts",
+   "regla": "max-lines",
+   "linea": 413,
+   "mensaje": "File has too many lines (434). Maximum allowed is 400."
+  }
+ ],
+ "archivos_mas_largos": [
+  [
+   "src/components/ProgramsShowcase.tsx",
+   452
+  ],
+  [
+   "src/qa/testSuite.ts",
+   448
+  ],
+  [
+   "src/components/CitizenConsultation.tsx",
+   399
+  ],
+  [
+   "src/components/ProjectsMapExplorer.tsx",
+   379
+  ],
+  [
+   "src/components/DigitalFilingModal.tsx",
+   366
+  ],
+  [
+   "server/mysqlRepo.ts",
+   285
+  ],
+  [
+   "server/service.ts",
+   271
+  ],
+  [
+   "src/gestion/store.tsx",
+   244
+  ],
+  [
+   "src/gestion/logic.ts",
+   233
+  ],
+  [
+   "src/components/Header.tsx",
+   222
+  ],
+  [
+   "src/gestion/pages/Projects.tsx",
+   211
+  ],
+  [
+   "src/App.tsx",
+   202
+  ]
+ ],
+ "total_lineas": 7804,
+ "duplicacion": {
+  "clones": 1,
+  "lineas_duplicadas": 11,
+  "lineas_totales": 7946,
+  "porcentaje": 0.13843443241882708
+ }
+}

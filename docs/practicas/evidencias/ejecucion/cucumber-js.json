@@ -1,0 +1,680 @@
+[
+  {
+    "description": "  Como ciudadano\n  Quiero consultar mi estado en el padrón con mi DNI\n  Para saber si soy beneficiario de FONCODES",
+    "elements": [
+      {
+        "description": "",
+        "id": "consulta-ciudadana-de-beneficiarios;consultar-un-beneficiario-con-dni-válido",
+        "keyword": "Escenario",
+        "line": 11,
+        "name": "Consultar un beneficiario con DNI válido",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 728360700
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 705067300
+            },
+            "arguments": [],
+            "keyword": "Dado ",
+            "line": 8,
+            "name": "que abro el portal público",
+            "match": {
+              "location": "bdd\\steps\\steps.ts:7"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 623970499
+            },
+            "arguments": [],
+            "keyword": "Cuando ",
+            "line": 12,
+            "name": "consulto el DNI \"45812903\" desde el inicio",
+            "match": {
+              "location": "bdd\\steps\\steps.ts:12"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 10798299
+            },
+            "arguments": [],
+            "keyword": "Entonces ",
+            "line": 13,
+            "name": "veo al beneficiario \"Quispe Huamán\"",
+            "match": {
+              "location": "bdd\\steps\\steps.ts:17"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 42953400
+            },
+            "keyword": "After",
+            "hidden": true
+          }
+        ],
+        "tags": [
+          {
+            "name": "@consulta",
+            "line": 10
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "consulta-ciudadana-de-beneficiarios;un-dni-inválido-muestra-un-mensaje-de-validación",
+        "keyword": "Esquema del escenario",
+        "line": 22,
+        "name": "Un DNI inválido muestra un mensaje de validación",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 496527099
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 605491999
+            },
+            "arguments": [],
+            "keyword": "Dado ",
+            "line": 8,
+            "name": "que abro el portal público",
+            "match": {
+              "location": "bdd\\steps\\steps.ts:7"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 344504300
+            },
+            "arguments": [],
+            "keyword": "Cuando ",
+            "line": 17,
+            "name": "verifico el DNI \"1234567\" en la consulta ciudadana",
+            "match": {
+              "location": "bdd\\steps\\steps.ts:21"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 9342300
+            },
+            "arguments": [],
+            "keyword": "Entonces ",
+            "line": 18,
+            "name": "veo el mensaje de validación \"Longitud inválida (7\"",
+            "match": {
+              "location": "bdd\\steps\\steps.ts:28"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 31417900
+            },
+            "keyword": "After",
+            "hidden": true
+          }
+        ],
+        "tags": [
+          {
+            "name": "@consulta",
+            "line": 15
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "consulta-ciudadana-de-beneficiarios;un-dni-inválido-muestra-un-mensaje-de-validación",
+        "keyword": "Esquema del escenario",
+        "line": 23,
+        "name": "Un DNI inválido muestra un mensaje de validación",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 467046899
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 617076800
+            },
+            "arguments": [],
+            "keyword": "Dado ",
+            "line": 8,
+            "name": "que abro el portal público",
+            "match": {
+              "location": "bdd\\steps\\steps.ts:7"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 155384600
+            },
+            "arguments": [],
+            "keyword": "Cuando ",
+            "line": 17,
+            "name": "verifico el DNI \"123456789\" en la consulta ciudadana",
+            "match": {
+              "location": "bdd\\steps\\steps.ts:21"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 8917999
+            },
+            "arguments": [],
+            "keyword": "Entonces ",
+            "line": 18,
+            "name": "veo el mensaje de validación \"Longitud inválida (9\"",
+            "match": {
+              "location": "bdd\\steps\\steps.ts:28"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 30835399
+            },
+            "keyword": "After",
+            "hidden": true
+          }
+        ],
+        "tags": [
+          {
+            "name": "@consulta",
+            "line": 15
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "consulta-ciudadana-de-beneficiarios;el-mapa-filtra-las-obras-por-departamento",
+        "keyword": "Escenario",
+        "line": 26,
+        "name": "El mapa filtra las obras por departamento",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 448932200
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 653336199
+            },
+            "arguments": [],
+            "keyword": "Dado ",
+            "line": 8,
+            "name": "que abro el portal público",
+            "match": {
+              "location": "bdd\\steps\\steps.ts:7"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 362630400
+            },
+            "arguments": [],
+            "keyword": "Cuando ",
+            "line": 27,
+            "name": "selecciono el departamento \"Cusco\" en el mapa",
+            "match": {
+              "location": "bdd\\steps\\steps.ts:32"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 7448199
+            },
+            "arguments": [],
+            "keyword": "Entonces ",
+            "line": 28,
+            "name": "veo la obra de \"Ccatcca\" en el directorio de proyectos",
+            "match": {
+              "location": "bdd\\steps\\steps.ts:38"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 41774300
+            },
+            "keyword": "After",
+            "hidden": true
+          }
+        ],
+        "tags": [
+          {
+            "name": "@mapa",
+            "line": 25
+          }
+        ],
+        "type": "scenario"
+      }
+    ],
+    "id": "consulta-ciudadana-de-beneficiarios",
+    "line": 2,
+    "keyword": "Característica",
+    "name": "Consulta ciudadana de beneficiarios",
+    "tags": [],
+    "uri": "bdd\\features\\consulta.feature"
+  },
+  {
+    "description": "  Como responsable de seguimiento\n  Quiero centralizar los proyectos y ver los retrasos\n  Para tomar decisiones con información actualizada",
+    "elements": [
+      {
+        "description": "",
+        "id": "sistema-web-de-gestión-de-proyectos-sociales;el-tablero-alerta-de-las-actividades-retrasadas",
+        "keyword": "Escenario",
+        "line": 11,
+        "name": "El tablero alerta de las actividades retrasadas",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 436596200
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 654089599
+            },
+            "arguments": [],
+            "keyword": "Dado ",
+            "line": 8,
+            "name": "que abro el sistema de gestión",
+            "match": {
+              "location": "bdd\\steps\\steps.ts:44"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 5237100
+            },
+            "arguments": [],
+            "keyword": "Entonces ",
+            "line": 12,
+            "name": "el tablero muestra la sección \"Actividades retrasadas\"",
+            "match": {
+              "location": "bdd\\steps\\steps.ts:49"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 6508000
+            },
+            "arguments": [],
+            "keyword": "Y ",
+            "line": 13,
+            "name": "el tablero lista \"Instalación del sistema de cloración\" entre las actividades retrasadas",
+            "match": {
+              "location": "bdd\\steps\\steps.ts:53"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 31138599
+            },
+            "keyword": "After",
+            "hidden": true
+          }
+        ],
+        "tags": [
+          {
+            "name": "@tablero",
+            "line": 10
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "sistema-web-de-gestión-de-proyectos-sociales;registrar-un-proyecto-nuevo",
+        "keyword": "Escenario",
+        "line": 16,
+        "name": "Registrar un proyecto nuevo",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 443495600
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 660645999
+            },
+            "arguments": [],
+            "keyword": "Dado ",
+            "line": 8,
+            "name": "que abro el sistema de gestión",
+            "match": {
+              "location": "bdd\\steps\\steps.ts:44"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 318378300
+            },
+            "arguments": [],
+            "keyword": "Cuando ",
+            "line": 17,
+            "name": "registro el proyecto \"PRY-BDD-001\" llamado \"Proyecto creado con Cucumber\" en \"Puno\", distrito \"Juli\", del \"2026-11-01\" al \"2027-03-01\" con presupuesto 100000",
+            "match": {
+              "location": "bdd\\steps\\steps.ts:58"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 9375599
+            },
+            "arguments": [],
+            "keyword": "Entonces ",
+            "line": 18,
+            "name": "veo el proyecto \"Proyecto creado con Cucumber\" en la lista de proyectos",
+            "match": {
+              "location": "bdd\\steps\\steps.ts:76"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 30647899
+            },
+            "keyword": "After",
+            "hidden": true
+          }
+        ],
+        "tags": [
+          {
+            "name": "@proyectos",
+            "line": 15
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "sistema-web-de-gestión-de-proyectos-sociales;no-se-permite-un-código-de-proyecto-duplicado",
+        "keyword": "Escenario",
+        "line": 21,
+        "name": "No se permite un código de proyecto duplicado",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 430756900
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 650144599
+            },
+            "arguments": [],
+            "keyword": "Dado ",
+            "line": 8,
+            "name": "que abro el sistema de gestión",
+            "match": {
+              "location": "bdd\\steps\\steps.ts:44"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 285016100
+            },
+            "arguments": [],
+            "keyword": "Cuando ",
+            "line": 22,
+            "name": "registro el proyecto \"PRY-2026-001\" llamado \"Otro proyecto distinto\" en \"Cusco\", distrito \"Ccatcca\", del \"2026-11-01\" al \"2027-03-01\" con presupuesto 100000",
+            "match": {
+              "location": "bdd\\steps\\steps.ts:58"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 7263899
+            },
+            "arguments": [],
+            "keyword": "Entonces ",
+            "line": 23,
+            "name": "veo el error \"registro duplicado\"",
+            "match": {
+              "location": "bdd\\steps\\steps.ts:81"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 31543400
+            },
+            "keyword": "After",
+            "hidden": true
+          }
+        ],
+        "tags": [
+          {
+            "name": "@proyectos",
+            "line": 20
+          },
+          {
+            "name": "@duplicados",
+            "line": 20
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "sistema-web-de-gestión-de-proyectos-sociales;actualizar-el-avance-de-una-actividad-queda-en-el-historial",
+        "keyword": "Escenario",
+        "line": 26,
+        "name": "Actualizar el avance de una actividad queda en el historial",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 456638599
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 661298399
+            },
+            "arguments": [],
+            "keyword": "Dado ",
+            "line": 8,
+            "name": "que abro el sistema de gestión",
+            "match": {
+              "location": "bdd\\steps\\steps.ts:44"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 154306499
+            },
+            "arguments": [],
+            "keyword": "Cuando ",
+            "line": 27,
+            "name": "abro el proyecto \"Biohuertos y riego tecnificado en Ccatcca\"",
+            "match": {
+              "location": "bdd\\steps\\steps.ts:85"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 33662299
+            },
+            "arguments": [],
+            "keyword": "Y ",
+            "line": 28,
+            "name": "cambio el avance de la actividad \"Módulos de crianza de cuyes\" a 55",
+            "match": {
+              "location": "bdd\\steps\\steps.ts:90"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 292616700
+            },
+            "arguments": [],
+            "keyword": "Entonces ",
+            "line": 29,
+            "name": "el historial del proyecto muestra \"18 % → 55 %\"",
+            "match": {
+              "location": "bdd\\steps\\steps.ts:96"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 32343899
+            },
+            "keyword": "After",
+            "hidden": true
+          }
+        ],
+        "tags": [
+          {
+            "name": "@avance",
+            "line": 25
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "sistema-web-de-gestión-de-proyectos-sociales;exportar-el-reporte-de-ejecución-presupuestal",
+        "keyword": "Escenario",
+        "line": 32,
+        "name": "Exportar el reporte de ejecución presupuestal",
+        "steps": [
+          {
+            "result": {
+              "status": "passed",
+              "duration": 694550699
+            },
+            "keyword": "Before",
+            "hidden": true
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 658232299
+            },
+            "arguments": [],
+            "keyword": "Dado ",
+            "line": 8,
+            "name": "que abro el sistema de gestión",
+            "match": {
+              "location": "bdd\\steps\\steps.ts:44"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 224296399
+            },
+            "arguments": [],
+            "keyword": "Cuando ",
+            "line": 33,
+            "name": "elijo el reporte \"presupuesto\" y lo exporto a CSV",
+            "match": {
+              "location": "bdd\\steps\\steps.ts:101"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 1937000
+            },
+            "arguments": [],
+            "keyword": "Entonces ",
+            "line": 34,
+            "name": "se descarga un archivo CSV de \"presupuesto\"",
+            "match": {
+              "location": "bdd\\steps\\steps.ts:108"
+            }
+          },
+          {
+            "result": {
+              "status": "passed",
+              "duration": 53905399
+            },
+            "keyword": "After",
+            "hidden": true
+          }
+        ],
+        "tags": [
+          {
+            "name": "@reportes",
+            "line": 31
+          }
+        ],
+        "type": "scenario"
+      }
+    ],
+    "id": "sistema-web-de-gestión-de-proyectos-sociales",
+    "line": 2,
+    "keyword": "Característica",
+    "name": "Sistema web de gestión de proyectos sociales",
+    "tags": [],
+    "uri": "bdd\\features\\gestion.feature"
+  }
+]

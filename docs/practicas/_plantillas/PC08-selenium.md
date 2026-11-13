@@ -1,0 +1,108 @@
+# Práctica de Campo 8 — Prueba funcional automatizada con Selenium
+
+> Generado el {{FECHA}}. La prueba interactúa con la **aplicación real** (compilación de producción servida con `vite preview`) en Microsoft Edge. Las capturas son las que tomó el propio script durante la ejecución; no hay imágenes simuladas.
+
+## 1. Flujo principal seleccionado
+
+| Elemento | Contenido |
+|---|---|
+| Funcionalidad | CU-01: registrar un proyecto y dar seguimiento al avance de una actividad |
+| Usuario que lo ejecuta | Jefe de proyecto (con el rol de monitor para el avance) |
+| Condiciones previas | Aplicación compilada (`npm run build`); Microsoft Edge instalado; puerto 4175 libre |
+| Pasos automatizados | 1. Abrir el tablero · 2. Registrar un proyecto válido · 3. Agregar una actividad · 4. Actualizar el avance y ver el historial · 5. Probar un código duplicado (flujo de error) |
+
+## 2. Caso de prueba
+
+| Campo | Valor |
+|---|---|
+| Identificador | CP-065 / CP-SEL-01 |
+| Nombre | Registrar un proyecto y dar seguimiento al avance (Selenium + Edge) |
+| Objetivo | Verificar de punta a punta que el flujo principal funciona en un navegador real y que el sistema rechaza un código duplicado |
+| Precondiciones | Aplicación en modo local (sin datos previos); Edge 157 o superior |
+| Historias y criterios | HU-01, HU-02, HU-03, HU-04 · CA-01.1, CA-02.1, CA-03.1, CA-04.2 |
+
+### Datos de prueba (ficticios)
+
+| Dato | Valor |
+|---|---|
+| Código | `PRY-SEL-001` |
+| Nombre | `Canal de riego en Yungay (prueba Selenium)` |
+| Departamento / distrito | Áncash / Yungay |
+| Periodo | 01/12/2026 al 30/06/2027 |
+| Presupuesto | S/ 150 000 |
+| Actividad | `Capacitación de regantes` |
+| Avance nuevo | 40 % |
+
+### Pasos, resultado esperado y resultado obtenido
+
+| N.º | Paso de ejecución | Resultado esperado | Resultado obtenido (ejecución real) |
+|---|---|---|---|
+| 1 | Abrir `/#/gestion` | Título "Gestión de Proyectos Sociales" y encabezado "Tablero" | {{SEL_1}} |
+| 2 | Proyectos → Nuevo proyecto → completar el formulario → Registrar | El diálogo se cierra y el proyecto aparece en la lista | {{SEL_2}} |
+| 3 | Abrir el proyecto → Nueva actividad → completar → Registrar | La actividad aparece en la tabla | {{SEL_3}} |
+| 4 | Cambiar el avance a 40 y salir del campo → pestaña Historial | El historial muestra "Capacitación de regantes: 0 % → 40 %" | {{SEL_4}} |
+| 5 | Volver → Nuevo proyecto → mismo código → Registrar | Mensaje "registro duplicado" y no se guarda | {{SEL_5}} |
+
+**Estado general:** {{SEL_ESTADO}} (ejecución del {{FECHA}}; salida completa en `evidencias/ejecucion/selenium.txt`).
+
+## 3. Automatización
+
+| Elemento | Detalle |
+|---|---|
+| Herramienta | **Selenium WebDriver 4.51** (`selenium-webdriver` para Node.js) |
+| Navegador y controlador | Microsoft Edge, en modo sin ventana (`--headless=new`), 1366×900. El controlador (`msedgedriver`) lo descarga automáticamente *Selenium Manager* |
+| Ejecutor de pruebas | `node:test` con `tsx` |
+| Servidor | El propio script levanta `vite preview` en el puerto 4175 y lo cierra al terminar |
+| Archivo | [`selenium/flujo-principal.test.ts`](../../selenium/flujo-principal.test.ts) |
+| Comando | `npm run selenium` |
+| Esperas | Explícitas (`driver.wait(until.elementLocated…)`, hasta 10 s); no hay pausas fijas |
+
+### 3.1 Selectores empleados
+
+| Elemento | Selector | Tipo | Motivo |
+|---|---|---|---|
+| Encabezado del tablero | `//h1[normalize-space()='Tablero']` | XPath | Texto visible estable |
+| Menú "Proyectos" | `//nav[@aria-label='Sistema de gestión']//button[normalize-space()='Proyectos']` | XPath | Se apoya en el nombre accesible del menú |
+| Botones de acción | `//button[normalize-space(.)='<texto>' or @aria-label='<texto>']` | XPath | Cubre botones con texto y con `aria-label` |
+| Campos del proyecto | `#p-code`, `#p-name`, `#p-dis`, `#p-start`, `#p-end`, `#p-budget` | ID (`By.id`) | Cada campo tiene un `id` único asociado a su `<label>` |
+| Lista desplegable | `//select[@id='p-dep']/option[normalize-space()='Áncash']` | XPath | Selecciona la opción por su texto |
+| Campo de avance | `//input[@aria-label='Avance de <actividad> (porcentaje)']` | XPath | Aprovecha la etiqueta accesible |
+| Mensaje de error | `//*[@role='dialog']//p[@role='alert' and contains(., 'registro duplicado')]` | XPath | Verifica el rol `alert` |
+
+**Dato técnico:** los campos `<input type="date">` dependen del idioma del navegador; por eso la prueba asigna el valor ISO con el *setter* nativo y dispara el evento `input`, para que React lo detecte. Es una técnica estándar para estos controles.
+
+## 4. Evidencias de ejecución
+
+Capturas generadas por el script en cada paso:
+
+| Paso | Captura |
+|---|---|
+| 1. Tablero | ![](evidencias/capturas/selenium-01-tablero.png) |
+| 2. Formulario completado | ![](evidencias/capturas/selenium-02-formulario-proyecto.png) |
+| 2. Proyecto en la lista | ![](evidencias/capturas/selenium-03-proyecto-en-lista.png) |
+| 3. Actividad registrada | ![](evidencias/capturas/selenium-04-actividad-registrada.png) |
+| 4. Historial con 0 % → 40 % | ![](evidencias/capturas/selenium-05-historial-avance.png) |
+| 5. Error por código duplicado | ![](evidencias/capturas/selenium-06-error-codigo-duplicado.png) |
+
+Salida de la ejecución:
+
+```
+{{SELENIUM_SALIDA}}
+```
+
+## 5. Limitaciones de esta prueba
+
+- Se ejecutó solo en Microsoft Edge; no se probó en Firefox ni en Safari.
+- Cubre el flujo en modo local (sin base de datos). La misma interfaz con MySQL queda pendiente (R-01).
+- No hay archivo de Selenium IDE (`.side`); se eligió WebDriver porque permite esperas explícitas y versionar el código.
+
+## Entregables
+
+| Entregable | Dónde está |
+|---|---|
+| Caso de prueba funcional | Sección 2 |
+| Script automatizado | `selenium/flujo-principal.test.ts` |
+| Datos de prueba | Sección 2 |
+| Documentación de pasos | Secciones 2 y 3 |
+| Resultado esperado | Sección 2 |
+| Evidencias de ejecución | Sección 4 y `evidencias/` |

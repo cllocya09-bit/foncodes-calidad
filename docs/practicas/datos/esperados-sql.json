@@ -1,0 +1,101 @@
+{
+ "nota": "Valores esperados calculados con la lógica TypeScript; fecha de referencia 22/10/2026 (los datos demo son relativos a CURDATE()).",
+ "conteos": {
+  "responsables": 5,
+  "proyectos": 5,
+  "actividades": 12,
+  "partidas": 10,
+  "evidencias": 4,
+  "historial": 3
+ },
+ "proyectos": [
+  {
+   "codigo": "PRY-2026-001",
+   "avance_proyecto": 60,
+   "asignado": 2400000,
+   "programado": 2400000,
+   "ejecutado": 1350000,
+   "saldo": 1050000,
+   "porcentaje_ejecucion": 56,
+   "cumplimiento_metas": 59
+  },
+  {
+   "codigo": "PRY-2026-002",
+   "avance_proyecto": 77,
+   "asignado": 480000,
+   "programado": 480000,
+   "ejecutado": 490000,
+   "saldo": -10000,
+   "porcentaje_ejecucion": 102,
+   "cumplimiento_metas": 47
+  },
+  {
+   "codigo": "PRY-2026-003",
+   "avance_proyecto": 100,
+   "asignado": 1850000,
+   "programado": 1850000,
+   "ejecutado": 1838000,
+   "saldo": 12000,
+   "porcentaje_ejecucion": 99,
+   "cumplimiento_metas": 100
+  },
+  {
+   "codigo": "PRY-2026-004",
+   "avance_proyecto": 26,
+   "asignado": 1200000,
+   "programado": 1200000,
+   "ejecutado": 510000,
+   "saldo": 690000,
+   "porcentaje_ejecucion": 43,
+   "cumplimiento_metas": 38
+  },
+  {
+   "codigo": "PRY-2026-005",
+   "avance_proyecto": 0,
+   "asignado": 750000,
+   "programado": 750000,
+   "ejecutado": 0,
+   "saldo": 750000,
+   "porcentaje_ejecucion": 0,
+   "cumplimiento_metas": 0
+  }
+ ],
+ "actividades_vencidas_sin_completar": [
+  {
+   "id": "act-5",
+   "avance": 70,
+   "dias_de_atraso": 20
+  },
+  {
+   "id": "act-9",
+   "avance": 90,
+   "dias_de_atraso": 20
+  },
+  {
+   "id": "act-6",
+   "avance": 40,
+   "dias_de_atraso": 10
+  }
+ ],
+ "actividades_retrasadas_segun_la_aplicacion": [
+  {
+   "id": "act-2",
+   "dias": 0
+  },
+  {
+   "id": "act-5",
+   "dias": 20
+  },
+  {
+   "id": "act-6",
+   "dias": 10
+  },
+  {
+   "id": "act-9",
+   "dias": 20
+  }
+ ],
+ "proyectos_que_exceden_lo_programado": [
+  "PRY-2026-002"
+ ]
+}

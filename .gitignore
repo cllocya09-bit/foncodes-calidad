@@ -1,0 +1,15 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+bdd-report
+.env
+playwright-report/
+test-results/
+.claude/
+*.tsbuildinfo
+_pp.json

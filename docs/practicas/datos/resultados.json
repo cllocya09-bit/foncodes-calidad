@@ -1,0 +1,388 @@
+{
+ "totales": {
+  "total": 46,
+  "aprobado": 42,
+  "fallido": 0,
+  "bloqueado": 0,
+  "no_ejecutado": 4,
+  "ejecutados": 42,
+  "pct_ejec": 91.3,
+  "pct_aprob": 100.0
+ },
+ "casos": [
+  {
+   "id": "CP-001",
+   "estado": "Aprobado",
+   "ok": 5,
+   "fail": 0,
+   "skip": 0,
+   "nota": ""
+  },
+  {
+   "id": "CP-002",
+   "estado": "Aprobado",
+   "ok": 6,
+   "fail": 0,
+   "skip": 0,
+   "nota": ""
+  },
+  {
+   "id": "CP-003",
+   "estado": "Aprobado",
+   "ok": 6,
+   "fail": 0,
+   "skip": 0,
+   "nota": ""
+  },
+  {
+   "id": "CP-004",
+   "estado": "Aprobado",
+   "ok": 4,
+   "fail": 0,
+   "skip": 0,
+   "nota": ""
+  },
+  {
+   "id": "CP-005",
+   "estado": "Aprobado",
+   "ok": 3,
+   "fail": 0,
+   "skip": 0,
+   "nota": ""
+  },
+  {
+   "id": "CP-006",
+   "estado": "Aprobado",
+   "ok": 2,
+   "fail": 0,
+   "skip": 0,
+   "nota": ""
+  },
+  {
+   "id": "CP-010",
+   "estado": "Aprobado",
+   "ok": 3,
+   "fail": 0,
+   "skip": 0,
+   "nota": ""
+  },
+  {
+   "id": "CP-011",
+   "estado": "Aprobado",
+   "ok": 4,
+   "fail": 0,
+   "skip": 0,
+   "nota": ""
+  },
+  {
+   "id": "CP-012",
+   "estado": "Aprobado",
+   "ok": 6,
+   "fail": 0,
+   "skip": 0,
+   "nota": ""
+  },
+  {
+   "id": "CP-013",
+   "estado": "Aprobado",
+   "ok": 6,
+   "fail": 0,
+   "skip": 0,
+   "nota": ""
+  },
+  {
+   "id": "CP-014",
+   "estado": "Aprobado",
+   "ok": 17,
+   "fail": 0,
+   "skip": 0,
+   "nota": ""
+  },
+  {
+   "id": "CP-015",
+   "estado": "Aprobado",
+   "ok": 2,
+   "fail": 0,
+   "skip": 0,
+   "nota": ""
+  },
+  {
+   "id": "CP-016",
+   "estado": "Aprobado",
+   "ok": 3,
+   "fail": 0,
+   "skip": 0,
+   "nota": ""
+  },
+  {
+   "id": "CP-017",
+   "estado": "Aprobado",
+   "ok": 14,
+   "fail": 0,
+   "skip": 0,
+   "nota": ""
+  },
+  {
+   "id": "CP-018",
+   "estado": "Aprobado",
+   "ok": 2,
+   "fail": 0,
+   "skip": 0,
+   "nota": ""
+  },
+  {
+   "id": "CP-020",
+   "estado": "Aprobado",
+   "ok": 12,
+   "fail": 0,
+   "skip": 0,
+   "nota": ""
+  },
+  {
+   "id": "CP-021",
+   "estado": "Aprobado",
+   "ok": 2,
+   "fail": 0,
+   "skip": 0,
+   "nota": ""
+  },
+  {
+   "id": "CP-022",
+   "estado": "Aprobado",
+   "ok": 2,
+   "fail": 0,
+   "skip": 0,
+   "nota": ""
+  },
+  {
+   "id": "CP-025",
+   "estado": "Aprobado",
+   "ok": 2,
+   "fail": 0,
+   "skip": 0,
+   "nota": ""
+  },
+  {
+   "id": "CP-026",
+   "estado": "Aprobado",
+   "ok": 3,
+   "fail": 0,
+   "skip": 0,
+   "nota": ""
+  },
+  {
+   "id": "CP-030",
+   "estado": "Aprobado",
+   "ok": 1,
+   "fail": 0,
+   "skip": 0,
+   "nota": ""
+  },
+  {
+   "id": "CP-031",
+   "estado": "Aprobado",
+   "ok": 1,
+   "fail": 0,
+   "skip": 0,
+   "nota": ""
+  },
+  {
+   "id": "CP-035",
+   "estado": "Aprobado",
+   "ok": 3,
+   "fail": 0,
+   "skip": 0,
+   "nota": ""
+  },
+  {
+   "id": "CP-036",
+   "estado": "Aprobado",
+   "ok": 1,
+   "fail": 0,
+   "skip": 0,
+   "nota": ""
+  },
+  {
+   "id": "CP-037",
+   "estado": "Aprobado",
+   "ok": 3,
+   "fail": 0,
+   "skip": 0,
+   "nota": ""
+  },
+  {
+   "id": "CP-040",
+   "estado": "Aprobado",
+   "ok": 20,
+   "fail": 0,
+   "skip": 0,
+   "nota": ""
+  },
+  {
+   "id": "CP-041",
+   "estado": "Aprobado",
+   "ok": 6,
+   "fail": 0,
+   "skip": 0,
+   "nota": ""
+  },
+  {
+   "id": "CP-042",
+   "estado": "No ejecutado",
+   "ok": 0,
+   "fail": 0,
+   "skip": 0,
+   "nota": "Sin prueba automatizada ejecutada."
+  },
+  {
+   "id": "CP-043",
+   "estado": "Aprobado",
+   "ok": 5,
+   "fail": 0,
+   "skip": 0,
+   "nota": ""
+  },
+  {
+   "id": "CP-044",
+   "estado": "No ejecutado",
+   "ok": 0,
+   "fail": 0,
+   "skip": 10,
+   "nota": "Pruebas omitidas: requieren MySQL real y TEST_DB_PASSWORD."
+  },
+  {
+   "id": "CP-045",
+   "estado": "Aprobado",
+   "ok": 3,
+   "fail": 0,
+   "skip": 0,
+   "nota": ""
+  },
+  {
+   "id": "CP-046",
+   "estado": "No ejecutado",
+   "ok": 0,
+   "fail": 0,
+   "skip": 0,
+   "nota": "Sin prueba automatizada ejecutada."
+  },
+  {
+   "id": "CP-050",
+   "estado": "Aprobado",
+   "ok": 2,
+   "fail": 0,
+   "skip": 0,
+   "nota": ""
+  },
+  {
+   "id": "CP-051",
+   "estado": "Aprobado",
+   "ok": 4,
+   "fail": 0,
+   "skip": 0,
+   "nota": ""
+  },
+  {
+   "id": "CP-052",
+   "estado": "Aprobado",
+   "ok": 2,
+   "fail": 0,
+   "skip": 0,
+   "nota": ""
+  },
+  {
+   "id": "CP-053",
+   "estado": "Aprobado",
+   "ok": 1,
+   "fail": 0,
+   "skip": 0,
+   "nota": ""
+  },
+  {
+   "id": "CP-054",
+   "estado": "No ejecutado",
+   "ok": 0,
+   "fail": 0,
+   "skip": 0,
+   "nota": "Prueba manual pendiente de ejecutar."
+  },
+  {
+   "id": "CP-055",
+   "estado": "Aprobado",
+   "ok": 0,
+   "fail": 0,
+   "skip": 0,
+   "nota": "Lighthouse: mobile (2026-11-12) accesibilidad 100; desktop (2026-11-12) accesibilidad 100; gestion-mobile (2026-11-12) accesibilidad 100; gestion-desktop (2026-11-12) accesibilidad 100"
+  },
+  {
+   "id": "CP-060",
+   "estado": "Aprobado",
+   "ok": 3,
+   "fail": 0,
+   "skip": 0,
+   "nota": ""
+  },
+  {
+   "id": "CP-061",
+   "estado": "Aprobado",
+   "ok": 13,
+   "fail": 0,
+   "skip": 0,
+   "nota": ""
+  },
+  {
+   "id": "CP-062",
+   "estado": "Aprobado",
+   "ok": 7,
+   "fail": 0,
+   "skip": 0,
+   "nota": ""
+  },
+  {
+   "id": "CP-063",
+   "estado": "Aprobado",
+   "ok": 14,
+   "fail": 0,
+   "skip": 0,
+   "nota": ""
+  },
+  {
+   "id": "CP-064",
+   "estado": "Aprobado",
+   "ok": 4,
+   "fail": 0,
+   "skip": 0,
+   "nota": ""
+  },
+  {
+   "id": "CP-065",
+   "estado": "Aprobado",
+   "ok": 5,
+   "fail": 0,
+   "skip": 0,
+   "nota": ""
+  },
+  {
+   "id": "CP-070",
+   "estado": "Aprobado",
+   "ok": 1,
+   "fail": 0,
+   "skip": 0,
+   "nota": ""
+  },
+  {
+   "id": "CP-071",
+   "estado": "Aprobado",
+   "ok": 1,
+   "fail": 0,
+   "skip": 0,
+   "nota": ""
+  }
+ ],
+ "cobertura": {
+  "statements": 88.05,
+  "branches": 79.82,
+  "functions": 85.2,
+  "lines": 90.74
+ }
+}
