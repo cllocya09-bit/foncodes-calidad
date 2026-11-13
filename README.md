@@ -17,6 +17,8 @@ npm run lint       # ESLint con reglas de accesibilidad (jsx-a11y)
 npm run typecheck  # verificación de tipos (tsc)
 npm run e2e        # pruebas end-to-end con Playwright (usa Edge/Chrome instalado)
 npm run bdd        # escenarios Cucumber (Gherkin en español) sobre la web, con Playwright
+npm run selenium   # prueba funcional con Selenium WebDriver (Edge) con capturas
+npm run portafolio # regenera los documentos de las 12 prácticas a partir de los resultados reales
 npm run build      # compilación de producción
 ```
 
@@ -28,6 +30,8 @@ cd java-tests
 ```
 
 Si Maven no puede descargar dependencias por un error de certificado (redes con proxy corporativo), usa el almacén de certificados de Windows: `set MAVEN_OPTS=-Djavax.net.ssl.trustStoreType=Windows-ROOT -Djavax.net.ssl.trustStore=NUL`.
+
+**Portafolio de las 12 prácticas de campo:** [`docs/practicas/README.md`](docs/practicas/README.md) (documentos, libro de casos de prueba, diagramas y evidencias reales).
 
 Documentación de calidad: [`docs/plan-de-pruebas.md`](docs/plan-de-pruebas.md) (estrategia, matriz de trazabilidad, resultados y defectos) e informes Lighthouse en `docs/lighthouse/`.
 

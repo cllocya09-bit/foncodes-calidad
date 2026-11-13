@@ -49,6 +49,8 @@ def cargar():
                 pruebas.append(dict(fuente='cucumber-js', archivo=_rel(feat['uri']), nombre=e['name'], estado='passed' if all(x == 'passed' for x in estados) else 'failed'))
 
     for f in glob.glob(os.path.join(RAIZ, 'java-tests', 'target', 'surefire-reports', 'TEST-*.xml')):
+        if 'EjecutarCucumber' in os.path.basename(f):
+            continue  # los escenarios Cucumber-JVM se leen de cucumber.json (más detalle) y no se cuentan dos veces
         raiz = ET.parse(f).getroot()
         for tc in raiz.iter('testcase'):
             if 'EjecutarCucumber' in tc.get('classname', ''):

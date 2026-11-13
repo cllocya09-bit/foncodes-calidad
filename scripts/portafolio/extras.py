@@ -88,12 +88,12 @@ def cu01_casos():
 def estado_git():
     import subprocess
     try:
-        r = subprocess.run(['git', 'log', '--oneline', '-n', '5'], cwd=RAIZ, capture_output=True, text=True, encoding='utf8')
+        r = subprocess.run(['git', 'log', '--format=%ad  %s', '--date=short', '-n', '5'], cwd=RAIZ, capture_output=True, text=True, encoding='utf8')
         if r.returncode != 0 or not r.stdout.strip():
             return '> **Estado actual:** el repositorio todavía no tiene commits.'
         n = subprocess.run(['git', 'rev-list', '--count', 'HEAD'], cwd=RAIZ, capture_output=True, text=True, encoding='utf8').stdout.strip()
         rama = subprocess.run(['git', 'branch', '--show-current'], cwd=RAIZ, capture_output=True, text=True, encoding='utf8').stdout.strip()
-        return f"> **Estado actual (leído de `git`):** rama `{rama}` con {n} commit(s). Últimos commits:\n\n```\n{r.stdout.strip()}\n```"
+        return f"> **Estado actual (leído de `git`):** rama `{rama}` con {n} commit(s). Últimos commits (fecha y mensaje):\n\n```\n{r.stdout.strip()}\n```"
     except Exception:
         return '> No se pudo leer el estado de git.'
 
@@ -132,7 +132,7 @@ def cobertura_baja(umbral=70):
         if k == 'total':
             continue
         if v['statements']['pct'] < umbral:
-            filas.append((k.replace('\', '/').split('foncodes-pro/')[-1], f"{v['statements']['pct']}", f"{v['branches']['pct']}", f"{v['functions']['pct']}"))
+            filas.append((k.replace(chr(92), '/').split('foncodes-pro/')[-1], f"{v['statements']['pct']}", f"{v['branches']['pct']}", f"{v['functions']['pct']}"))
     return md_tabla(['Archivo', '% Sentencias', '% Ramas', '% Funciones'], filas) if filas else '_Todos los archivos medidos superan el umbral._'
 
 

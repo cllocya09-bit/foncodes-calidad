@@ -398,7 +398,7 @@ def main():
         if not nombre.endswith('.md'):
             continue
         txt = open(os.path.join(plantillas, nombre), encoding='utf8').read()
-        txt = re.sub(r'\{\{([A-Z_]+)\}\}', lambda m: str(marcadores[m.group(1)]) if m.group(1) in marcadores else m.group(0), txt)
+        txt = re.sub(r'\{\{([A-Z0-9_]+)\}\}', lambda m: str(marcadores[m.group(1)]) if m.group(1) in marcadores else m.group(0), txt)
         txt = re.sub(r'\{\{ESTADO:(CP-\d+)\}\}', lambda m: {r['id']: r['estado'] for r in res}.get(m.group(1), '?'), txt)
         faltan = re.findall(r'\{\{[A-Z_:\-0-9]+\}\}', txt)
         if faltan:

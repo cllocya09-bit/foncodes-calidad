@@ -1,12 +1,12 @@
 {
  "totales": {
   "total": 46,
-  "aprobado": 42,
+  "aprobado": 44,
   "fallido": 0,
   "bloqueado": 0,
-  "no_ejecutado": 4,
-  "ejecutados": 42,
-  "pct_ejec": 91.3,
+  "no_ejecutado": 2,
+  "ejecutados": 44,
+  "pct_ejec": 95.7,
   "pct_aprob": 100.0
  },
  "casos": [
@@ -45,7 +45,7 @@
   {
    "id": "CP-005",
    "estado": "Aprobado",
-   "ok": 3,
+   "ok": 4,
    "fail": 0,
    "skip": 0,
    "nota": ""
@@ -53,7 +53,7 @@
   {
    "id": "CP-006",
    "estado": "Aprobado",
-   "ok": 2,
+   "ok": 3,
    "fail": 0,
    "skip": 0,
    "nota": ""
@@ -61,7 +61,7 @@
   {
    "id": "CP-010",
    "estado": "Aprobado",
-   "ok": 3,
+   "ok": 4,
    "fail": 0,
    "skip": 0,
    "nota": ""
@@ -69,7 +69,7 @@
   {
    "id": "CP-011",
    "estado": "Aprobado",
-   "ok": 4,
+   "ok": 5,
    "fail": 0,
    "skip": 0,
    "nota": ""
@@ -77,7 +77,7 @@
   {
    "id": "CP-012",
    "estado": "Aprobado",
-   "ok": 6,
+   "ok": 7,
    "fail": 0,
    "skip": 0,
    "nota": ""
@@ -93,7 +93,7 @@
   {
    "id": "CP-014",
    "estado": "Aprobado",
-   "ok": 17,
+   "ok": 16,
    "fail": 0,
    "skip": 0,
    "nota": ""
@@ -101,7 +101,7 @@
   {
    "id": "CP-015",
    "estado": "Aprobado",
-   "ok": 2,
+   "ok": 3,
    "fail": 0,
    "skip": 0,
    "nota": ""
@@ -141,7 +141,7 @@
   {
    "id": "CP-021",
    "estado": "Aprobado",
-   "ok": 2,
+   "ok": 4,
    "fail": 0,
    "skip": 0,
    "nota": ""
@@ -157,7 +157,7 @@
   {
    "id": "CP-025",
    "estado": "Aprobado",
-   "ok": 2,
+   "ok": 3,
    "fail": 0,
    "skip": 0,
    "nota": ""
@@ -173,7 +173,7 @@
   {
    "id": "CP-030",
    "estado": "Aprobado",
-   "ok": 1,
+   "ok": 3,
    "fail": 0,
    "skip": 0,
    "nota": ""
@@ -181,7 +181,7 @@
   {
    "id": "CP-031",
    "estado": "Aprobado",
-   "ok": 1,
+   "ok": 3,
    "fail": 0,
    "skip": 0,
    "nota": ""
@@ -197,7 +197,7 @@
   {
    "id": "CP-036",
    "estado": "Aprobado",
-   "ok": 1,
+   "ok": 8,
    "fail": 0,
    "skip": 0,
    "nota": ""
@@ -205,7 +205,7 @@
   {
    "id": "CP-037",
    "estado": "Aprobado",
-   "ok": 3,
+   "ok": 4,
    "fail": 0,
    "skip": 0,
    "nota": ""
@@ -228,11 +228,11 @@
   },
   {
    "id": "CP-042",
-   "estado": "No ejecutado",
-   "ok": 0,
+   "estado": "Aprobado",
+   "ok": 22,
    "fail": 0,
    "skip": 0,
-   "nota": "Sin prueba automatizada ejecutada."
+   "nota": ""
   },
   {
    "id": "CP-043",
@@ -260,11 +260,11 @@
   },
   {
    "id": "CP-046",
-   "estado": "No ejecutado",
-   "ok": 0,
+   "estado": "Aprobado",
+   "ok": 2,
    "fail": 0,
    "skip": 0,
-   "nota": "Sin prueba automatizada ejecutada."
+   "nota": ""
   },
   {
    "id": "CP-050",
@@ -312,7 +312,7 @@
    "ok": 0,
    "fail": 0,
    "skip": 0,
-   "nota": "Lighthouse: mobile (2026-11-12) accesibilidad 100; desktop (2026-11-12) accesibilidad 100; gestion-mobile (2026-11-12) accesibilidad 100; gestion-desktop (2026-11-12) accesibilidad 100"
+   "nota": "Lighthouse: mobile (2026-11-13) accesibilidad 100; desktop (2026-11-13) accesibilidad 100; gestion-mobile (2026-11-13) accesibilidad 100; gestion-desktop (2026-11-13) accesibilidad 100"
   },
   {
    "id": "CP-060",
@@ -380,9 +380,9 @@
   }
  ],
  "cobertura": {
-  "statements": 88.05,
-  "branches": 79.82,
-  "functions": 85.2,
-  "lines": 90.74
+  "statements": 89.4,
+  "branches": 81.3,
+  "functions": 87.03,
+  "lines": 91.54
  }
 }
