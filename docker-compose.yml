@@ -1,0 +1,94 @@
+# FONCODES: web (Nginx) + API (Express) + base de datos (MySQL), con las defensas básicas.
+#   1) npm run docker:secretos      (crea las contraseñas en ./secrets, que no se sube a Git)
+#   2) npm run docker:up            (construye y levanta todo)
+#   3) abrir http://localhost:9080
+name: foncodes
+
+services:
+  db:
+    image: mysql:8.4
+    restart: unless-stopped
+    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_0900_ai_ci"]
+    environment:
+      MYSQL_ROOT_PASSWORD_FILE: /run/secrets/db_root_password
+    secrets: [db_root_password, db_app_password]
+    volumes:
+      - dbdata:/var/lib/mysql
+      - ./database/schema.sql:/sql/schema.sql:ro
+      - ./database/seed.sql:/sql/seed.sql:ro
+      - ./docker/db/01-cargar-datos.sh:/docker-entrypoint-initdb.d/01-cargar-datos.sh:ro
+      - ./docker/db/03-usuario-app.sh:/docker-entrypoint-initdb.d/03-usuario-app.sh:ro
+    networks: [backend]            # la base de datos NO se publica al exterior
+    security_opt: [no-new-privileges:true]
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p\"$$(cat /run/secrets/db_root_password)\" --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 40s
+
+  api:
+    build:
+      context: .
+      dockerfile: docker/api.Dockerfile
+    restart: unless-stopped
+    environment:
+      DB_HOST: db
+      DB_PORT: "3306"
+      DB_NAME: foncodes_gestion
+      DB_USER: foncodes_app
+      DB_PASSWORD_FILE: /run/secrets/db_app_password
+      ADMIN_USER: admin
+      ADMIN_PASSWORD_FILE: /run/secrets/admin_password   # solo se usa la primera vez, para crear la cuenta del administrador
+      UPLOAD_DIR: /data/uploads
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}               # póngalo en true cuando el sitio se sirva por HTTPS
+      API_PORT: "3100"
+      # El botón "Restablecer datos demo" borra datos: queda apagado por defecto. Para la demostración: DOCKER_ALLOW_DEMO_RESET=true (variable propia de Docker; no usa el ALLOW_DEMO_RESET de tu .env de desarrollo)
+      ALLOW_DEMO_RESET: ${DOCKER_ALLOW_DEMO_RESET:-false}
+      CORS_ORIGINS: ""
+    secrets: [db_app_password, admin_password]
+    volumes:
+      - uploads:/data/uploads           # imágenes subidas por el administrador
+    depends_on:
+      db: { condition: service_healthy }
+    networks: [backend, frontend]
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 512m
+    pids_limit: 200
+
+  web:
+    build:
+      context: .
+      dockerfile: docker/web.Dockerfile
+    restart: unless-stopped
+    depends_on:
+      api: { condition: service_healthy }
+    ports:
+      - "127.0.0.1:${WEB_PORT:-9080}:8080"      # solo accesible desde esta computadora; en producción va detrás de HTTPS
+    networks: [frontend]
+    read_only: true
+    tmpfs: [/tmp, /var/cache/nginx]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 256m
+    pids_limit: 100
+
+networks:
+  backend:
+    internal: true                 # sin salida a internet
+  frontend:
+
+volumes:
+  dbdata:
+  uploads:
+
+secrets:
+  db_root_password:
+    file: ./secrets/db_root_password.txt
+  db_app_password:
+    file: ./secrets/db_app_password.txt
+  admin_password:
+    file: ./secrets/admin_password.txt

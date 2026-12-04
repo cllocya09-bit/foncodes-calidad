@@ -1,0 +1,30 @@
+{
+ "fecha": "2026-12-03T14:33:39.313Z",
+ "herramienta": "axe-core",
+ "pantallas": [
+  {
+   "pantalla": "Portal · inicio (claro)",
+   "violaciones": []
+  },
+  {
+   "pantalla": "Portal · inicio (oscuro)",
+   "violaciones": []
+  },
+  {
+   "pantalla": "Gestión · tablero",
+   "violaciones": []
+  },
+  {
+   "pantalla": "Gestión · proyectos",
+   "violaciones": []
+  },
+  {
+   "pantalla": "Gestión · detalle del proyecto",
+   "violaciones": []
+  },
+  {
+   "pantalla": "Gestión · reportes",
+   "violaciones": []
+  }
+ ]
+}

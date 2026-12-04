@@ -1,6 +1,6 @@
 # Práctica de Campo 7 — Implementación de pruebas unitarias
 
-> Generado el 12/11/2026. Todas las cifras provienen de ejecuciones reales (reportes en `evidencias/ejecucion/` y `coverage/`). Ninguna prueba se presenta como exitosa sin haberse ejecutado.
+> Generado el 03/12/2026. Todas las cifras provienen de ejecuciones reales (reportes en `evidencias/ejecucion/` y `coverage/`). Ninguna prueba se presenta como exitosa sin haberse ejecutado.
 
 ## 1. Componentes identificados para pruebas
 
@@ -41,9 +41,10 @@
 | JUnit 5 | ServicioGestionTest$Presupuesto | 3 | 0 | 0 | 3 |
 | JUnit 5 | ServicioGestionTest$SituacionDelProyecto | 5 | 0 | 0 | 5 |
 | JUnit 5 | ServicioGestionTest$Validacion | 9 | 0 | 0 | 9 |
-| Vitest | __tests__/api.test.ts | 26 | 0 | 0 | 26 |
-| Vitest | __tests__/mysql.integration.test.ts | 0 | 0 | 10 | 10 |
-| Vitest | __tests__/repoContract.test.ts | 12 | 0 | 12 | 24 |
+| Vitest | __tests__/api.test.ts | 27 | 0 | 0 | 27 |
+| Vitest | __tests__/mysql.integration.test.ts | 10 | 0 | 0 | 10 |
+| Vitest | __tests__/repoContract.test.ts | 24 | 0 | 0 | 24 |
+| Vitest | components/__tests__/Header.accesibilidad.test.tsx | 2 | 0 | 0 | 2 |
 | Vitest | components/__tests__/Reveal.test.tsx | 5 | 0 | 0 | 5 |
 | Vitest | components/__tests__/SoftwareQualitySuite.test.tsx | 3 | 0 | 0 | 3 |
 | Vitest | gestion/__tests__/GestionApp.test.tsx | 6 | 0 | 0 | 6 |
@@ -111,21 +112,21 @@ La IA **no** sustituyó la validación técnica: cada prueba se leyó, se ejecut
 
 ## 5. Cobertura
 
-Herramientas: V8 (Vitest) y JaCoCo. Fecha del reporte: 12/11/2026.
+Herramientas: V8 (Vitest) y JaCoCo. Fecha del reporte: 03/12/2026.
 
 ### 5.1 TypeScript (lógica, API, almacén y pantallas del sistema de gestión)
 
 | Archivo | % Sentencias | % Ramas | % Funciones | % Líneas |
 |---|---|---|---|---|
-| server/app.ts | 90.27 | 88.23 | 87.5 | 92.72 |
+| server/app.ts | 90.41 | 88.23 | 87.5 | 92.85 |
 | server/memoryRepo.ts | 94.73 | 100 | 92.85 | 95.74 |
-| server/mysqlRepo.ts | 38.46 | 52.5 | 2.77 | 40.29 |
+| server/mysqlRepo.ts | 87.34 | 71.42 | 83.33 | 86.56 |
 | server/repo.ts | 0 | 0 | 0 | 0 |
 | server/service.ts | 82.38 | 76.38 | 91.42 | 86.36 |
 | src/gestion/GestionApp.tsx | 96 | 84.61 | 90.9 | 95.83 |
 | src/gestion/api.ts | 97.72 | 95.23 | 95.45 | 100 |
 | src/gestion/format.ts | 85.71 | 50 | 100 | 100 |
-| src/gestion/logic.ts | 94.55 | 87.73 | 100 | 98.98 |
+| src/gestion/logic.ts | 95.23 | 89.62 | 100 | 100 |
 | src/gestion/pages/Dashboard.tsx | 94.28 | 75 | 90.9 | 92 |
 | src/gestion/pages/People.tsx | 83.33 | 50 | 90 | 96.42 |
 | src/gestion/pages/ProjectDetail.tsx | 96 | 91.66 | 100 | 95.45 |
@@ -147,7 +148,7 @@ Herramientas: V8 (Vitest) y JaCoCo. Fecha del reporte: 12/11/2026.
 | src/lib/validators.ts | 100 | 100 | 100 | 100 |
 | src/qa/informe.ts | 100 | 100 | 100 | 100 |
 | src/qa/testSuite.ts | 94.49 | 69.76 | 91.11 | 98.86 |
-| **TOTAL** | **89.4** | **81.3** | **87.03** | **91.54** |
+| **TOTAL** | **92.26** | **82.55** | **92.18** | **94.49** |
 
 Umbrales exigidos (si baja, `npm run coverage` falla): sentencias 85 %, ramas 75 %, funciones 80 %, líneas 85 %.
 
@@ -169,11 +170,10 @@ Umbrales exigidos (si baja, `npm run coverage` falla): sentencias 85 %, ramas 75
 
 | Archivo | % Sentencias | % Ramas | % Funciones |
 |---|---|---|---|
-| server/mysqlRepo.ts | 38.46 | 52.5 | 2.77 |
 | server/repo.ts | 0 | 0 | 0 |
 
 **Análisis:**
-- `server/mysqlRepo.ts` queda con poca cobertura porque su lógica necesita un MySQL real; se cubrirá al ejecutar `npm run test:db` (10 pruebas de integración y 12 del contrato, hoy omitidas).
+- `server/mysqlRepo.ts` solo se puede cubrir con un MySQL real. Se ejecutó `npm run test:db` contra MySQL 8.4 en Docker (10 pruebas de integración y 12 del contrato): pasaron y su cobertura de sentencias es de 87 %. Esa ejecución halló dos defectos (DEF-18 y DEF-20) que el repositorio en memoria no podía mostrar.
 - El portal público (`src/components/*`) y la interfaz de `src/hooks` no están en la medición de cobertura: se verifican con las pruebas E2E, Cucumber y Selenium, no con pruebas unitarias.
 - Oportunidades: probar más ramas de error del cliente HTTP (tiempo de espera) y del reducer en modo API.
 
@@ -188,12 +188,12 @@ La cobertura mide qué líneas se ejecutan, **no** si las pruebas verifican lo c
 | Métrica | Valor |
 |---|---|
 | Total de casos | 47 |
-| Ejecutados | 45 |
-| Aprobados | 45 |
+| Ejecutados | 46 |
+| Aprobados | 46 |
 | Fallidos | 0 |
 | Bloqueados | 0 |
-| No ejecutados | 2 |
-| Porcentaje de ejecución | 95.7 % |
+| No ejecutados | 1 |
+| Porcentaje de ejecución | 97.9 % |
 | Porcentaje de aprobación (sobre los ejecutados) | 100.0 % |
 
 **Por suite**
@@ -206,7 +206,7 @@ La cobertura mide qué líneas se ejecutan, **no** si las pruebas verifican lo c
 | S04 Responsables | 2 | 2 | 0 | 0 |
 | S05 Evidencias | 2 | 2 | 0 | 0 |
 | S06 Reportes | 3 | 3 | 0 | 0 |
-| S07 API y base de datos | 7 | 6 | 0 | 1 |
+| S07 API y base de datos | 7 | 7 | 0 | 0 |
 | S09 Accesibilidad | 8 | 7 | 0 | 1 |
 | S08 Portal público | 6 | 6 | 0 | 0 |
 | S10 Flujo principal (Selenium) | 1 | 1 | 0 | 0 |
@@ -218,7 +218,7 @@ La cobertura mide qué líneas se ejecutan, **no** si las pruebas verifican lo c
 | Funcional | 21 | 21 | 0 | 0 |
 | Valores límite | 7 | 7 | 0 | 0 |
 | Aceptación | 5 | 5 | 0 | 0 |
-| Integración | 3 | 2 | 0 | 1 |
+| Integración | 3 | 3 | 0 | 0 |
 | Unitaria | 1 | 1 | 0 | 0 |
 | Seguridad | 3 | 3 | 0 | 0 |
 | Accesibilidad | 6 | 5 | 0 | 1 |
@@ -228,29 +228,29 @@ La cobertura mide qué líneas se ejecutan, **no** si las pruebas verifican lo c
 
 | Herramienta | Aprobadas | Fallidas | Omitidas | Total |
 |---|---|---|---|---|
-| Vitest (unitarias, componentes, API) | 210 | 0 | 22 | 232 |
+| Vitest (unitarias, componentes, API) | 235 | 0 | 0 | 235 |
 | Playwright (E2E) | 15 | 0 | 0 | 15 |
 | Cucumber JS + Playwright (BDD) | 9 | 0 | 0 | 9 |
 | Selenium WebDriver | 5 | 0 | 0 | 5 |
 | JUnit 5 (Java) | 35 | 0 | 0 | 35 |
 | Cucumber-JVM (Java) | 22 | 0 | 0 | 22 |
-| **Total** | 296 | 0 | 22 | 318 |
+| **Total** | 321 | 0 | 0 | 321 |
 
 **Defectos por severidad**
 
 | Severidad | Cantidad |
 |---|---|
 | Crítica | 1 |
-| Alta | 4 |
-| Media | 7 |
-| Baja | 3 |
-| **Total** | 15 |
+| Alta | 5 |
+| Media | 10 |
+| Baja | 4 |
+| **Total** | 20 |
 
 **Defectos por estado**
 
 | Estado | Cantidad |
 |---|---|
-| Corregido | 15 |
+| Corregido | 20 |
 
 
 Evidencias: `evidencias/ejecucion/vitest.json`, `vitest.txt`, `maven.txt`, `cobertura-texto.txt`, `java-tests/target/site/jacoco/`.

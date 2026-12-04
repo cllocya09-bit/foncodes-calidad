@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import mysql, { type Pool, type RowDataPacket } from 'mysql2/promise';
-import type { Activity, BudgetEntry, Evidence, GestionState, HistoryEntry, Person, Project, ProjectStatus } from '../src/gestion/types';
-import type { Repo } from './repo';
+import type { Activity, BudgetEntry, EntradaAuditoria, Evidence, GestionState, HistoryEntry, Person, Project, ProjectStatus, ProyectoEnPapelera, Publicacion } from '../src/gestion/types';
+import type { Repo, UserRecord } from './repo';
 
 export interface DbConfig {
   host: string;
@@ -56,7 +56,46 @@ const toEvidence = (r: Row): Evidence => ({
   description: r.descripcion,
   date: r.fecha,
   fileName: r.archivo ?? undefined,
+  photo: r.foto ?? undefined,
   authorId: r.autor_id,
+});
+
+/** DATETIME(3) en UTC (la conexión usa timezone 'Z' y dateStrings) -> ISO 8601 */
+const iso = (v: unknown) => new Date(`${String(v).replace(' ', 'T')}Z`).toISOString();
+const jsonLista = (v: unknown): string[] => {
+  if (Array.isArray(v)) return v.map(String);
+  if (typeof v === 'string') {
+    try {
+      const x = JSON.parse(v);
+      return Array.isArray(x) ? x.map(String) : [];
+    } catch {
+      return [];
+    }
+  }
+  return [];
+};
+const toPublication = (r: Row): Publicacion => ({
+  publicado: Boolean(r.publicado),
+  programa: r.programa,
+  comunidad: r.comunidad,
+  familias: Number(r.familias),
+  nucleoEjecutor: r.nucleo,
+  yachachiq: r.yachachiq,
+  resumen: r.resumen,
+  componentes: jsonLista(r.componentes),
+  portada: r.portada ?? undefined,
+  portadaAlt: r.portada_alt ?? undefined,
+  portadaAntes: r.portada_antes ?? undefined,
+});
+const toUser = (r: Row): UserRecord => ({
+  id: r.id,
+  usuario: r.usuario,
+  nombre: r.nombre,
+  rol: r.rol,
+  claveHash: r.clave_hash,
+  intentosFallidos: Number(r.intentos_fallidos),
+  bloqueadoHasta: r.bloqueado_hasta ? iso(r.bloqueado_hasta) : undefined,
+  creadoEn: iso(r.creado_en),
 });
 
 const toPerson = (r: Row): Person => ({ id: r.id, name: r.nombre, role: r.cargo, email: r.correo });
@@ -108,11 +147,11 @@ export class MysqlRepo implements Repo {
   async getState(): Promise<GestionState> {
     const [people, projects, activities, budget, evidence, history] = await Promise.all([
       this.rows('SELECT * FROM responsables ORDER BY nombre'),
-      this.rows('SELECT * FROM proyectos ORDER BY codigo DESC'),
-      this.rows('SELECT * FROM actividades ORDER BY fecha_inicio, nombre'),
-      this.rows('SELECT * FROM partidas ORDER BY concepto'),
-      this.rows('SELECT * FROM evidencias ORDER BY fecha DESC, id'),
-      this.rows('SELECT * FROM historial ORDER BY fecha_hora DESC LIMIT 1000'),
+      this.rows('SELECT * FROM proyectos WHERE eliminado_en IS NULL ORDER BY codigo DESC'),
+      this.rows('SELECT a.* FROM actividades a JOIN proyectos p ON p.id = a.proyecto_id WHERE p.eliminado_en IS NULL ORDER BY a.fecha_inicio, a.nombre'),
+      this.rows('SELECT b.* FROM partidas b JOIN proyectos p ON p.id = b.proyecto_id WHERE p.eliminado_en IS NULL ORDER BY b.concepto'),
+      this.rows('SELECT e.* FROM evidencias e JOIN proyectos p ON p.id = e.proyecto_id WHERE p.eliminado_en IS NULL ORDER BY e.fecha DESC, e.id'),
+      this.rows('SELECT h.* FROM historial h JOIN proyectos p ON p.id = h.proyecto_id WHERE p.eliminado_en IS NULL ORDER BY h.fecha_hora DESC LIMIT 1000'),
     ]);
     return {
       people: people.map(toPerson),
@@ -127,10 +166,10 @@ export class MysqlRepo implements Repo {
   // ---------- Proyectos ----------
 
   async listProjects() {
-    return (await this.rows('SELECT * FROM proyectos')).map(toProject);
+    return (await this.rows('SELECT * FROM proyectos WHERE eliminado_en IS NULL')).map(toProject);
   }
   async getProject(id: string) {
-    return this.one('SELECT * FROM proyectos WHERE id = ?', [id], toProject);
+    return this.one('SELECT * FROM proyectos WHERE id = ? AND eliminado_en IS NULL', [id], toProject);
   }
   async insertProject(p: Project) {
     await this.pool.query(
@@ -237,14 +276,103 @@ export class MysqlRepo implements Repo {
     ]);
   }
 
+  // ---------- Publicación en el portal ----------
+
+  async getPublication(projectId: string) {
+    return this.one('SELECT * FROM publicaciones WHERE proyecto_id = ?', [projectId], toPublication);
+  }
+  async savePublication(projectId: string, p: Publicacion) {
+    await this.pool.query(
+      `INSERT INTO publicaciones (proyecto_id, publicado, programa, comunidad, familias, nucleo, yachachiq, resumen, componentes, portada, portada_alt, portada_antes, actualizado_en)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+       ON DUPLICATE KEY UPDATE publicado = VALUES(publicado), programa = VALUES(programa), comunidad = VALUES(comunidad), familias = VALUES(familias),
+         nucleo = VALUES(nucleo), yachachiq = VALUES(yachachiq), resumen = VALUES(resumen), componentes = VALUES(componentes),
+         portada = VALUES(portada), portada_alt = VALUES(portada_alt), portada_antes = VALUES(portada_antes), actualizado_en = VALUES(actualizado_en)`,
+      [projectId, p.publicado ? 1 : 0, p.programa, p.comunidad, p.familias, p.nucleoEjecutor, p.yachachiq, p.resumen, JSON.stringify(p.componentes), p.portada ?? null, p.portadaAlt ?? null, p.portadaAntes ?? null, new Date()],
+    );
+  }
+  async listPublications() {
+    const filas = await this.rows('SELECT pu.* FROM publicaciones pu JOIN proyectos p ON p.id = pu.proyecto_id WHERE p.eliminado_en IS NULL');
+    return Object.fromEntries(filas.map((r) => [r.proyecto_id as string, toPublication(r)]));
+  }
+  async setEvidencePhoto(evidenceId: string, photo: string | null) {
+    await this.pool.query('UPDATE evidencias SET foto = ? WHERE id = ?', [photo, evidenceId]);
+  }
+
+  // ---------- Papelera ----------
+
+  async trashProject(id: string, by: string, at: string) {
+    await this.pool.query('UPDATE proyectos SET eliminado_en = ?, eliminado_por = ? WHERE id = ? AND eliminado_en IS NULL', [new Date(at), by.slice(0, 120), id]);
+  }
+  async restoreProject(id: string) {
+    await this.pool.query('UPDATE proyectos SET eliminado_en = NULL, eliminado_por = NULL WHERE id = ?', [id]);
+  }
+  async listTrashed(): Promise<ProyectoEnPapelera[]> {
+    const filas = await this.rows('SELECT * FROM proyectos WHERE eliminado_en IS NOT NULL ORDER BY eliminado_en DESC');
+    return filas.map((r) => ({ project: toProject(r), eliminadoEn: iso(r.eliminado_en), eliminadoPor: r.eliminado_por ?? '' }));
+  }
+  async listEvidencePhotos(projectId: string) {
+    return (await this.rows('SELECT foto FROM evidencias WHERE proyecto_id = ? AND foto IS NOT NULL', [projectId])).map((r) => r.foto as string);
+  }
+  async getTrashedProject(id: string) {
+    return this.one('SELECT * FROM proyectos WHERE id = ? AND eliminado_en IS NOT NULL', [id], toProject);
+  }
+
+  // ---------- Cuentas y sesiones ----------
+
+  async findUserByName(usuario: string) {
+    return this.one('SELECT * FROM usuarios WHERE usuario = ?', [usuario], toUser);
+  }
+  async getUser(id: string) {
+    return this.one('SELECT * FROM usuarios WHERE id = ?', [id], toUser);
+  }
+  async listUsers() {
+    return (await this.rows('SELECT * FROM usuarios ORDER BY usuario')).map(toUser);
+  }
+  async insertUser(u: UserRecord) {
+    await this.pool.query('INSERT INTO usuarios (id, usuario, nombre, rol, clave_hash, intentos_fallidos, bloqueado_hasta, creado_en) VALUES (?, ?, ?, ?, ?, ?, ?, ?)', [
+      u.id, u.usuario, u.nombre, u.rol, u.claveHash, u.intentosFallidos, u.bloqueadoHasta ? new Date(u.bloqueadoHasta) : null, new Date(u.creadoEn),
+    ]);
+  }
+  async setLoginState(id: string, intentosFallidos: number, bloqueadoHasta: string | null) {
+    await this.pool.query('UPDATE usuarios SET intentos_fallidos = ?, bloqueado_hasta = ? WHERE id = ?', [intentosFallidos, bloqueadoHasta ? new Date(bloqueadoHasta) : null, id]);
+  }
+  async createSession(tokenHash: string, userId: string, creadaEn: string, expiraEn: string) {
+    await this.pool.query('INSERT INTO sesiones (token_hash, usuario_id, creada_en, expira_en) VALUES (?, ?, ?, ?)', [tokenHash, userId, new Date(creadaEn), new Date(expiraEn)]);
+  }
+  async getSession(tokenHash: string) {
+    const f = await this.rows('SELECT s.expira_en, u.* FROM sesiones s JOIN usuarios u ON u.id = s.usuario_id WHERE s.token_hash = ?', [tokenHash]);
+    return f[0] ? { expiraEn: iso(f[0].expira_en), user: toUser(f[0]) } : null;
+  }
+  async deleteSession(tokenHash: string) {
+    await this.pool.query('DELETE FROM sesiones WHERE token_hash = ?', [tokenHash]);
+  }
+  async deleteExpiredSessions(ahoraIso: string) {
+    await this.pool.query('DELETE FROM sesiones WHERE expira_en <= ?', [new Date(ahoraIso)]);
+  }
+
+  // ---------- Auditoría ----------
+
+  async addAudit(e: EntradaAuditoria) {
+    await this.pool.query('INSERT INTO auditoria (id, fecha_hora, usuario, accion, entidad, entidad_id, detalle) VALUES (?, ?, ?, ?, ?, ?, ?)', [
+      e.id, new Date(e.at), e.usuario.slice(0, 120), e.accion.slice(0, 80), e.entidad.slice(0, 40), e.entidadId.slice(0, 40), e.detalle.slice(0, 500),
+    ]);
+  }
+  async listAudit(limit: number): Promise<EntradaAuditoria[]> {
+    const f = await this.rows('SELECT * FROM auditoria ORDER BY fecha_hora DESC LIMIT ?', [Math.max(1, Math.min(500, Math.trunc(limit)))]);
+    return f.map((r) => ({ id: r.id, at: iso(r.fecha_hora), usuario: r.usuario, accion: r.accion, entidad: r.entidad, entidadId: r.entidad_id, detalle: r.detalle }));
+  }
+
   // ---------- Datos de demostración ----------
 
   async resetDemo() {
     const sql = readFileSync(new URL('../database/seed.sql', import.meta.url), 'utf8');
     const conn = await this.pool.getConnection();
     try {
-      // seed.sql incluye "USE foncodes_gestion;" y varias sentencias: se ejecutan una a una
-      for (const stmt of splitStatements(sql)) await conn.query(stmt);
+      // seed.sql incluye "USE foncodes_gestion;" con el nombre escrito a mano. Se omite: la conexión ya apunta a la base
+      // configurada (DB_NAME). Ejecutarlo cambiaría la base de esa conexión del pool y el reinicio de datos podría
+      // borrar o escribir en otra base distinta (p. ej. la de la aplicación al probar sobre la de pruebas).
+      for (const stmt of splitStatements(sql)) if (!/^\s*USE\s/i.test(stmt)) await conn.query(stmt);
     } finally {
       conn.release();
     }

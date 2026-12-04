@@ -42,7 +42,7 @@ const BudgetForm: React.FC<{ project: Project; entry?: BudgetEntry; onClose: () 
 };
 
 export const BudgetTab: React.FC<{ project: Project }> = ({ project }) => {
-  const { state, dispatch } = useGestion();
+  const { state, dispatch, can } = useGestion();
   const [editing, setEditing] = useState<BudgetEntry | 'new' | null>(null);
   const entries = state.budget.filter((b) => b.projectId === project.id);
   const s = budgetSummary(entries);
@@ -56,9 +56,11 @@ export const BudgetTab: React.FC<{ project: Project }> = ({ project }) => {
         <Kpi label="Ejecutado" value={money(s.executed)} hint={`${s.execPercent}% de lo programado`} tone={s.overrun ? 'bad' : 'default'} />
         <Kpi label="Saldo" value={money(s.balance)} tone={s.balance < 0 ? 'bad' : 'good'} />
       </div>
-      <div className="flex justify-end">
-        <Button onClick={() => setEditing('new')}><Plus className="w-4 h-4" aria-hidden="true" /> Nueva partida</Button>
-      </div>
+      {can('presupuesto.editar') && (
+        <div className="flex justify-end">
+          <Button onClick={() => setEditing('new')}><Plus className="w-4 h-4" aria-hidden="true" /> Nueva partida</Button>
+        </div>
+      )}
       {entries.length === 0 ? (
         <EmptyState>No hay partidas registradas.</EmptyState>
       ) : (
@@ -86,12 +88,14 @@ export const BudgetTab: React.FC<{ project: Project }> = ({ project }) => {
                     <td className={`p-3 text-right font-mono text-xs ${diff < 0 ? 'text-red-700 font-bold' : ''}`}>{money(diff)}</td>
                     <td className="p-3"><ProgressBar value={b.planned ? Math.round((b.executed / b.planned) * 100) : 0} label={`Ejecución de ${b.concept}`} tone={diff < 0 ? 'red' : 'green'} /></td>
                     <td className="p-3 whitespace-nowrap">
+                      {can('presupuesto.editar') && (<>
                       <button aria-label={`Editar ${b.concept}`} onClick={() => setEditing(b)} className="p-1.5 rounded hover:bg-stone-100 text-stone-700"><Pencil className="w-4 h-4" aria-hidden="true" /></button>
                       <button
                         aria-label={`Eliminar ${b.concept}`}
                         onClick={() => window.confirm(`¿Eliminar la partida "${b.concept}"?`) && dispatch({ type: 'deleteBudget', id: b.id })}
                         className="p-1.5 rounded hover:bg-red-50 text-red-800"
                       ><Trash2 className="w-4 h-4" aria-hidden="true" /></button>
+                      </>)}
                     </td>
                   </tr>
                 );

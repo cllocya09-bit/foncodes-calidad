@@ -1,6 +1,6 @@
 # Práctica de Campo 9 — Registro de casos de prueba en una herramienta QA
 
-> Generado el 12/11/2026. **Herramienta utilizada: plantilla estructurada equivalente a TestLink**, implementada como libro de Excel ([`casos-de-prueba.xlsx`](casos-de-prueba.xlsx)). **No se registró nada en TestLink ni en Testomat.io**: no se crearon cuentas ni se simularon capturas de esas herramientas.
+> Generado el 03/12/2026. **Herramienta utilizada: plantilla estructurada equivalente a TestLink**, implementada como libro de Excel ([`casos-de-prueba.xlsx`](casos-de-prueba.xlsx)). **No se registró nada en TestLink ni en Testomat.io**: no se crearon cuentas ni se simularon capturas de esas herramientas.
 
 ## 1. La herramienta y por qué cumple lo pedido
 
@@ -13,7 +13,7 @@ La práctica permite "una plantilla estructurada equivalente" siempre que conten
 | Pruebas automatizadas | Cada prueba automatizada asociada a su caso, con su estado real |
 | Trazabilidad | RQ → HU → CA → CP → Defectos |
 | Historias y criterios | 14 historias y 38 criterios en formato Gherkin |
-| Defectos | 15 defectos con todos sus campos |
+| Defectos | 20 defectos con todos sus campos |
 | Riesgos pendientes | Riesgos y acciones recomendadas |
 
 ### Campos registrados en cada caso

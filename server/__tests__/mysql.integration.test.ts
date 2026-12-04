@@ -9,9 +9,9 @@
 import 'dotenv/config';
 import { readFileSync } from 'node:fs';
 import mysql from 'mysql2/promise';
-import request from 'supertest';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { createApp } from '../app';
+import { agenteCon } from './acceso';
 import { MysqlRepo, splitStatements } from '../mysqlRepo';
 
 const env = process.env;
@@ -115,7 +115,7 @@ describe.skipIf(!enabled)('MySQL real (esquema, restricciones y repositorio)', (
   });
 
   it('la API completa funciona sobre MySQL: crear, actualizar avance y consultar el historial', async () => {
-    const api = request(createApp(repo, { allowReset: true }));
+    const api = await agenteCon(createApp(repo, { allowReset: true }), repo);
     const creado = await api.post('/api/proyectos').send({
       code: 'PRY-INT-1', name: 'Proyecto de integración', department: 'Cusco', province: '', district: 'Ccatcca', description: '',
       status: 'Planificado', startDate: '2026-11-01', endDate: '2027-02-01', budget: 12345.5, responsibleId: 'per-1',

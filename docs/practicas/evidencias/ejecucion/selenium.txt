@@ -1,10 +1,36 @@
+
+> foncodes-portal@1.0.0 selenium
+> npm run build && node --import tsx --test --test-reporter=spec selenium/flujo-principal.test.ts
+
+
+> foncodes-portal@1.0.0 build
+> vite build
+
+vite v8.3.5 building client environment for production...
+transforming...
+✓ 1715 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                                      1.71 kB │ gzip:   0.76 kB
+dist/assets/foncodes_nucleo_ejecutor_1792678742196-DTz-D06s.webp   188.31 kB
+dist/assets/foncodes_agua_mas_1792678743381-B3WqF9Sg.webp          228.98 kB
+dist/assets/foncodes_haku_winay_field_1792678727598-DRAJR-kC.webp  262.55 kB
+dist/assets/index-DLtDKa5k.css                                      57.26 kB │ gzip:  10.72 kB
+dist/assets/seed-BhxUgbQq.js                                         9.72 kB │ gzip:   3.74 kB
+dist/assets/SoftwareQualitySuite-DS4upzA3.js                        36.78 kB │ gzip:  11.70 kB
+dist/assets/GestionApp-BYX9HACx.js                                  55.07 kB │ gzip:  13.86 kB
+dist/assets/index-CIW6iQ4Q.js                                      398.68 kB │ gzip: 119.43 kB
+
+✓ built in 2.57s
+(node:40784) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
 ▶ CP-SEL-01: registrar un proyecto y dar seguimiento (Selenium + Edge)
-  ✔ 1. abre el sistema de gestión y muestra el tablero (1098.0965ms)
-  ✔ 2. registra un proyecto válido y aparece en la lista (2146.6021ms)
-  ✔ 3. agrega una actividad al proyecto (934.8959ms)
-  ✔ 4. actualiza el avance y queda registrado en el historial (841.2314ms)
-  ✔ 5. rechaza un proyecto con código duplicado (flujo de error) (1336.0864ms)
-✔ CP-SEL-01: registrar un proyecto y dar seguimiento (Selenium + Edge) (13795.1838ms)
+  ✔ 1. abre el sistema de gestión y muestra el tablero (958.0018ms)
+  ✔ 2. registra un proyecto válido y aparece en la lista (4920.0241ms)
+  ✔ 3. agrega una actividad al proyecto (2242.4973ms)
+  ✔ 4. actualiza el avance y queda registrado en el historial (2010.9521ms)
+  ✔ 5. rechaza un proyecto con código duplicado (flujo de error) (2263.6555ms)
+✔ CP-SEL-01: registrar un proyecto y dar seguimiento (Selenium + Edge) (18510.686ms)
 ℹ tests 5
 ℹ suites 1
 ℹ pass 5
@@ -12,4 +38,4 @@
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 15426.5951
+ℹ duration_ms 20521.4777

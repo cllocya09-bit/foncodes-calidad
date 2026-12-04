@@ -1,5 +1,8 @@
 import React, { useEffect, useState } from 'react';
-import { ShieldCheck, Eye, Type, Scale, Menu, X, Moon, Sun, LayoutDashboard } from 'lucide-react';
+import { Languages, ShieldCheck, Eye, Type, Scale, Menu, X, Moon, Sun, LayoutDashboard } from 'lucide-react';
+
+import { useIdioma } from '../hooks/useIdioma';
+import { IDIOMAS, type Idioma } from '../lib/idiomas';
 
 interface HeaderProps {
   onOpenQualitySuite: () => void;
@@ -38,6 +41,7 @@ export const Header: React.FC<HeaderProps> = ({
   setDark,
 }) => {
   const [menuOpen, setMenuOpen] = useState(false);
+  const { idioma, setIdioma } = useIdioma();
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -59,7 +63,8 @@ export const Header: React.FC<HeaderProps> = ({
         fontSize === value ? 'bg-stone-600 text-white font-bold' : 'text-stone-300 hover:text-white'
       }`}
       title={title}
-      aria-label={title}
+      // WCAG 2.5.3 (etiqueta en el nombre): el nombre accesible empieza con el texto visible ("A+"), para quien maneja la página por voz
+      aria-label={`${label}, ${title.charAt(0).toLowerCase()}${title.slice(1)}`}
     >
       {label}
     </button>
@@ -118,6 +123,17 @@ export const Header: React.FC<HeaderProps> = ({
           >
             {dark ? <Sun className="w-3.5 h-3.5" aria-hidden="true" /> : <Moon className="w-3.5 h-3.5" aria-hidden="true" />}
           </button>
+          <label className="flex items-center gap-1 text-stone-200">
+            <Languages className="hidden sm:block w-3.5 h-3.5" aria-hidden="true" />
+            <span className="sr-only">Idioma</span>
+            <select
+              value={idioma}
+              onChange={(e) => setIdioma(e.target.value as Idioma)}
+              className="bg-stone-800 text-stone-100 rounded px-0.5 py-0.5 text-xs max-w-[4.75rem] sm:max-w-none"
+            >
+              {IDIOMAS.map((i) => <option key={i.codigo} value={i.codigo} lang={i.codigo}>{i.nombre}</option>)}
+            </select>
+          </label>
           <div className="flex items-center gap-0.5 bg-stone-800 px-1.5 py-0.5 rounded" role="group" aria-label="Tamaño de letra">
             <Type className="w-3 h-3 text-stone-400 mr-0.5" aria-hidden="true" />
             {sizeBtn('normal', 'A', 'Tamaño de letra normal')}
@@ -132,7 +148,7 @@ export const Header: React.FC<HeaderProps> = ({
         <button
           onClick={() => go('inicio')}
           className="text-xl font-bold tracking-tight text-stone-900 hover:text-red-800 transition-colors whitespace-nowrap flex items-center gap-2.5"
-          aria-label="FONCODES, ir al inicio"
+          title="Ir al inicio"
         >
           <span className="w-9 h-9 rounded-lg bg-gradient-to-br from-red-700 to-red-900 text-white flex items-center justify-center font-serif text-lg font-bold shadow-sm" aria-hidden="true">
             F

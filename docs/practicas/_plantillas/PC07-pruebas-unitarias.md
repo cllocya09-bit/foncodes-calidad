@@ -103,7 +103,7 @@ Umbrales exigidos (si baja, `npm run coverage` falla): sentencias 85 %, ramas 75
 {{COBERTURA_BAJA}}
 
 **Análisis:**
-- `server/mysqlRepo.ts` queda con poca cobertura porque su lógica necesita un MySQL real; se cubrirá al ejecutar `npm run test:db` (10 pruebas de integración y 12 del contrato, hoy omitidas).
+- `server/mysqlRepo.ts` solo se puede cubrir con un MySQL real. Se ejecutó `npm run test:db` contra MySQL 8.4 en Docker (10 pruebas de integración y 12 del contrato): pasaron y su cobertura de sentencias es de 87 %. Esa ejecución halló dos defectos (DEF-18 y DEF-20) que el repositorio en memoria no podía mostrar.
 - El portal público (`src/components/*`) y la interfaz de `src/hooks` no están en la medición de cobertura: se verifican con las pruebas E2E, Cucumber y Selenium, no con pruebas unitarias.
 - Oportunidades: probar más ramas de error del cliente HTTP (tiempo de espera) y del reducer en modo API.
 

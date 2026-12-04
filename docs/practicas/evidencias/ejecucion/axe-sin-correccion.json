@@ -1,0 +1,50 @@
+{
+ "fecha": "2026-12-03T14:33:13.197Z",
+ "herramienta": "axe-core",
+ "pantallas": [
+  {
+   "pantalla": "Portal · inicio (claro)",
+   "violaciones": [
+    {
+     "regla": "label-content-name-mismatch",
+     "impacto": "serious",
+     "elementos": 3,
+     "ejemplo": "<button aria-pressed=\"false\" class=\"px-1.5 rounded transition-colors text-stone-300 hover:text-white\" title=\"Tamaño de l"
+    }
+   ]
+  },
+  {
+   "pantalla": "Portal · inicio (oscuro)",
+   "violaciones": [
+    {
+     "regla": "color-contrast",
+     "impacto": "serious",
+     "elementos": 17,
+     "ejemplo": "<span class=\"text-xs font-bold text-emerald-800 uppercase tracking-wider block\">Programa de Inclusión Productiva Rural</"
+    },
+    {
+     "regla": "label-content-name-mismatch",
+     "impacto": "serious",
+     "elementos": 3,
+     "ejemplo": "<button aria-pressed=\"false\" class=\"px-1.5 rounded transition-colors text-stone-300 hover:text-white\" title=\"Tamaño de l"
+    }
+   ]
+  },
+  {
+   "pantalla": "Gestión · tablero",
+   "violaciones": []
+  },
+  {
+   "pantalla": "Gestión · proyectos",
+   "violaciones": []
+  },
+  {
+   "pantalla": "Gestión · detalle del proyecto",
+   "violaciones": []
+  },
+  {
+   "pantalla": "Gestión · reportes",
+   "violaciones": []
+  }
+ ]
+}

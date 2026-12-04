@@ -70,7 +70,7 @@
 
 | Pendiente | Motivo |
 |---|---|
-| Verificar el guardado contra el servidor MySQL real | Faltan las credenciales de administración (riesgo R-01). |
+| Verificar el guardado contra un servidor MySQL de producción | Se verificó con MySQL 8.4 en Docker (pruebas de integración y `db:validar`); falta repetirlo en el servidor real (riesgo R-01). |
 | Control de permisos por rol (jefe de proyecto, monitor) | Fuera del alcance actual (riesgo R-02). |
 
 ## 3. Historias de usuario del caso de uso

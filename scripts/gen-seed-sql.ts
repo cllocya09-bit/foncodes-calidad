@@ -6,7 +6,7 @@
  * Uso: npx tsx scripts/gen-seed-sql.ts
  */
 import { writeFileSync } from 'node:fs';
-import { createSeed } from '../src/gestion/seed';
+import { createSeed, createSeedPublicaciones } from '../src/gestion/seed';
 import { daysBetween, parseDate } from '../src/gestion/logic';
 
 const today = new Date(2026, 9, 22);
@@ -27,6 +27,7 @@ const lines: string[] = [
   'USE foncodes_gestion;',
   '',
   'SET FOREIGN_KEY_CHECKS = 0;',
+  'TRUNCATE TABLE publicaciones;',
   'TRUNCATE TABLE historial;',
   'TRUNCATE TABLE evidencias;',
   'TRUNCATE TABLE partidas;',
@@ -65,6 +66,13 @@ insert(
 );
 
 insert('historial', ['id', 'proyecto_id', 'fecha_hora', 'accion', 'detalle'], s.history.map((h) => [q(h.id), q(h.projectId), dateTime(h.at), q(h.action), q(h.detail)]));
+
+const pubs = createSeedPublicaciones();
+insert(
+  'publicaciones',
+  ['proyecto_id', 'publicado', 'programa', 'comunidad', 'familias', 'nucleo', 'yachachiq', 'resumen', 'componentes', 'portada', 'portada_alt', 'portada_antes', 'actualizado_en'],
+  Object.entries(pubs).map(([id, p]) => [q(id), p.publicado ? '1' : '0', q(p.programa), q(p.comunidad), String(p.familias), q(p.nucleoEjecutor), q(p.yachachiq), q(p.resumen), q(JSON.stringify(p.componentes)), q(p.portada), q(p.portadaAlt), q(p.portadaAntes), 'NOW(3)']),
+);
 
 writeFileSync(new URL('../database/seed.sql', import.meta.url), lines.join('\n'), 'utf8');
 console.log('database/seed.sql generado');

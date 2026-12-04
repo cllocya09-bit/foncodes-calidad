@@ -1,0 +1,7 @@
+# Solo para pruebas locales: publica MySQL en 127.0.0.1:3317 para ejecutar "npm run test:db" y las consultas de validación.
+#   docker compose -f docker-compose.yml -f docker-compose.test.yml up -d db
+services:
+  db:
+    ports:
+      - "127.0.0.1:3317:3306"
+    networks: [backend, frontend]   # para poder publicar el puerto, la base necesita una red con salida

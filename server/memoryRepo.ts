@@ -1,6 +1,6 @@
-import { createSeed } from '../src/gestion/seed';
-import type { Activity, BudgetEntry, Evidence, GestionState, HistoryEntry, Person, Project } from '../src/gestion/types';
-import type { Repo } from './repo';
+import { createSeed, createSeedPublicaciones } from '../src/gestion/seed';
+import type { Activity, BudgetEntry, EntradaAuditoria, Evidence, GestionState, HistoryEntry, Person, Project, ProyectoEnPapelera, Publicacion } from '../src/gestion/types';
+import type { Repo, UserRecord } from './repo';
 
 const clone = <T>(v: T): T => structuredClone(v);
 
@@ -13,11 +13,28 @@ function dbError(code: 'ER_DUP_ENTRY' | 'ER_NO_REFERENCED_ROW_2' | 'ER_ROW_IS_RE
  * Repositorio en memoria (para pruebas). Respeta las mismas restricciones del esquema MySQL que aplican las operaciones
  * del contrato: UNIQUE (código y nombre), claves foráneas y RESTRICT al eliminar responsables asignados (principio LSP).
  */
+interface Papelera {
+  project: Project;
+  activities: Activity[];
+  budget: BudgetEntry[];
+  evidence: Evidence[];
+  history: HistoryEntry[];
+  publication: Publicacion | null;
+  by: string;
+  at: string;
+}
+
 export class MemoryRepo implements Repo {
   private s: GestionState;
+  private pubs: Record<string, Publicacion>;
+  private trash = new Map<string, Papelera>();
+  private users = new Map<string, UserRecord>();
+  private sessions = new Map<string, { userId: string; creadaEn: string; expiraEn: string }>();
+  private audit: EntradaAuditoria[] = [];
 
   constructor(initial: GestionState = createSeed()) {
     this.s = clone(initial);
+    this.pubs = clone(createSeedPublicaciones());
   }
 
   async getState() {
@@ -26,6 +43,8 @@ export class MemoryRepo implements Repo {
   async ping() {}
   async resetDemo() {
     this.s = clone(createSeed());
+    this.pubs = clone(createSeedPublicaciones());
+    this.trash.clear(); // los usuarios, las sesiones y la auditoría no se tocan
   }
 
   // ---------- comprobaciones de integridad (equivalentes a las claves foráneas) ----------
@@ -44,7 +63,8 @@ export class MemoryRepo implements Repo {
     return clone(this.s.projects.find((p) => p.id === id) ?? null);
   }
   async insertProject(p: Project) {
-    if (this.s.projects.some((x) => x.code.toLowerCase() === p.code.toLowerCase())) throw dbError('ER_DUP_ENTRY');
+    const enPapelera = [...this.trash.values()].some((t) => t.project.code.toLowerCase() === p.code.toLowerCase()); // el código sigue reservado (UNIQUE)
+    if (enPapelera || this.s.projects.some((x) => x.code.toLowerCase() === p.code.toLowerCase())) throw dbError('ER_DUP_ENTRY');
     this.requirePerson(p.responsibleId);
     this.s.projects.unshift(clone(p));
   }
@@ -52,6 +72,8 @@ export class MemoryRepo implements Repo {
     this.s.projects = this.s.projects.map((x) => (x.id === p.id ? clone(p) : x));
   }
   async deleteProject(id: string) {
+    this.trash.delete(id);
+    delete this.pubs[id];
     this.s.projects = this.s.projects.filter((p) => p.id !== id);
     this.s.activities = this.s.activities.filter((x) => x.projectId !== id);
     this.s.budget = this.s.budget.filter((x) => x.projectId !== id);
@@ -131,5 +153,105 @@ export class MemoryRepo implements Repo {
   async addHistory(h: HistoryEntry) {
     this.requireProject(h.projectId);
     this.s.history.unshift(clone(h));
+  }
+
+  // ---------- Publicación en el portal ----------
+  async getPublication(projectId: string) {
+    return clone(this.pubs[projectId] ?? null);
+  }
+  async savePublication(projectId: string, p: Publicacion) {
+    this.requireProject(projectId);
+    this.pubs[projectId] = clone(p);
+  }
+  async listPublications() {
+    const visibles = new Set(this.s.projects.map((p) => p.id));
+    return clone(Object.fromEntries(Object.entries(this.pubs).filter(([id]) => visibles.has(id))));
+  }
+  async setEvidencePhoto(evidenceId: string, photo: string | null) {
+    this.s.evidence = this.s.evidence.map((e) => (e.id === evidenceId ? { ...e, photo: photo ?? undefined } : e));
+  }
+
+  // ---------- Papelera ----------
+  async trashProject(id: string, by: string, at: string) {
+    const project = this.s.projects.find((p) => p.id === id);
+    if (!project) return;
+    this.trash.set(id, {
+      project: clone(project),
+      activities: this.s.activities.filter((x) => x.projectId === id),
+      budget: this.s.budget.filter((x) => x.projectId === id),
+      evidence: this.s.evidence.filter((x) => x.projectId === id),
+      history: this.s.history.filter((x) => x.projectId === id),
+      publication: this.pubs[id] ? clone(this.pubs[id]) : null,
+      by,
+      at,
+    });
+    this.s.projects = this.s.projects.filter((p) => p.id !== id);
+    this.s.activities = this.s.activities.filter((x) => x.projectId !== id);
+    this.s.budget = this.s.budget.filter((x) => x.projectId !== id);
+    this.s.evidence = this.s.evidence.filter((x) => x.projectId !== id);
+    this.s.history = this.s.history.filter((x) => x.projectId !== id);
+  }
+  async restoreProject(id: string) {
+    const t = this.trash.get(id);
+    if (!t) return;
+    this.s.projects.unshift(t.project);
+    this.s.activities.push(...t.activities);
+    this.s.budget.push(...t.budget);
+    this.s.evidence.push(...t.evidence);
+    this.s.history.push(...t.history);
+    this.trash.delete(id);
+  }
+  async listTrashed(): Promise<ProyectoEnPapelera[]> {
+    return clone([...this.trash.values()].sort((a, b) => b.at.localeCompare(a.at)).map((t) => ({ project: t.project, eliminadoEn: t.at, eliminadoPor: t.by })));
+  }
+  async listEvidencePhotos(projectId: string) {
+    const t = this.trash.get(projectId);
+    const todas = t ? t.evidence : this.s.evidence.filter((e) => e.projectId === projectId);
+    return todas.map((e) => e.photo).filter((x): x is string => Boolean(x));
+  }
+  async getTrashedProject(id: string) {
+    return clone(this.trash.get(id)?.project ?? null);
+  }
+
+  // ---------- Cuentas y sesiones ----------
+  async findUserByName(usuario: string) {
+    return clone([...this.users.values()].find((u) => u.usuario.toLowerCase() === usuario.toLowerCase()) ?? null);
+  }
+  async getUser(id: string) {
+    return clone(this.users.get(id) ?? null);
+  }
+  async listUsers() {
+    return clone([...this.users.values()]);
+  }
+  async insertUser(u: UserRecord) {
+    if ([...this.users.values()].some((x) => x.usuario.toLowerCase() === u.usuario.toLowerCase())) throw dbError('ER_DUP_ENTRY');
+    this.users.set(u.id, clone(u));
+  }
+  async setLoginState(id: string, intentosFallidos: number, bloqueadoHasta: string | null) {
+    const u = this.users.get(id);
+    if (u) this.users.set(id, { ...u, intentosFallidos, bloqueadoHasta: bloqueadoHasta ?? undefined });
+  }
+  async createSession(tokenHash: string, userId: string, creadaEn: string, expiraEn: string) {
+    if (!this.users.has(userId)) throw dbError('ER_NO_REFERENCED_ROW_2');
+    this.sessions.set(tokenHash, { userId, creadaEn, expiraEn });
+  }
+  async getSession(tokenHash: string) {
+    const ses = this.sessions.get(tokenHash);
+    const user = ses && this.users.get(ses.userId);
+    return ses && user ? clone({ expiraEn: ses.expiraEn, user }) : null;
+  }
+  async deleteSession(tokenHash: string) {
+    this.sessions.delete(tokenHash);
+  }
+  async deleteExpiredSessions(ahoraIso: string) {
+    for (const [h, ses] of this.sessions) if (ses.expiraEn <= ahoraIso) this.sessions.delete(h);
+  }
+
+  // ---------- Auditoría ----------
+  async addAudit(e: EntradaAuditoria) {
+    this.audit.unshift(clone(e));
+  }
+  async listAudit(limit: number) {
+    return clone(this.audit.slice(0, limit));
   }
 }

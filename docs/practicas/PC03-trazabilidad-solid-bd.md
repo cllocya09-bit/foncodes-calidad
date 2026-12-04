@@ -1,8 +1,8 @@
 # Práctica de Campo 3 — Diseño e implementación de la base de datos
 
-> Generado el 12/11/2026. **Gestor único: MySQL 8.4.** Se mantuvo el gestor ya implementado en el proyecto (coherencia con las prácticas anteriores) en lugar de SQL Server u Oracle. Este documento distingue **resultados esperados** (calculados con la lógica de la aplicación) de **resultados comprobados** (ejecutados en MySQL).
+> Generado el 03/12/2026. **Gestor único: MySQL 8.4.** Se mantuvo el gestor ya implementado en el proyecto (coherencia con las prácticas anteriores) en lugar de SQL Server u Oracle. Este documento distingue **resultados esperados** (calculados con la lógica de la aplicación) de **resultados comprobados** (ejecutados en MySQL).
 
-> **Estado de la ejecución en MySQL: NO EJECUTADO.** El servidor MySQL 8.4 está instalado en el equipo, pero faltan las credenciales de administración para crear la base. El script y las consultas están listos y se validó su sintaxis; los resultados "esperados" de este documento se calcularon con la lógica de la aplicación, no con MySQL. Para completar esta evidencia: completar `.env`, ejecutar `npm run db:setup`, `npm run db:validar` y `npm run portafolio`.
+**Comprobado en MySQL 8.4.13 el 2026-12-03** (ver `datos/mysql-ejecucion.json`).
 
 ---
 
@@ -58,9 +58,9 @@ Cómo leerla: cada fila une un requisito con su historia de usuario, su criterio
 | RQ-09 | HU-11 | CA-11.1 | CP-040 (Aprobado), CP-042 (Aprobado) | DEF-13 |
 | RQ-09 | HU-11 | CA-11.2 | CP-041 (Aprobado), CP-045 (Aprobado), CP-046 (Aprobado), CP-071 (Aprobado) | DEF-14 |
 | RQ-09 | HU-11 | CA-11.3 | CP-043 (Aprobado) | — |
-| RQ-09 | HU-11 | CA-11.4 | CP-044 (No ejecutado) | — |
-| RQ-10 | HU-12 | CA-12.1 | CP-050 (Aprobado), CP-054 (No ejecutado), CP-055 (Aprobado) | DEF-01, DEF-07, DEF-08, DEF-09, DEF-11 |
-| RQ-10 | HU-12 | CA-12.2 | CP-051 (Aprobado) | DEF-10 |
+| RQ-09 | HU-11 | CA-11.4 | CP-044 (Aprobado) | DEF-18, DEF-19, DEF-20 |
+| RQ-10 | HU-12 | CA-12.1 | CP-050 (Aprobado), CP-054 (No ejecutado), CP-055 (Aprobado) | DEF-01, DEF-07, DEF-08, DEF-09, DEF-11, DEF-16 |
+| RQ-10 | HU-12 | CA-12.2 | CP-051 (Aprobado) | DEF-10, DEF-17 |
 | RQ-10 | HU-12 | CA-12.3 | CP-052 (Aprobado) | — |
 | RQ-10 | HU-12 | CA-12.4 | CP-053 (Aprobado) | DEF-05, DEF-12 |
 | RQ-11 | HU-13 | CA-13.1 | CP-060 (Aprobado), CP-070 (Aprobado) | DEF-02 |
@@ -78,7 +78,7 @@ Cómo leerla: cada fila une un requisito con su historia de usuario, su criterio
 | Historias de usuario (todas enlazadas a un requisito) | 14 |
 | Criterios de aceptación (todos enlazados a una historia) | 38 |
 | Casos de prueba (todos enlazados a un criterio) | 47 |
-| Defectos registrados (todos enlazados a casos de prueba) | 15 |
+| Defectos registrados (todos enlazados a casos de prueba) | 20 |
 
 ### A.3 Principios SOLID aplicados
 
@@ -373,6 +373,10 @@ Reglas incluidas (contadas en `schema.sql`): 6 tablas y 1 vista; 6 claves primar
 ### C.2 Cómo ejecutarlo
 
 ```bash
+# Opción A (recomendada): Docker. Crea MySQL, carga el esquema y los datos y levanta la API y la web (docs/DOCKER.md)
+npm run docker:secretos && npm run docker:up
+
+# Opción B: MySQL instalado en el equipo
 cp .env.example .env          # completar DB_ADMIN_PASSWORD y DB_PASSWORD
 npm run db:setup              # crea esquema, usuario y datos
 mysql -u foncodes_app -p --force foncodes_gestion < database/consultas_validacion.sql
@@ -416,6 +420,16 @@ Estos valores **no provienen de MySQL**: se calcularon con la lógica de la apli
 
 **Consultas de la sección 2 — registros huérfanos:** 0 filas en cada una.
 
+**Comparación con la ejecución real en MySQL (avance ponderado)**
+
+| Proyecto | Esperado | Obtenido en MySQL | Resultado |
+|---|---|---|---|
+| PRY-2026-001 | 60 | 60 | Coincide |
+| PRY-2026-002 | 77 | 77 | Coincide |
+| PRY-2026-003 | 100 | 100 | Coincide |
+| PRY-2026-004 | 26 | 26 | Coincide |
+| PRY-2026-005 | 0 | 0 | Coincide |
+
 
 **Restricciones: errores esperados (sección 5 del script)**
 
@@ -436,10 +450,10 @@ Estos valores **no provienen de MySQL**: se calcularon con la lógica de la apli
 | Sintaxis de todo el SQL (60 sentencias y 29 consultas del repositorio) con un analizador de MySQL | **Comprobado:** 0 errores |
 | Resultados esperados calculados con la lógica de la aplicación | **Calculados** (esta sección) |
 | Mismas reglas de integridad en el repositorio en memoria (contrato LSP) | **Comprobado** con pruebas ejecutadas |
-| Ejecución real del script y de las consultas en MySQL | **No ejecutado:** falta la contraseña del servidor MySQL (riesgo R-01). |
-| Pruebas de integración contra MySQL real (`npm run test:db`, 10 pruebas + 12 del contrato) | **No ejecutado:** falta la contraseña del servidor MySQL (riesgo R-01). |
+| Ejecución real del script y de las consultas en MySQL | **Comprobado en MySQL 8.4.13 el 2026-12-03** (ver `datos/mysql-ejecucion.json`). |
+| Pruebas de integración contra MySQL real (`npm run test:db`, 10 pruebas + 12 del contrato) | **Comprobado:** 34 de 34 aprobadas en MySQL 8.4 (Docker) el 03/12/2026; hallaron DEF-18 y DEF-20 |
 
-> Un análisis de sintaxis no demuestra que el script funcione en el servidor: por eso la ejecución real se mantiene como pendiente hasta contar con las credenciales (riesgo R-01).
+> La ejecución real se hizo en un MySQL 8.4 dentro de Docker, con datos de demostración. Falta repetirla en el servidor de producción (riesgo R-01).
 
 ## Entregables
 

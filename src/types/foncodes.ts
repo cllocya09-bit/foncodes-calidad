@@ -24,6 +24,19 @@ export interface ProjectIntervention {
   endDate: string;
   summary: string;
   components: string[];
+  /** Imagen de portada (ruta pública). Las del prototipo son ilustraciones referenciales, no fotos de la obra. */
+  image?: string;
+  imageAlt?: string;
+  /** Imagen del estado inicial de la obra, para el comparador "antes y después". */
+  imageBefore?: string;
+  /** true si la imagen es una ilustración y no una foto real de la obra. */
+  imageReferential?: boolean;
+  /** Solo cuando los datos vienen de la gestión (API): presupuesto programado y ejecutado. */
+  spending?: { planned: number; executed: number };
+  /** Fecha de la evidencia más reciente registrada (sello "verificado"). */
+  verifiedOn?: string;
+  /** Evidencias recientes para la línea de tiempo pública (sin autor ni nombre de archivo). */
+  timeline?: { date: string; description: string; photo?: string }[];
 }
 
 export interface BeneficiaryRecord {

@@ -1,0 +1,30 @@
+{
+ "fecha": "2026-12-03T23:58:43.145Z",
+ "herramienta": "axe-core",
+ "pantallas": [
+  {
+   "pantalla": "Gestión · entrada (inicio de sesión)",
+   "violaciones": []
+  },
+  {
+   "pantalla": "Gestión · tablero (con sesión)",
+   "violaciones": []
+  },
+  {
+   "pantalla": "Gestión · pestaña Portal público",
+   "violaciones": []
+  },
+  {
+   "pantalla": "Gestión · papelera",
+   "violaciones": []
+  },
+  {
+   "pantalla": "Portal · mapa con obras del servidor",
+   "violaciones": []
+  },
+  {
+   "pantalla": "Portal · ficha con gasto y línea de tiempo",
+   "violaciones": []
+  }
+ ]
+}

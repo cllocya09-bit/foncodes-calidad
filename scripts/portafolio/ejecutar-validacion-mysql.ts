@@ -35,6 +35,9 @@ async function main() {
       await Promise.all(['responsables', 'proyectos', 'actividades', 'partidas', 'evidencias', 'historial'].map(async (t) => [t, Number((await q(`SELECT COUNT(*) AS n FROM ${t}`))[0].n)])),
     );
 
+    // Los textos con tilde deben guardarse bien (DEF-19): si el estado llegara corrupto, "En ejecución" no existiría
+    salida.estados = Object.fromEntries((await q('SELECT estado, COUNT(*) AS n FROM proyectos GROUP BY estado')).map((r) => [String(r.estado), Number(r.n)]));
+
     salida.huerfanos = {
       actividades: (await q('SELECT a.id FROM actividades a LEFT JOIN proyectos p ON p.id = a.proyecto_id WHERE p.id IS NULL')).length,
       partidas: (await q('SELECT b.id FROM partidas b LEFT JOIN proyectos p ON p.id = b.proyecto_id WHERE p.id IS NULL')).length,

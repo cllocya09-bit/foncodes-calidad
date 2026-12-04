@@ -58,7 +58,7 @@ def estado_mysql(corto=False):
     if m:
         return f"**Comprobado en MySQL {m['version_mysql']} el {m['fecha_ejecucion'][:10]}** (ver `datos/mysql-ejecucion.json`)."
     if corto:
-        return '**No ejecutado:** falta la contraseña del servidor MySQL (riesgo R-01).'
+        return '**No ejecutado en MySQL real** (ejecute `npm run docker:up` y `npm run db:validar`).'
     return ('> **Estado de la ejecución en MySQL: NO EJECUTADO.** El servidor MySQL 8.4 está instalado en el equipo, pero faltan las credenciales de administración para crear la base. '
             'El script y las consultas están listos y se validó su sintaxis; los resultados "esperados" de este documento se calcularon con la lógica de la aplicación, no con MySQL. '
             'Para completar esta evidencia: completar `.env`, ejecutar `npm run db:setup`, `npm run db:validar` y `npm run portafolio`.')

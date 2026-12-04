@@ -8,13 +8,14 @@ import { ActivitiesTab } from './proyecto/ActivitiesTab';
 import { BudgetTab } from './proyecto/BudgetTab';
 import { EvidenceTab } from './proyecto/EvidenceTab';
 import { HistoryTab } from './proyecto/HistoryTab';
+import { PortalTab } from './proyecto/PortalTab';
 
-type Tab = 'actividades' | 'presupuesto' | 'evidencias' | 'historial';
+type Tab = 'actividades' | 'presupuesto' | 'evidencias' | 'historial' | 'portal';
 
 // ---------- Detalle ----------
 
 export const ProjectDetail: React.FC<{ projectId: string; onBack: () => void }> = ({ projectId, onBack }) => {
-  const { state, dispatch, today } = useGestion();
+  const { state, dispatch, today, can, mode } = useGestion();
   const [tab, setTab] = useState<Tab>('actividades');
   const [editing, setEditing] = useState(false);
   const project = state.projects.find((p) => p.id === projectId);
@@ -36,6 +37,7 @@ export const ProjectDetail: React.FC<{ projectId: string; onBack: () => void }> 
     ['presupuesto', 'Presupuesto'],
     ['evidencias', `Evidencias (${state.evidence.filter((e) => e.projectId === project.id).length})`],
     ['historial', 'Historial'],
+    ...(can('proyectos.publicar') ? ([['portal', 'Portal público']] as [Tab, string][]) : []),
   ];
 
   return (
@@ -55,16 +57,19 @@ export const ProjectDetail: React.FC<{ projectId: string; onBack: () => void }> 
           <div className="flex items-center gap-2">
             <Badge tone={healthTone(health)}>{health}</Badge>
             <Badge tone="neutral">{project.status}</Badge>
-            <Button variant="secondary" onClick={() => setEditing(true)}><Pencil className="w-4 h-4" aria-hidden="true" /> Editar</Button>
-            <Button
-              variant="danger"
-              onClick={() => {
-                if (window.confirm(`¿Eliminar el proyecto "${project.name}" y todos sus datos?`)) {
-                  dispatch({ type: 'deleteProject', id: project.id });
-                  onBack();
-                }
-              }}
-            ><Trash2 className="w-4 h-4" aria-hidden="true" /> Eliminar</Button>
+            {can('proyectos.editar') && <Button variant="secondary" onClick={() => setEditing(true)}><Pencil className="w-4 h-4" aria-hidden="true" /> Editar</Button>}
+            {can('proyectos.eliminar') && (
+              <Button
+                variant="danger"
+                onClick={() => {
+                  const aviso = mode === 'api' ? `¿Mover el proyecto "${project.name}" a la papelera? Dejará de verse en el sistema y en el portal, y podrá restaurarlo.` : `¿Eliminar el proyecto "${project.name}" y todos sus datos?`;
+                  if (window.confirm(aviso)) {
+                    dispatch({ type: 'deleteProject', id: project.id });
+                    onBack();
+                  }
+                }}
+              ><Trash2 className="w-4 h-4" aria-hidden="true" /> {mode === 'api' ? 'Mover a la papelera' : 'Eliminar'}</Button>
+            )}
           </div>
         </div>
         <div className="mt-4 grid grid-cols-2 lg:grid-cols-4 gap-3">
@@ -96,6 +101,7 @@ export const ProjectDetail: React.FC<{ projectId: string; onBack: () => void }> 
           {tab === 'presupuesto' && <BudgetTab project={project} />}
           {tab === 'evidencias' && <EvidenceTab project={project} />}
           {tab === 'historial' && <HistoryTab project={project} />}
+          {tab === 'portal' && <PortalTab project={project} />}
         </div>
       </div>
 

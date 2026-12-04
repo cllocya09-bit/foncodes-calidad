@@ -1,6 +1,6 @@
 # Práctica de Campo 6 — Caso de uso principal al 100 % y ambiente de pruebas
 
-> Generado el 12/11/2026. El "100 %" se refiere **solo al alcance de CU-01** ("Registrar un proyecto social y dar seguimiento a su avance"), no al sistema completo. Cada funcionalidad se declara terminada solo si hay una prueba ejecutada que lo respalda.
+> Generado el 03/12/2026. El "100 %" se refiere **solo al alcance de CU-01** ("Registrar un proyecto social y dar seguimiento a su avance"), no al sistema completo. Cada funcionalidad se declara terminada solo si hay una prueba ejecutada que lo respalda.
 
 ## 1. Implementación completa del caso de uso
 
@@ -19,7 +19,7 @@
 | A6 | Actividad retrasada | `activityStatus` | CP-014 (Aprobado) |
 | E1 | El servidor no responde | modo local en `store.tsx` | CP-045 (Aprobado) |
 | E2 | El servidor rechaza los datos | manejo de errores del cliente y de la API | CP-041 (Aprobado), CP-040 (Aprobado) |
-| Persistencia en MySQL | Guardado y restricciones | `server/`, `database/` | CP-044 (No ejecutado) |
+| Persistencia en MySQL | Guardado y restricciones | `server/`, `database/` | CP-044 (Aprobado) |
 | Flujo completo | Todo lo anterior de punta a punta | — | CP-065 (Aprobado, Selenium) |
 
 ### 1.2 Manejo de errores y excepciones
@@ -37,7 +37,7 @@
 
 | Pendiente | Estado |
 |---|---|
-| Comprobar el flujo contra el servidor MySQL real | Pendiente de credenciales (R-01). El resto del flujo está verificado con la API sobre un repositorio en memoria que cumple el mismo contrato. |
+| Comprobar el flujo contra un servidor MySQL de producción | Verificado con MySQL 8.4 en Docker: la página mostró "Conectado a la base de datos MySQL" y las pruebas de integración pasaron. Falta repetirlo en el servidor real (R-01). |
 
 ## 2. Ambiente de pruebas
 
@@ -101,9 +101,10 @@ foncodes-pro/
 | Archivos ignorados | `node_modules`, `dist`, `coverage`, informes de pruebas, `java-tests/target` y **`.env`** (contiene contraseñas) |
 | Publicación remota | **Pendiente:** requiere crear el repositorio en GitHub con la cuenta del equipo. Con el remoto configurado, el flujo de integración continua ya está definido en `.github/workflows/ci.yml`. |
 
-> **Estado actual (leído de `git`):** rama `main` con 2 commit(s). Últimos commits (fecha y mensaje):
+> **Estado actual (leído de `git`):** rama `main` con 3 commit(s). Últimos commits (fecha y mensaje):
 
 ```
+2026-11-12  Corrige contadores negativos de la portada y agrega los documentos de las prácticas en Word
 2026-11-12  Portafolio de prácticas generado con los resultados reales de la última ejecución
 2026-11-12  Versión inicial 1.0.0: portal FONCODES, sistema de gestión, API y portafolio de prácticas
 ```
@@ -147,7 +148,7 @@ Todas son capturas reales tomadas de la aplicación compilada y ejecutada (scrip
 | Evidencia | Estado |
 |---|---|
 | Esquema, datos y consultas (`database/*.sql`) | Disponibles; sintaxis validada |
-| Conexión de la API con MySQL y resultados de las consultas | **No ejecutado:** falta la contraseña del servidor MySQL (riesgo R-01). La cabecera del sistema indica "Modo local" mientras no haya API conectada (ver la captura 5). |
+| Conexión de la API con MySQL y resultados de las consultas | **Comprobado en MySQL 8.4.13 el 2026-12-03** (ver `datos/mysql-ejecucion.json`). La cabecera del sistema indica "Modo local" mientras no haya API conectada (ver la captura 5). |
 | Informes de ejecución de las pruebas | `evidencias/ejecucion/` |
 
 ## 5. Instrucciones para ejecutar el sistema
@@ -155,7 +156,8 @@ Todas son capturas reales tomadas de la aplicación compilada y ejecutada (scrip
 1. Instalar Node.js 22 o superior (y, para la base, MySQL 8.0.16 o superior).
 2. `npm install`
 3. **Solo web (modo local):** `npm run dev` y abrir http://localhost:3000/#/gestion
-4. **Con base de datos:** copiar `.env.example` a `.env`, completar `DB_ADMIN_PASSWORD` y `DB_PASSWORD`, ejecutar `npm run db:setup` y luego `npm run dev:full`. La cabecera debe decir "Conectado a la base de datos MySQL".
+4. **Con Docker (recomendado):** `npm run docker:secretos` y `npm run docker:up`; abrir `http://localhost:9080` (ver `docs/DOCKER.md`). La cabecera debe decir "Conectado a la base de datos MySQL".
+5. **Con MySQL instalado en el equipo:** copiar `.env.example` a `.env`, completar `DB_ADMIN_PASSWORD` y `DB_PASSWORD`, ejecutar `npm run db:setup` y luego `npm run dev:full`. La cabecera debe decir "Conectado a la base de datos MySQL".
 5. Pruebas: ver la tabla de comandos de la sección 2.3.
 
 ## Entregables

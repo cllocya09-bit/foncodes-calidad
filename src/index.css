@@ -107,6 +107,13 @@ html.dark {
   --color-emerald-50: #10301f;
   --color-emerald-100: #134029;
   --color-sky-50: #10283a;
+  /* Textos verdes y ámbar oscuros: sobre fondo oscuro no llegaban a 4,5:1 de contraste (axe: color-contrast). Solo se usan como texto. */
+  --color-emerald-700: #34d399;
+  --color-emerald-800: #6ee7b7;
+  --color-emerald-900: #a7f3d0;
+  --color-amber-700: #fbbf24;
+  --color-amber-800: #fcd34d;
+  --color-amber-900: #fde68a;
 }
 html.dark .text-white {
   color: #fff;
@@ -143,4 +150,15 @@ html.dark [class~="bg-stone-950"] {
   --color-stone-950: #0c0a09;
   --color-red-800: #991b1b;
   --color-red-900: #7f1d1d;
+}
+
+/* Pulso del pin resaltado en el mapa */
+@keyframes pin-pulso {
+  0% { transform: scale(0.8); opacity: 0.6; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+.pin-pulso {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pin-pulso 1.4s ease-out infinite;
 }

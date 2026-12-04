@@ -1,7 +1,7 @@
 # Portafolio de Prácticas de Campo — Pruebas y Calidad de Software
 
 **Proyecto:** Sistema web de gestión y seguimiento de proyectos sociales de FONCODES (con portal público complementario).
-**Generado:** 12/11/2026 · **Todos los resultados provienen de ejecuciones reales.** Lo que no se pudo ejecutar figura como "No ejecutado" con su motivo.
+**Generado:** 03/12/2026 · **Todos los resultados provienen de ejecuciones reales.** Lo que no se pudo ejecutar figura como "No ejecutado" con su motivo.
 
 ## Resumen en cifras reales
 
@@ -9,11 +9,11 @@
 |---|---|
 | Requisitos · historias · criterios de aceptación | 12 · 14 · 38 |
 | Casos de prueba registrados | 47 |
-| Casos ejecutados / aprobados / fallidos / no ejecutados | 45 / 45 / 0 / 2 (95.7 % de ejecución) |
-| Pruebas automatizadas ejecutadas | 296 (Vitest 210, Playwright 15, Cucumber JS 9, Selenium 5, JUnit 35, Cucumber-JVM 22) |
-| Pruebas omitidas (requieren MySQL real) | 22 |
-| Cobertura de código (TypeScript, sentencias) | 89.4 % |
-| Defectos encontrados / abiertos | 15 / 0 |
+| Casos ejecutados / aprobados / fallidos / no ejecutados | 46 / 46 / 0 / 1 (97.9 % de ejecución) |
+| Pruebas automatizadas ejecutadas | 321 (Vitest 235, Playwright 15, Cucumber JS 9, Selenium 5, JUnit 35, Cucumber-JVM 22) |
+| Pruebas omitidas (requieren MySQL real) | 0 |
+| Cobertura de código (TypeScript, sentencias) | 92.26 % |
+| Defectos encontrados / abiertos | 20 / 0 |
 
 ## Índice
 
@@ -46,7 +46,7 @@ Archivos de apoyo: [`casos-de-prueba.xlsx`](casos-de-prueba.xlsx) (herramienta d
 
 | Pendiente | Motivo | Cómo se cierra |
 |---|---|---|
-| Ejecutar la base de datos en MySQL real | Faltan las credenciales de administración del servidor | Completar `.env`, ejecutar `npm run db:setup`, `npm run db:validar` y `npm run portafolio` |
+| Repetir MySQL y la prueba de carga en un servidor de producción | Solo se ejecutaron en Docker local (MySQL 8.4) | Ejecutar `npm run test:db`, `npm run db:validar` y JMeter allí |
 | Registrar los casos en TestLink o Testomat.io | Se usó la plantilla equivalente permitida (Excel) | Importar el libro si el docente lo exige |
 | Prueba de accesibilidad con lector de pantalla (CP-054) | Es manual | Ejecutarla con Narrador o NVDA |
 | Publicar el repositorio y ejecutar el CI | Requiere una cuenta de GitHub | Subir el repositorio y comprobar los checks |

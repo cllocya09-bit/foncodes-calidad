@@ -1,12 +1,12 @@
 {
  "totales": {
   "total": 47,
-  "aprobado": 45,
+  "aprobado": 46,
   "fallido": 0,
   "bloqueado": 0,
-  "no_ejecutado": 2,
-  "ejecutados": 45,
-  "pct_ejec": 95.7,
+  "no_ejecutado": 1,
+  "ejecutados": 46,
+  "pct_ejec": 97.9,
   "pct_aprob": 100.0
  },
  "casos": [
@@ -213,7 +213,7 @@
   {
    "id": "CP-040",
    "estado": "Aprobado",
-   "ok": 20,
+   "ok": 21,
    "fail": 0,
    "skip": 0,
    "nota": ""
@@ -244,11 +244,11 @@
   },
   {
    "id": "CP-044",
-   "estado": "No ejecutado",
-   "ok": 0,
+   "estado": "Aprobado",
+   "ok": 10,
    "fail": 0,
-   "skip": 10,
-   "nota": "Pruebas omitidas: requieren MySQL real y TEST_DB_PASSWORD."
+   "skip": 0,
+   "nota": ""
   },
   {
    "id": "CP-045",
@@ -269,7 +269,7 @@
   {
    "id": "CP-050",
    "estado": "Aprobado",
-   "ok": 2,
+   "ok": 4,
    "fail": 0,
    "skip": 0,
    "nota": ""
@@ -388,9 +388,9 @@
   }
  ],
  "cobertura": {
-  "statements": 89.4,
-  "branches": 81.3,
-  "functions": 87.03,
-  "lines": 91.54
+  "statements": 92.26,
+  "branches": 82.55,
+  "functions": 92.18,
+  "lines": 94.49
  }
 }

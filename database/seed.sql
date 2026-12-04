@@ -2,6 +2,7 @@
 USE foncodes_gestion;
 
 SET FOREIGN_KEY_CHECKS = 0;
+TRUNCATE TABLE publicaciones;
 TRUNCATE TABLE historial;
 TRUNCATE TABLE evidencias;
 TRUNCATE TABLE partidas;
@@ -60,3 +61,10 @@ INSERT INTO historial (id, proyecto_id, fecha_hora, accion, detalle) VALUES
   ('his-1', 'pro-1', TIMESTAMP(DATE_ADD(CURDATE(), INTERVAL -20 DAY), '09:00:00'), 'Avance actualizado', 'Instalación de riego por aspersión: 100 %'),
   ('his-2', 'pro-1', TIMESTAMP(DATE_ADD(CURDATE(), INTERVAL -5 DAY), '09:00:00'), 'Evidencia registrada', 'Fotografías de 260 biohuertos terminados'),
   ('his-3', 'pro-2', TIMESTAMP(DATE_ADD(CURDATE(), INTERVAL -10 DAY), '09:00:00'), 'Avance actualizado', 'Capacitación a la JASS: 40 %');
+
+INSERT INTO publicaciones (proyecto_id, publicado, programa, comunidad, familias, nucleo, yachachiq, resumen, componentes, portada, portada_alt, portada_antes, actualizado_en) VALUES
+  ('pro-1', 1, 'haku_winay', 'Ccollana y Ausangate Alta', 420, 'NE Ccatcca Productiva', 'Ing. Braulio Condori Quispe', 'Biohuertos a campo abierto, riego tecnificado por aspersión familiar, crianza tecnificada de cuyes y abonos orgánicos para 420 hogares.', '["420 biohuertos familiares instalados","Riego por aspersión en 38 hectáreas","Módulos de crianza de cuyes","Capacitación a 420 familias"]', '/obras/proj-01.webp', 'Ilustración referencial del paisaje de Cusco con andenes y cultivos', NULL, NOW(3)),
+  ('pro-2', 1, 'agua_mas', 'Cangalli Centro', 165, 'NE Agua Limpia Juli', 'Téc. Soledad Mamani Cutipa', 'Instalación de sistema de cloración por goteo continuo, captación de manantial de ladera, cambio de tuberías de conducción y capacitación a la JASS local.', '["Captación de ladera y cámara de rompepresión","Sistema de dosificación automática de cloro","Línea de conducción de 3,2 km","Fortalecimiento de la JASS comunal"]', '/obras/proj-02.webp', 'Ilustración referencial del paisaje de Puno con un tanque de agua y tubería junto a las casas', NULL, NOW(3)),
+  ('pro-3', 1, 'mi_abrigo', 'Pucapampa', 210, 'NE Mi Abrigo Yauli', 'Ing. Teodoro Huamaní Soto', 'Transformación de viviendas rústicas en viviendas térmicas con muro trombe (captación solar pasiva), doble puerta aislante y piso de madera machihembrada.', '["210 muros trombe instalados orientados al norte","Cielorrasos aislantes térmicos con paja y totora","Doble puerta y piso de madera","Capacitación en mantenimiento"]', '/obras/proj-03.webp', 'Ilustración referencial del paisaje de Huancavelica con viviendas térmicas', '/obras/proj-03-antes.webp', NOW(3)),
+  ('pro-4', 1, 'haku_winay', 'San Joaquín de Omaguas', 510, 'NE Ribereños de Nauta', 'Lic. Marleni Ruiz Vela', 'Cultivo agroecológico de camu camu, yuca y plátano; piscigranjas familiares con alevines de gamitana y paiche; y formalización de microempresas artesanales.', '["120 estanques piscícolas familiares","Cultivos agroecológicos de camu camu","Formalización de 14 microempresas","Asistencia técnica ribereña"]', '/obras/proj-04.webp', 'Ilustración referencial del paisaje de Loreto con un río, palmeras y viviendas ribereñas', NULL, NOW(3)),
+  ('pro-5', 0, 'haku_winay', 'Churucancha', 380, 'NE Churucancha', 'CPC. Rosario Vásquez Mego', 'Instalación de reservorios familiares con geomembrana, pastos cultivados y ganado vacuno lechero para la producción de derivados lácteos.', '["Reservorios familiares con geomembrana","Pastos cultivados (alfalfa y rye grass)","Mejoramiento genético del ganado"]', '/obras/proj-06.webp', 'Ilustración referencial del paisaje de Cajamarca con andenes verdes y casas rurales', NULL, NOW(3));

@@ -13,3 +13,8 @@ test-results/
 .claude/
 *.tsbuildinfo
 _pp.json
+
+secrets/
+
+java-tests/target/
+jmeter.log

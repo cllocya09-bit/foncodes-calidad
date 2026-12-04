@@ -1,6 +1,6 @@
 # Práctica de Campo 5 — Caso de uso principal (avance del 50 %)
 
-> Generado el 12/11/2026.
+> Generado el 03/12/2026.
 
 > **Aclaración importante sobre el porcentaje.** Esta práctica pide implementar "aproximadamente la mitad" del caso de uso. El proyecto ya está **más avanzado**: el caso de uso principal está implementado por completo (ver Práctica 6). No se retrocedió el código para aparentar un 50 %. Por eso este documento (a) define el caso de uso, (b) divide su alcance en las dos mitades que corresponden a este hito y a la Práctica 6, y (c) indica **qué está implementado y verificado hoy**. Si el docente exige una entrega con solo la primera mitad, basta con presentar la parte "Hito 1" de la tabla 2.2.
 
@@ -70,7 +70,7 @@
 
 | Pendiente | Motivo |
 |---|---|
-| Verificar el guardado contra el servidor MySQL real | Faltan las credenciales de administración (riesgo R-01). |
+| Verificar el guardado contra un servidor MySQL de producción | Se verificó con MySQL 8.4 en Docker (pruebas de integración y `db:validar`); falta repetirlo en el servidor real (riesgo R-01). |
 | Control de permisos por rol (jefe de proyecto, monitor) | Fuera del alcance actual (riesgo R-02). |
 
 ## 3. Historias de usuario del caso de uso

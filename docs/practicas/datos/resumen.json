@@ -1,0 +1,1464 @@
+{
+ "fecha": "03/12/2026",
+ "totales": {
+  "total": 47,
+  "aprobado": 46,
+  "fallido": 0,
+  "bloqueado": 0,
+  "no_ejecutado": 1,
+  "ejecutados": 46,
+  "pct_ejec": 97.9,
+  "pct_aprob": 100.0
+ },
+ "requisitos": 12,
+ "historias": 14,
+ "criterios": 38,
+ "defectos_total": 20,
+ "pruebas": {
+  "vitest": 235,
+  "vitest_omitidas": 0,
+  "vitest_fallidas": 0,
+  "playwright": 15,
+  "cucumber_js": 9,
+  "selenium": 5,
+  "junit": 35,
+  "cucumber_jvm": 22,
+  "total": 321,
+  "omitidas": 0
+ },
+ "cobertura_total": {
+  "statements": 92.26,
+  "branches": 82.55,
+  "functions": 92.18,
+  "lines": 94.49
+ },
+ "cobertura_areas": [
+  {
+   "area": "server",
+   "pct": 87.3,
+   "sentencias": 387
+  },
+  {
+   "area": "src/gestion",
+   "pct": 96.0,
+   "sentencias": 427
+  },
+  {
+   "area": "src/gestion/pages",
+   "pct": 92.0,
+   "sentencias": 325
+  },
+  {
+   "area": "src/lib",
+   "pct": 92.3,
+   "sentencias": 104
+  },
+  {
+   "area": "src/qa",
+   "pct": 95.3,
+   "sentencias": 128
+  }
+ ],
+ "cobertura_archivos": [
+  {
+   "archivo": "server/app.ts",
+   "pct": 90.41
+  },
+  {
+   "archivo": "server/memoryRepo.ts",
+   "pct": 94.73
+  },
+  {
+   "archivo": "server/mysqlRepo.ts",
+   "pct": 87.34
+  },
+  {
+   "archivo": "server/repo.ts",
+   "pct": 0
+  },
+  {
+   "archivo": "server/service.ts",
+   "pct": 82.38
+  },
+  {
+   "archivo": "src/gestion/GestionApp.tsx",
+   "pct": 96
+  },
+  {
+   "archivo": "src/gestion/api.ts",
+   "pct": 97.72
+  },
+  {
+   "archivo": "src/gestion/format.ts",
+   "pct": 85.71
+  },
+  {
+   "archivo": "src/gestion/logic.ts",
+   "pct": 95.23
+  },
+  {
+   "archivo": "src/gestion/reportes.ts",
+   "pct": 100
+  },
+  {
+   "archivo": "src/gestion/seed.ts",
+   "pct": 100
+  },
+  {
+   "archivo": "src/gestion/store.tsx",
+   "pct": 94.44
+  },
+  {
+   "archivo": "src/gestion/types.ts",
+   "pct": 100
+  },
+  {
+   "archivo": "src/gestion/ui.tsx",
+   "pct": 100
+  },
+  {
+   "archivo": "src/gestion/pages/Dashboard.tsx",
+   "pct": 94.28
+  },
+  {
+   "archivo": "src/gestion/pages/People.tsx",
+   "pct": 83.33
+  },
+  {
+   "archivo": "src/gestion/pages/ProjectDetail.tsx",
+   "pct": 96
+  },
+  {
+   "archivo": "src/gestion/pages/Projects.tsx",
+   "pct": 89.55
+  },
+  {
+   "archivo": "src/gestion/pages/Reports.tsx",
+   "pct": 95.83
+  },
+  {
+   "archivo": "src/gestion/pages/proyecto/ActivitiesTab.tsx",
+   "pct": 88.33
+  },
+  {
+   "archivo": "src/gestion/pages/proyecto/BudgetTab.tsx",
+   "pct": 100
+  },
+  {
+   "archivo": "src/gestion/pages/proyecto/EvidenceTab.tsx",
+   "pct": 94.44
+  },
+  {
+   "archivo": "src/gestion/pages/proyecto/HistoryTab.tsx",
+   "pct": 100
+  },
+  {
+   "archivo": "src/lib/a11y.ts",
+   "pct": 77.41
+  },
+  {
+   "archivo": "src/lib/contrast.ts",
+   "pct": 100
+  },
+  {
+   "archivo": "src/lib/projects.ts",
+   "pct": 95.83
+  },
+  {
+   "archivo": "src/lib/ticket.ts",
+   "pct": 100
+  },
+  {
+   "archivo": "src/lib/validators.ts",
+   "pct": 100
+  },
+  {
+   "archivo": "src/qa/informe.ts",
+   "pct": 100
+  },
+  {
+   "archivo": "src/qa/testSuite.ts",
+   "pct": 94.49
+  }
+ ],
+ "por_suite": [
+  {
+   "nombre": "S01 Proyectos",
+   "casos": 6,
+   "aprobados": 6,
+   "fallidos": 0,
+   "no_ejecutados": 0
+  },
+  {
+   "nombre": "S02 Actividades",
+   "casos": 9,
+   "aprobados": 9,
+   "fallidos": 0,
+   "no_ejecutados": 0
+  },
+  {
+   "nombre": "S03 Presupuesto",
+   "casos": 3,
+   "aprobados": 3,
+   "fallidos": 0,
+   "no_ejecutados": 0
+  },
+  {
+   "nombre": "S04 Responsables",
+   "casos": 2,
+   "aprobados": 2,
+   "fallidos": 0,
+   "no_ejecutados": 0
+  },
+  {
+   "nombre": "S05 Evidencias",
+   "casos": 2,
+   "aprobados": 2,
+   "fallidos": 0,
+   "no_ejecutados": 0
+  },
+  {
+   "nombre": "S06 Reportes",
+   "casos": 3,
+   "aprobados": 3,
+   "fallidos": 0,
+   "no_ejecutados": 0
+  },
+  {
+   "nombre": "S07 API y base de datos",
+   "casos": 7,
+   "aprobados": 7,
+   "fallidos": 0,
+   "no_ejecutados": 0
+  },
+  {
+   "nombre": "S09 Accesibilidad",
+   "casos": 8,
+   "aprobados": 7,
+   "fallidos": 0,
+   "no_ejecutados": 1
+  },
+  {
+   "nombre": "S08 Portal público",
+   "casos": 6,
+   "aprobados": 6,
+   "fallidos": 0,
+   "no_ejecutados": 0
+  },
+  {
+   "nombre": "S10 Flujo principal (Selenium)",
+   "casos": 1,
+   "aprobados": 1,
+   "fallidos": 0,
+   "no_ejecutados": 0
+  }
+ ],
+ "por_tipo": [
+  {
+   "nombre": "Funcional",
+   "casos": 21,
+   "aprobados": 21,
+   "fallidos": 0,
+   "no_ejecutados": 0
+  },
+  {
+   "nombre": "Valores límite",
+   "casos": 7,
+   "aprobados": 7,
+   "fallidos": 0,
+   "no_ejecutados": 0
+  },
+  {
+   "nombre": "Aceptación",
+   "casos": 5,
+   "aprobados": 5,
+   "fallidos": 0,
+   "no_ejecutados": 0
+  },
+  {
+   "nombre": "Integración",
+   "casos": 3,
+   "aprobados": 3,
+   "fallidos": 0,
+   "no_ejecutados": 0
+  },
+  {
+   "nombre": "Unitaria",
+   "casos": 1,
+   "aprobados": 1,
+   "fallidos": 0,
+   "no_ejecutados": 0
+  },
+  {
+   "nombre": "Seguridad",
+   "casos": 3,
+   "aprobados": 3,
+   "fallidos": 0,
+   "no_ejecutados": 0
+  },
+  {
+   "nombre": "Accesibilidad",
+   "casos": 6,
+   "aprobados": 5,
+   "fallidos": 0,
+   "no_ejecutados": 1
+  },
+  {
+   "nombre": "Rendimiento",
+   "casos": 1,
+   "aprobados": 1,
+   "fallidos": 0,
+   "no_ejecutados": 0
+  }
+ ],
+ "por_prioridad": [
+  {
+   "nombre": "Alta",
+   "casos": 24,
+   "aprobados": 24,
+   "fallidos": 0,
+   "no_ejecutados": 0
+  },
+  {
+   "nombre": "Media",
+   "casos": 21,
+   "aprobados": 20,
+   "fallidos": 0,
+   "no_ejecutados": 1
+  },
+  {
+   "nombre": "Baja",
+   "casos": 2,
+   "aprobados": 2,
+   "fallidos": 0,
+   "no_ejecutados": 0
+  }
+ ],
+ "por_modulo": [
+  {
+   "nombre": "M1 Proyectos",
+   "casos": 7,
+   "aprobados": 7,
+   "fallidos": 0,
+   "no_ejecutados": 0
+  },
+  {
+   "nombre": "M2 Actividades y metas",
+   "casos": 9,
+   "aprobados": 9,
+   "fallidos": 0,
+   "no_ejecutados": 0
+  },
+  {
+   "nombre": "M3 Presupuesto",
+   "casos": 3,
+   "aprobados": 3,
+   "fallidos": 0,
+   "no_ejecutados": 0
+  },
+  {
+   "nombre": "M4 Responsables",
+   "casos": 2,
+   "aprobados": 2,
+   "fallidos": 0,
+   "no_ejecutados": 0
+  },
+  {
+   "nombre": "M5 Evidencias e historial",
+   "casos": 2,
+   "aprobados": 2,
+   "fallidos": 0,
+   "no_ejecutados": 0
+  },
+  {
+   "nombre": "M6 Reportes e indicadores",
+   "casos": 3,
+   "aprobados": 3,
+   "fallidos": 0,
+   "no_ejecutados": 0
+  },
+  {
+   "nombre": "M7 Persistencia (API y MySQL)",
+   "casos": 7,
+   "aprobados": 7,
+   "fallidos": 0,
+   "no_ejecutados": 0
+  },
+  {
+   "nombre": "M9 Accesibilidad y calidad transversal",
+   "casos": 8,
+   "aprobados": 7,
+   "fallidos": 0,
+   "no_ejecutados": 1
+  },
+  {
+   "nombre": "M8 Portal público",
+   "casos": 6,
+   "aprobados": 6,
+   "fallidos": 0,
+   "no_ejecutados": 0
+  }
+ ],
+ "casos": [
+  {
+   "id": "CP-001",
+   "nombre": "Registrar un proyecto válido",
+   "hu": "HU-01",
+   "ca": "CA-01.1",
+   "suite": "S01 Proyectos",
+   "tipo": "Funcional",
+   "prioridad": "Alta",
+   "estado": "Aprobado"
+  },
+  {
+   "id": "CP-002",
+   "nombre": "Validar los campos del proyecto (fechas, presupuesto, responsable, nombre)",
+   "hu": "HU-02",
+   "ca": "CA-02.2",
+   "suite": "S01 Proyectos",
+   "tipo": "Valores límite",
+   "prioridad": "Alta",
+   "estado": "Aprobado"
+  },
+  {
+   "id": "CP-003",
+   "nombre": "Rechazar un código de proyecto duplicado",
+   "hu": "HU-02",
+   "ca": "CA-02.1",
+   "suite": "S01 Proyectos",
+   "tipo": "Funcional",
+   "prioridad": "Alta",
+   "estado": "Aprobado"
+  },
+  {
+   "id": "CP-004",
+   "nombre": "Detectar posibles registros duplicados",
+   "hu": "HU-02",
+   "ca": "CA-02.3",
+   "suite": "S01 Proyectos",
+   "tipo": "Funcional",
+   "prioridad": "Media",
+   "estado": "Aprobado"
+  },
+  {
+   "id": "CP-005",
+   "nombre": "Editar un proyecto sin chocar con su propio código",
+   "hu": "HU-01",
+   "ca": "CA-01.2",
+   "suite": "S01 Proyectos",
+   "tipo": "Funcional",
+   "prioridad": "Media",
+   "estado": "Aprobado"
+  },
+  {
+   "id": "CP-006",
+   "nombre": "Eliminar un proyecto con confirmación y borrado de sus datos",
+   "hu": "HU-01",
+   "ca": "CA-01.3",
+   "suite": "S01 Proyectos",
+   "tipo": "Funcional",
+   "prioridad": "Media",
+   "estado": "Aprobado"
+  },
+  {
+   "id": "CP-010",
+   "nombre": "Registrar una actividad válida",
+   "hu": "HU-03",
+   "ca": "CA-03.1",
+   "suite": "S02 Actividades",
+   "tipo": "Funcional",
+   "prioridad": "Alta",
+   "estado": "Aprobado"
+  },
+  {
+   "id": "CP-011",
+   "nombre": "Rechazar una actividad fuera del periodo del proyecto",
+   "hu": "HU-03",
+   "ca": "CA-03.2",
+   "suite": "S02 Actividades",
+   "tipo": "Valores límite",
+   "prioridad": "Alta",
+   "estado": "Aprobado"
+  },
+  {
+   "id": "CP-012",
+   "nombre": "Limitar el avance entre 0 y 100",
+   "hu": "HU-04",
+   "ca": "CA-04.1",
+   "suite": "S02 Actividades",
+   "tipo": "Valores límite",
+   "prioridad": "Alta",
+   "estado": "Aprobado"
+  },
+  {
+   "id": "CP-013",
+   "nombre": "Registrar en el historial cada cambio de avance",
+   "hu": "HU-04",
+   "ca": "CA-04.2",
+   "suite": "S02 Actividades",
+   "tipo": "Aceptación",
+   "prioridad": "Alta",
+   "estado": "Aprobado"
+  },
+  {
+   "id": "CP-014",
+   "nombre": "Calcular el estado de una actividad según plazo y avance",
+   "hu": "HU-05",
+   "ca": "CA-05.1",
+   "suite": "S02 Actividades",
+   "tipo": "Valores límite",
+   "prioridad": "Alta",
+   "estado": "Aprobado"
+  },
+  {
+   "id": "CP-015",
+   "nombre": "Informar los días de atraso",
+   "hu": "HU-05",
+   "ca": "CA-05.2",
+   "suite": "S02 Actividades",
+   "tipo": "Funcional",
+   "prioridad": "Media",
+   "estado": "Aprobado"
+  },
+  {
+   "id": "CP-016",
+   "nombre": "Calcular el avance ponderado del proyecto",
+   "hu": "HU-04",
+   "ca": "CA-04.3",
+   "suite": "S02 Actividades",
+   "tipo": "Funcional",
+   "prioridad": "Media",
+   "estado": "Aprobado"
+  },
+  {
+   "id": "CP-017",
+   "nombre": "Determinar la situación del proyecto y priorizar",
+   "hu": "HU-05",
+   "ca": "CA-05.3",
+   "suite": "S02 Actividades",
+   "tipo": "Aceptación",
+   "prioridad": "Alta",
+   "estado": "Aprobado"
+  },
+  {
+   "id": "CP-018",
+   "nombre": "Calcular el cumplimiento de metas con tope en 100 %",
+   "hu": "HU-03",
+   "ca": "CA-03.1",
+   "suite": "S02 Actividades",
+   "tipo": "Valores límite",
+   "prioridad": "Media",
+   "estado": "Aprobado"
+  },
+  {
+   "id": "CP-020",
+   "nombre": "Resumen presupuestal: saldo, porcentaje y sobre-ejecución",
+   "hu": "HU-06",
+   "ca": "CA-06.1",
+   "suite": "S03 Presupuesto",
+   "tipo": "Funcional",
+   "prioridad": "Alta",
+   "estado": "Aprobado"
+  },
+  {
+   "id": "CP-021",
+   "nombre": "Registrar, editar y eliminar una partida",
+   "hu": "HU-06",
+   "ca": "CA-06.2",
+   "suite": "S03 Presupuesto",
+   "tipo": "Funcional",
+   "prioridad": "Alta",
+   "estado": "Aprobado"
+  },
+  {
+   "id": "CP-022",
+   "nombre": "Rechazar montos negativos en una partida",
+   "hu": "HU-06",
+   "ca": "CA-06.3",
+   "suite": "S03 Presupuesto",
+   "tipo": "Valores límite",
+   "prioridad": "Media",
+   "estado": "Aprobado"
+  },
+  {
+   "id": "CP-025",
+   "nombre": "Registrar un responsable válido y rechazar duplicados o correo inválido",
+   "hu": "HU-07",
+   "ca": "CA-07.1",
+   "suite": "S04 Responsables",
+   "tipo": "Funcional",
+   "prioridad": "Media",
+   "estado": "Aprobado"
+  },
+  {
+   "id": "CP-026",
+   "nombre": "Bloquear la eliminación de un responsable con asignaciones",
+   "hu": "HU-07",
+   "ca": "CA-07.2",
+   "suite": "S04 Responsables",
+   "tipo": "Funcional",
+   "prioridad": "Media",
+   "estado": "Aprobado"
+  },
+  {
+   "id": "CP-030",
+   "nombre": "Registrar una evidencia con validación",
+   "hu": "HU-08",
+   "ca": "CA-08.1",
+   "suite": "S05 Evidencias",
+   "tipo": "Funcional",
+   "prioridad": "Media",
+   "estado": "Aprobado"
+  },
+  {
+   "id": "CP-031",
+   "nombre": "Consultar el historial de cambios de un proyecto",
+   "hu": "HU-09",
+   "ca": "CA-09.1",
+   "suite": "S05 Evidencias",
+   "tipo": "Funcional",
+   "prioridad": "Media",
+   "estado": "Aprobado"
+  },
+  {
+   "id": "CP-035",
+   "nombre": "Mostrar los indicadores del tablero",
+   "hu": "HU-10",
+   "ca": "CA-10.1",
+   "suite": "S06 Reportes",
+   "tipo": "Aceptación",
+   "prioridad": "Alta",
+   "estado": "Aprobado"
+  },
+  {
+   "id": "CP-036",
+   "nombre": "Seis tipos de reporte con datos",
+   "hu": "HU-10",
+   "ca": "CA-10.2",
+   "suite": "S06 Reportes",
+   "tipo": "Funcional",
+   "prioridad": "Media",
+   "estado": "Aprobado"
+  },
+  {
+   "id": "CP-037",
+   "nombre": "Exportar un reporte a CSV",
+   "hu": "HU-10",
+   "ca": "CA-10.3",
+   "suite": "S06 Reportes",
+   "tipo": "Aceptación",
+   "prioridad": "Media",
+   "estado": "Aprobado"
+  },
+  {
+   "id": "CP-040",
+   "nombre": "API REST: rutas, validaciones y códigos HTTP (repositorio en memoria)",
+   "hu": "HU-11",
+   "ca": "CA-11.1",
+   "suite": "S07 API y base de datos",
+   "tipo": "Integración",
+   "prioridad": "Alta",
+   "estado": "Aprobado"
+  },
+  {
+   "id": "CP-041",
+   "nombre": "La interfaz guarda y lee a través de la API",
+   "hu": "HU-11",
+   "ca": "CA-11.2",
+   "suite": "S07 API y base de datos",
+   "tipo": "Integración",
+   "prioridad": "Alta",
+   "estado": "Aprobado"
+  },
+  {
+   "id": "CP-042",
+   "nombre": "Cliente de la API: cada acción genera la petición HTTP correcta",
+   "hu": "HU-11",
+   "ca": "CA-11.1",
+   "suite": "S07 API y base de datos",
+   "tipo": "Unitaria",
+   "prioridad": "Media",
+   "estado": "Aprobado"
+  },
+  {
+   "id": "CP-043",
+   "nombre": "Seguridad de la API: SQL, HTML, tamaño y errores internos",
+   "hu": "HU-11",
+   "ca": "CA-11.3",
+   "suite": "S07 API y base de datos",
+   "tipo": "Seguridad",
+   "prioridad": "Alta",
+   "estado": "Aprobado"
+  },
+  {
+   "id": "CP-044",
+   "nombre": "Integridad en MySQL real: UNIQUE, FOREIGN KEY, CHECK, cascadas y vista",
+   "hu": "HU-11",
+   "ca": "CA-11.4",
+   "suite": "S07 API y base de datos",
+   "tipo": "Integración",
+   "prioridad": "Alta",
+   "estado": "Aprobado"
+  },
+  {
+   "id": "CP-045",
+   "nombre": "Modo local cuando no hay API",
+   "hu": "HU-11",
+   "ca": "CA-11.2",
+   "suite": "S07 API y base de datos",
+   "tipo": "Funcional",
+   "prioridad": "Media",
+   "estado": "Aprobado"
+  },
+  {
+   "id": "CP-046",
+   "nombre": "La vista previa no reenvía /api (las pruebas no tocan la base real)",
+   "hu": "HU-11",
+   "ca": "CA-11.2",
+   "suite": "S07 API y base de datos",
+   "tipo": "Seguridad",
+   "prioridad": "Alta",
+   "estado": "Aprobado"
+  },
+  {
+   "id": "CP-050",
+   "nombre": "Nombres accesibles, etiquetas y jerarquía de encabezados",
+   "hu": "HU-12",
+   "ca": "CA-12.1",
+   "suite": "S09 Accesibilidad",
+   "tipo": "Accesibilidad",
+   "prioridad": "Alta",
+   "estado": "Aprobado"
+  },
+  {
+   "id": "CP-051",
+   "nombre": "Contraste de color WCAG 2.1 (≥ 4.5:1)",
+   "hu": "HU-12",
+   "ca": "CA-12.2",
+   "suite": "S09 Accesibilidad",
+   "tipo": "Accesibilidad",
+   "prioridad": "Alta",
+   "estado": "Aprobado"
+  },
+  {
+   "id": "CP-052",
+   "nombre": "Operar con teclado: salto al contenido y cierre con Escape",
+   "hu": "HU-12",
+   "ca": "CA-12.3",
+   "suite": "S09 Accesibilidad",
+   "tipo": "Accesibilidad",
+   "prioridad": "Alta",
+   "estado": "Aprobado"
+  },
+  {
+   "id": "CP-053",
+   "nombre": "Adaptación a móvil (375 px) sin desplazamiento horizontal",
+   "hu": "HU-12",
+   "ca": "CA-12.4",
+   "suite": "S09 Accesibilidad",
+   "tipo": "Accesibilidad",
+   "prioridad": "Media",
+   "estado": "Aprobado"
+  },
+  {
+   "id": "CP-054",
+   "nombre": "Lector de pantalla y zoom al 200 % (revisión manual)",
+   "hu": "HU-12",
+   "ca": "CA-12.1",
+   "suite": "S09 Accesibilidad",
+   "tipo": "Accesibilidad",
+   "prioridad": "Media",
+   "estado": "No ejecutado"
+  },
+  {
+   "id": "CP-055",
+   "nombre": "Auditoría Lighthouse de accesibilidad = 100",
+   "hu": "HU-12",
+   "ca": "CA-12.1",
+   "suite": "S09 Accesibilidad",
+   "tipo": "Accesibilidad",
+   "prioridad": "Media",
+   "estado": "Aprobado"
+  },
+  {
+   "id": "CP-060",
+   "nombre": "Consultar un beneficiario con DNI válido",
+   "hu": "HU-13",
+   "ca": "CA-13.1",
+   "suite": "S08 Portal público",
+   "tipo": "Aceptación",
+   "prioridad": "Alta",
+   "estado": "Aprobado"
+  },
+  {
+   "id": "CP-061",
+   "nombre": "Validar el DNI (7, 8 y 9 dígitos, letras, vacío)",
+   "hu": "HU-13",
+   "ca": "CA-13.2",
+   "suite": "S08 Portal público",
+   "tipo": "Valores límite",
+   "prioridad": "Alta",
+   "estado": "Aprobado"
+  },
+  {
+   "id": "CP-062",
+   "nombre": "Filtrar las obras por departamento y criterios combinados",
+   "hu": "HU-13",
+   "ca": "CA-13.3",
+   "suite": "S08 Portal público",
+   "tipo": "Funcional",
+   "prioridad": "Media",
+   "estado": "Aprobado"
+  },
+  {
+   "id": "CP-072",
+   "nombre": "Los contadores animados del inicio nunca muestran números negativos",
+   "hu": "HU-13",
+   "ca": "CA-13.4",
+   "suite": "S08 Portal público",
+   "tipo": "Funcional",
+   "prioridad": "Media",
+   "estado": "Aprobado"
+  },
+  {
+   "id": "CP-063",
+   "nombre": "Mesa de partes: validación en vivo y ticket único",
+   "hu": "HU-14",
+   "ca": "CA-14.1",
+   "suite": "S08 Portal público",
+   "tipo": "Funcional",
+   "prioridad": "Media",
+   "estado": "Aprobado"
+  },
+  {
+   "id": "CP-064",
+   "nombre": "El texto con HTML malicioso se muestra como texto",
+   "hu": "HU-14",
+   "ca": "CA-14.2",
+   "suite": "S08 Portal público",
+   "tipo": "Seguridad",
+   "prioridad": "Alta",
+   "estado": "Aprobado"
+  },
+  {
+   "id": "CP-065",
+   "nombre": "Flujo principal completo con Selenium WebDriver (registrar y dar seguimiento)",
+   "hu": "HU-01",
+   "ca": "CA-01.1",
+   "suite": "S10 Flujo principal (Selenium)",
+   "tipo": "Funcional",
+   "prioridad": "Alta",
+   "estado": "Aprobado"
+  },
+  {
+   "id": "CP-070",
+   "nombre": "Rendimiento de la consulta (2 000 consultas, promedio < 5 ms)",
+   "hu": "HU-13",
+   "ca": "CA-13.1",
+   "suite": "S09 Accesibilidad",
+   "tipo": "Rendimiento",
+   "prioridad": "Baja",
+   "estado": "Aprobado"
+  },
+  {
+   "id": "CP-071",
+   "nombre": "Aviso al perder la conexión",
+   "hu": "HU-11",
+   "ca": "CA-11.2",
+   "suite": "S09 Accesibilidad",
+   "tipo": "Funcional",
+   "prioridad": "Baja",
+   "estado": "Aprobado"
+  }
+ ],
+ "defectos": [
+  {
+   "id": "DEF-01",
+   "titulo": "Las pruebas del panel QA eran simuladas",
+   "severidad": "Crítica",
+   "prioridad": "Alta",
+   "modulo": "Accesibilidad y calidad transversal",
+   "tipo": "Proceso de pruebas",
+   "detectado": "Revisión de código",
+   "estado": "Corregido"
+  },
+  {
+   "id": "DEF-02",
+   "titulo": "Tres beneficiarios referenciaban núcleos ejecutores inexistentes",
+   "severidad": "Media",
+   "prioridad": "Media",
+   "modulo": "Portal público",
+   "tipo": "Datos",
+   "detectado": "Prueba CP-DATA-01 (suite QA)",
+   "estado": "Corregido"
+  },
+  {
+   "id": "DEF-03",
+   "titulo": "La mesa de partes aceptaba DNI/RUC de 9 y 10 dígitos",
+   "severidad": "Alta",
+   "prioridad": "Alta",
+   "modulo": "Portal público",
+   "tipo": "Validación",
+   "detectado": "Revisión de código",
+   "estado": "Corregido"
+  },
+  {
+   "id": "DEF-04",
+   "titulo": "El texto se escapaba dos veces (se veía \"&lt;\")",
+   "severidad": "Baja",
+   "prioridad": "Media",
+   "modulo": "Portal público",
+   "tipo": "Funcional",
+   "detectado": "Revisión de código",
+   "estado": "Corregido"
+  },
+  {
+   "id": "DEF-05",
+   "titulo": "Imágenes con rutas /src/assets que no existen en producción",
+   "severidad": "Alta",
+   "prioridad": "Alta",
+   "modulo": "Portal público",
+   "tipo": "Compilación",
+   "detectado": "Revisión del build",
+   "estado": "Corregido"
+  },
+  {
+   "id": "DEF-06",
+   "titulo": "El enlace \"Núcleos Ejecutores\" del menú no llevaba a ningún lugar",
+   "severidad": "Media",
+   "prioridad": "Media",
+   "modulo": "Portal público",
+   "tipo": "Funcional",
+   "detectado": "Revisión manual",
+   "estado": "Corregido"
+  },
+  {
+   "id": "DEF-07",
+   "titulo": "Etiquetas de formulario sin asociar a su campo",
+   "severidad": "Media",
+   "prioridad": "Media",
+   "modulo": "Accesibilidad y calidad transversal",
+   "tipo": "Accesibilidad",
+   "detectado": "ESLint jsx-a11y y Lighthouse",
+   "estado": "Corregido"
+  },
+  {
+   "id": "DEF-08",
+   "titulo": "Selects, rango y tres campos de texto sin nombre accesible",
+   "severidad": "Media",
+   "prioridad": "Media",
+   "modulo": "Accesibilidad y calidad transversal",
+   "tipo": "Accesibilidad",
+   "detectado": "Lighthouse y prueba CP-ACC-02",
+   "estado": "Corregido"
+  },
+  {
+   "id": "DEF-09",
+   "titulo": "Saltos en la jerarquía de encabezados (h2 → h4)",
+   "severidad": "Baja",
+   "prioridad": "Baja",
+   "modulo": "Accesibilidad y calidad transversal",
+   "tipo": "Accesibilidad",
+   "detectado": "Lighthouse y prueba CP-ACC-02",
+   "estado": "Corregido"
+  },
+  {
+   "id": "DEF-10",
+   "titulo": "Contraste insuficiente (3,65:1) en el pie de página y en un banner",
+   "severidad": "Media",
+   "prioridad": "Media",
+   "modulo": "Accesibilidad y calidad transversal",
+   "tipo": "Accesibilidad",
+   "detectado": "Lighthouse",
+   "estado": "Corregido"
+  },
+  {
+   "id": "DEF-11",
+   "titulo": "robots.txt inválido y favicon inexistente (404)",
+   "severidad": "Baja",
+   "prioridad": "Baja",
+   "modulo": "Accesibilidad y calidad transversal",
+   "tipo": "SEO / consola",
+   "detectado": "Lighthouse",
+   "estado": "Corregido"
+  },
+  {
+   "id": "DEF-12",
+   "titulo": "Desborde horizontal en móvil por el enlace \"Sistema de gestión\" de la cabecera",
+   "severidad": "Media",
+   "prioridad": "Media",
+   "modulo": "Accesibilidad y calidad transversal",
+   "tipo": "Responsive",
+   "detectado": "Prueba E2E \"en móvil no hay scroll horizontal\"",
+   "estado": "Corregido"
+  },
+  {
+   "id": "DEF-13",
+   "titulo": "Una prueba de la API dependía de la fecha actual y falló el 12/11/2026",
+   "severidad": "Media",
+   "prioridad": "Media",
+   "modulo": "Persistencia (API y MySQL)",
+   "tipo": "Defecto de prueba",
+   "detectado": "Ejecución de la suite en la Práctica 10",
+   "estado": "Corregido"
+  },
+  {
+   "id": "DEF-14",
+   "titulo": "La vista previa reenviaba /api a la API real: las pruebas E2E podían modificar la base de datos",
+   "severidad": "Alta",
+   "prioridad": "Alta",
+   "modulo": "Persistencia (API y MySQL)",
+   "tipo": "Configuración",
+   "detectado": "Lighthouse (error en consola) y revisión de la causa en la Práctica 10",
+   "estado": "Corregido"
+  },
+  {
+   "id": "DEF-15",
+   "titulo": "Los contadores animados de la portada mostraban números negativos",
+   "severidad": "Alta",
+   "prioridad": "Alta",
+   "modulo": "Portal público",
+   "tipo": "Funcional",
+   "detectado": "Revisión visual de las capturas de evidencia de la Práctica 6 (las pruebas automáticas no lo detectaban)",
+   "estado": "Corregido"
+  },
+  {
+   "id": "DEF-16",
+   "titulo": "Tres controles del encabezado no cumplían \"Etiqueta en el nombre\" (WCAG 2.5.3)",
+   "severidad": "Media",
+   "prioridad": "Media",
+   "modulo": "Accesibilidad y calidad transversal",
+   "tipo": "Accesibilidad",
+   "detectado": "Auditoría con axe-core",
+   "estado": "Corregido"
+  },
+  {
+   "id": "DEF-17",
+   "titulo": "Textos verdes y ámbar sin contraste suficiente en el modo oscuro del portal",
+   "severidad": "Media",
+   "prioridad": "Media",
+   "modulo": "Accesibilidad y calidad transversal",
+   "tipo": "Accesibilidad",
+   "detectado": "Auditoría con axe-core en modo oscuro (Lighthouse solo medía el modo claro)",
+   "estado": "Corregido"
+  },
+  {
+   "id": "DEF-18",
+   "titulo": "resetDemo ejecutaba el \"USE foncodes_gestion\" del seed y cambiaba de base de datos",
+   "severidad": "Alta",
+   "prioridad": "Alta",
+   "modulo": "Persistencia (API y MySQL)",
+   "tipo": "Datos",
+   "detectado": "Primera ejecución de las pruebas de integración con MySQL real (Docker)",
+   "estado": "Corregido"
+  },
+  {
+   "id": "DEF-19",
+   "titulo": "Los datos de demostración con tildes y eñes se cargaban corruptos en MySQL dentro de Docker",
+   "severidad": "Media",
+   "prioridad": "Alta",
+   "modulo": "Persistencia (API y MySQL)",
+   "tipo": "Datos",
+   "detectado": "Revisión visual de la página conectada a MySQL (las pruebas automáticas cargaban los datos con su propia conexión UTF-8 y no lo detectaban)",
+   "estado": "Corregido"
+  },
+  {
+   "id": "DEF-20",
+   "titulo": "Las dos suites de integración recreaban la misma base de pruebas en paralelo",
+   "severidad": "Baja",
+   "prioridad": "Media",
+   "modulo": "Persistencia (API y MySQL)",
+   "tipo": "Defecto de prueba",
+   "detectado": "Primera ejecución de las pruebas de integración con MySQL real (Docker)",
+   "estado": "Corregido"
+  }
+ ],
+ "severidad": {
+  "Crítica": 1,
+  "Alta": 5,
+  "Media": 10,
+  "Baja": 4
+ },
+ "defectos_por_modulo": [
+  {
+   "nombre": "Accesibilidad y calidad transversal",
+   "cantidad": 9
+  },
+  {
+   "nombre": "Portal público",
+   "cantidad": 6
+  },
+  {
+   "nombre": "Persistencia (API y MySQL)",
+   "cantidad": 5
+  }
+ ],
+ "defectos_por_tipo": [
+  {
+   "nombre": "Accesibilidad",
+   "cantidad": 6
+  },
+  {
+   "nombre": "Datos",
+   "cantidad": 3
+  },
+  {
+   "nombre": "Funcional",
+   "cantidad": 3
+  },
+  {
+   "nombre": "Defecto de prueba",
+   "cantidad": 2
+  },
+  {
+   "nombre": "Proceso de pruebas",
+   "cantidad": 1
+  },
+  {
+   "nombre": "Validación",
+   "cantidad": 1
+  },
+  {
+   "nombre": "Compilación",
+   "cantidad": 1
+  },
+  {
+   "nombre": "SEO / consola",
+   "cantidad": 1
+  },
+  {
+   "nombre": "Responsive",
+   "cantidad": 1
+  },
+  {
+   "nombre": "Configuración",
+   "cantidad": 1
+  }
+ ],
+ "lighthouse": [
+  {
+   "pagina": "Portal · móvil",
+   "rendimiento": 96,
+   "accesibilidad": 100,
+   "buenas_practicas": 100,
+   "seo": 100
+  },
+  {
+   "pagina": "Portal · escritorio",
+   "rendimiento": 99,
+   "accesibilidad": 100,
+   "buenas_practicas": 100,
+   "seo": 100
+  },
+  {
+   "pagina": "Gestión · móvil",
+   "rendimiento": 95,
+   "accesibilidad": 100,
+   "buenas_practicas": 100,
+   "seo": 100
+  },
+  {
+   "pagina": "Gestión · escritorio",
+   "rendimiento": 99,
+   "accesibilidad": 100,
+   "buenas_practicas": 100,
+   "seo": 100
+  }
+ ],
+ "rq": [
+  {
+   "rq": "RQ-01",
+   "modulo": "Proyectos",
+   "casos": 4,
+   "aprobados": 4,
+   "sin_ejecutar": 0,
+   "verificado": true
+  },
+  {
+   "rq": "RQ-02",
+   "modulo": "Proyectos",
+   "casos": 3,
+   "aprobados": 3,
+   "sin_ejecutar": 0,
+   "verificado": true
+  },
+  {
+   "rq": "RQ-03",
+   "modulo": "Actividades y metas",
+   "casos": 3,
+   "aprobados": 3,
+   "sin_ejecutar": 0,
+   "verificado": true
+  },
+  {
+   "rq": "RQ-04",
+   "modulo": "Actividades y metas",
+   "casos": 6,
+   "aprobados": 6,
+   "sin_ejecutar": 0,
+   "verificado": true
+  },
+  {
+   "rq": "RQ-05",
+   "modulo": "Presupuesto",
+   "casos": 3,
+   "aprobados": 3,
+   "sin_ejecutar": 0,
+   "verificado": true
+  },
+  {
+   "rq": "RQ-06",
+   "modulo": "Responsables",
+   "casos": 2,
+   "aprobados": 2,
+   "sin_ejecutar": 0,
+   "verificado": true
+  },
+  {
+   "rq": "RQ-07",
+   "modulo": "Evidencias e historial",
+   "casos": 2,
+   "aprobados": 2,
+   "sin_ejecutar": 0,
+   "verificado": true
+  },
+  {
+   "rq": "RQ-08",
+   "modulo": "Reportes e indicadores",
+   "casos": 3,
+   "aprobados": 3,
+   "sin_ejecutar": 0,
+   "verificado": true
+  },
+  {
+   "rq": "RQ-09",
+   "modulo": "Persistencia (API y MySQL)",
+   "casos": 8,
+   "aprobados": 8,
+   "sin_ejecutar": 0,
+   "verificado": true
+  },
+  {
+   "rq": "RQ-10",
+   "modulo": "Accesibilidad y calidad transversal",
+   "casos": 6,
+   "aprobados": 5,
+   "sin_ejecutar": 1,
+   "verificado": false
+  },
+  {
+   "rq": "RQ-11",
+   "modulo": "Portal público",
+   "casos": 5,
+   "aprobados": 5,
+   "sin_ejecutar": 0,
+   "verificado": true
+  },
+  {
+   "rq": "RQ-12",
+   "modulo": "Portal público",
+   "casos": 2,
+   "aprobados": 2,
+   "sin_ejecutar": 0,
+   "verificado": true
+  }
+ ],
+ "riesgos": [
+  {
+   "id": "R-01",
+   "tipo": "Persistencia",
+   "texto": "MySQL se probó solo en un contenedor local (Docker, mysql:8.4) y con datos de demostración; no hay copias de seguridad automáticas ni pruebas contra el servidor de producción.",
+   "nivel": "Media",
+   "accion": "Repetir db:validar y test:db en el servidor real y programar copias de seguridad."
+  },
+  {
+   "id": "R-02",
+   "tipo": "Seguridad",
+   "texto": "La API no tiene autenticación ni autorización: cualquiera que llegue al puerto lee y modifica los datos.",
+   "nivel": "Alta",
+   "accion": "Agregar inicio de sesión, roles y HTTPS antes de publicarla."
+  },
+  {
+   "id": "R-03",
+   "tipo": "Funcional",
+   "texto": "Las evidencias solo guardan el nombre del archivo, no su contenido.",
+   "nivel": "Media",
+   "accion": "Implementar la subida de archivos con límites de tipo y tamaño."
+  },
+  {
+   "id": "R-04",
+   "tipo": "Accesibilidad",
+   "texto": "No se probó con un lector de pantalla real ni con personas usuarias (CP-054 manual sin ejecutar).",
+   "nivel": "Media",
+   "accion": "Ejecutar CP-054 con Narrador/NVDA y registrar el resultado."
+  },
+  {
+   "id": "R-05",
+   "tipo": "Rendimiento",
+   "texto": "La prueba de carga (JMeter, hasta 200 usuarios) se hizo contra la API con datos en memoria y en la misma computadora; no se midió con MySQL real ni se buscó el punto de ruptura.",
+   "nivel": "Media",
+   "accion": "Repetir JMeter contra la API con MySQL, desde otro equipo y con más usuarios."
+  },
+  {
+   "id": "R-06",
+   "tipo": "Regresión",
+   "texto": "El flujo de integración continua (GitHub Actions) está escrito pero no se ha ejecutado en un repositorio remoto.",
+   "nivel": "Media",
+   "accion": "Subir el repositorio y verificar los checks."
+  },
+  {
+   "id": "R-07",
+   "tipo": "Compatibilidad",
+   "texto": "Las pruebas de navegador se ejecutaron solo en Microsoft Edge (Chromium).",
+   "nivel": "Baja",
+   "accion": "Repetir en Firefox y Safari/WebKit con Playwright."
+  },
+  {
+   "id": "R-08",
+   "tipo": "Datos",
+   "texto": "Todos los datos son ficticios; no se verificó con información real de FONCODES.",
+   "nivel": "Baja",
+   "accion": "Validar los datos reales con la institución antes de usarlo."
+  }
+ ],
+ "metricas_codigo": {
+  "antes": {
+   "advertencias": {
+    "complexity": 11,
+    "max-lines-per-function": 21,
+    "max-lines": 5
+   },
+   "lineas": 7633,
+   "dup": {
+    "clones": 1,
+    "lineas_duplicadas": 11,
+    "lineas_totales": 7779,
+    "porcentaje": 0.14140635043064662
+   }
+  },
+  "despues": {
+   "advertencias": {
+    "complexity": 5,
+    "max-lines-per-function": 20,
+    "max-lines": 3
+   },
+   "lineas": 7807,
+   "dup": {
+    "clones": 1,
+    "lineas_duplicadas": 11,
+    "lineas_totales": 7949,
+    "porcentaje": 0.13838218643854572
+   }
+  }
+ },
+ "esquema": {
+  "N_TABLAS": 6,
+  "N_PK": 6,
+  "N_FK": 8,
+  "N_UQ": 2,
+  "N_CK": 6,
+  "N_IX": 10
+ },
+ "commits": 3,
+ "esperados": {
+  "nota": "Valores esperados calculados con la lógica TypeScript; fecha de referencia 22/10/2026 (los datos demo son relativos a CURDATE()).",
+  "conteos": {
+   "responsables": 5,
+   "proyectos": 5,
+   "actividades": 12,
+   "partidas": 10,
+   "evidencias": 4,
+   "historial": 3
+  },
+  "proyectos": [
+   {
+    "codigo": "PRY-2026-001",
+    "avance_proyecto": 60,
+    "asignado": 2400000,
+    "programado": 2400000,
+    "ejecutado": 1350000,
+    "saldo": 1050000,
+    "porcentaje_ejecucion": 56,
+    "cumplimiento_metas": 59
+   },
+   {
+    "codigo": "PRY-2026-002",
+    "avance_proyecto": 77,
+    "asignado": 480000,
+    "programado": 480000,
+    "ejecutado": 490000,
+    "saldo": -10000,
+    "porcentaje_ejecucion": 102,
+    "cumplimiento_metas": 47
+   },
+   {
+    "codigo": "PRY-2026-003",
+    "avance_proyecto": 100,
+    "asignado": 1850000,
+    "programado": 1850000,
+    "ejecutado": 1838000,
+    "saldo": 12000,
+    "porcentaje_ejecucion": 99,
+    "cumplimiento_metas": 100
+   },
+   {
+    "codigo": "PRY-2026-004",
+    "avance_proyecto": 26,
+    "asignado": 1200000,
+    "programado": 1200000,
+    "ejecutado": 510000,
+    "saldo": 690000,
+    "porcentaje_ejecucion": 43,
+    "cumplimiento_metas": 38
+   },
+   {
+    "codigo": "PRY-2026-005",
+    "avance_proyecto": 0,
+    "asignado": 750000,
+    "programado": 750000,
+    "ejecutado": 0,
+    "saldo": 750000,
+    "porcentaje_ejecucion": 0,
+    "cumplimiento_metas": 0
+   }
+  ],
+  "actividades_vencidas_sin_completar": [
+   {
+    "id": "act-5",
+    "avance": 70,
+    "dias_de_atraso": 20
+   },
+   {
+    "id": "act-9",
+    "avance": 90,
+    "dias_de_atraso": 20
+   },
+   {
+    "id": "act-6",
+    "avance": 40,
+    "dias_de_atraso": 10
+   }
+  ],
+  "actividades_retrasadas_segun_la_aplicacion": [
+   {
+    "id": "act-2",
+    "dias": 0
+   },
+   {
+    "id": "act-5",
+    "dias": 20
+   },
+   {
+    "id": "act-6",
+    "dias": 10
+   },
+   {
+    "id": "act-9",
+    "dias": 20
+   }
+  ],
+  "proyectos_que_exceden_lo_programado": [
+   "PRY-2026-002"
+  ]
+ }
+}

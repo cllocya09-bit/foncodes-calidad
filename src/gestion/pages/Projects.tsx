@@ -103,7 +103,7 @@ export const ProjectForm: React.FC<{ project?: Project; onClose: () => void }> =
 };
 
 export const Projects: React.FC<{ onOpenProject: (id: string) => void }> = ({ onOpenProject }) => {
-  const { state, today } = useGestion();
+  const { state, today, can } = useGestion();
   const [creating, setCreating] = useState(false);
   const [query, setQuery] = useState('');
   const [status, setStatus] = useState('Todos');
@@ -158,9 +158,11 @@ export const Projects: React.FC<{ onOpenProject: (id: string) => void }> = ({ on
             <SelectField id="f-health" label="Situación" value={healthFilter} onChange={(e) => setHealthFilter(e.target.value)} options={['Todos', 'Normal', 'En riesgo', 'Crítico'].map((s) => ({ value: s, label: s }))} />
           </div>
         </div>
-        <Button onClick={() => setCreating(true)}>
-          <Plus className="w-4 h-4" aria-hidden="true" /> Nuevo proyecto
-        </Button>
+        {can('proyectos.editar') && (
+          <Button onClick={() => setCreating(true)}>
+            <Plus className="w-4 h-4" aria-hidden="true" /> Nuevo proyecto
+          </Button>
+        )}
       </div>
 
       {filtered.length === 0 ? (

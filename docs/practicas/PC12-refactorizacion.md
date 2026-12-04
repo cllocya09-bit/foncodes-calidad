@@ -1,6 +1,6 @@
 # Práctica de Campo 12 — Refactorización y actualización de pruebas automatizadas
 
-> Generado el 12/11/2026. Regla de oro: **no cambiar el comportamiento**. Cada refactorización se hizo con la suite de pruebas en verde antes y después, y las métricas "antes" y "después" provienen de las mismas herramientas (ESLint con reglas de tamaño y complejidad, y jscpd).
+> Generado el 03/12/2026. Regla de oro: **no cambiar el comportamiento**. Cada refactorización se hizo con la suite de pruebas en verde antes y después, y las métricas "antes" y "después" provienen de las mismas herramientas (ESLint con reglas de tamaño y complejidad, y jscpd).
 
 ## 1. Inspección del código
 
@@ -77,11 +77,11 @@ Los resultados de esta práctica son los de las ejecuciones reales, no los que d
 
 ### 5.1 Pruebas antes y después
 
-| Medición | Antes de refactorizar (12/11/2026) | Después (12/11/2026) |
+| Medición | Antes de refactorizar (12/11/2026) | Después (03/12/2026) |
 |---|---|---|
-| Vitest: pruebas aprobadas | 171 | 210 |
+| Vitest: pruebas aprobadas | 171 | 235 |
 | Vitest: pruebas fallidas | 0 | 0 |
-| Vitest: omitidas (MySQL real) | 10 | 22 |
+| Vitest: omitidas (MySQL real) | 10 | 0 |
 | E2E Playwright | 15 de 15 | 15 de 15 |
 | Cucumber JS | 9 escenarios | 9 escenarios |
 | Selenium | 5 de 5 pasos | 5 de 5 pasos |
@@ -121,10 +121,10 @@ Archivos más largos **después**:
 
 | Medición | Antes de refactorizar | Después |
 |---|---|---|
-| Sentencias | 88,05 % | 89.4 % |
-| Ramas | 79,82 % | 81.3 % |
-| Funciones | 85,20 % | 87.03 % |
-| Líneas | 90,74 % | 91.54 % |
+| Sentencias | 88,05 % | 92.26 % |
+| Ramas | 79,82 % | 82.55 % |
+| Funciones | 85,20 % | 92.18 % |
+| Líneas | 90,74 % | 94.49 % |
 
 (La cobertura "antes" es la medida al terminar la Práctica 7, justo antes de refactorizar. Puede bajar o subir al agregar código nuevo; lo importante es que cumple los umbrales.)
 

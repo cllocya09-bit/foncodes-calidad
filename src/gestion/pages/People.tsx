@@ -5,7 +5,7 @@ import { validateEmail } from '../../lib/validators';
 import { Button, EmptyState, TextField } from '../ui';
 
 export const People: React.FC = () => {
-  const { state, dispatch } = useGestion();
+  const { state, dispatch, can } = useGestion();
   const [name, setName] = useState('');
   const [role, setRole] = useState('');
   const [email, setEmail] = useState('');
@@ -28,13 +28,13 @@ export const People: React.FC = () => {
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-      <form onSubmit={submit} noValidate className="bg-white rounded-2xl border border-stone-200 p-5 space-y-4 self-start">
+      {can('responsables.editar') && <form onSubmit={submit} noValidate className="bg-white rounded-2xl border border-stone-200 p-5 space-y-4 self-start">
         <h2 className="font-serif font-bold text-lg text-stone-900">Nuevo responsable</h2>
         <TextField id="r-name" label="Nombres y apellidos" value={name} onChange={(e) => setName(e.target.value)} error={errors.name} />
         <TextField id="r-role" label="Cargo" value={role} onChange={(e) => setRole(e.target.value)} error={errors.role} />
         <TextField id="r-email" label="Correo electrónico" type="email" value={email} onChange={(e) => setEmail(e.target.value)} error={errors.email} />
         <Button type="submit">Registrar responsable</Button>
-      </form>
+      </form>}
 
       <section aria-labelledby="lista-resp" className="lg:col-span-2">
         <h2 id="lista-resp" className="font-serif font-bold text-lg text-stone-900 mb-3">
@@ -55,7 +55,7 @@ export const People: React.FC = () => {
                     <p className="text-xs text-stone-600">{p.role} · {p.email}</p>
                     <p className="text-[11px] text-stone-500 mt-0.5">{projects} proyecto(s) · {acts} actividad(es) asignada(s)</p>
                   </div>
-                  <button
+                  {can('responsables.editar') && <button
                     aria-label={inUse ? `${p.name} tiene asignaciones y no puede eliminarse` : `Eliminar a ${p.name}`}
                     disabled={inUse}
                     title={inUse ? 'Tiene proyectos o actividades asignadas' : 'Eliminar'}
@@ -63,7 +63,7 @@ export const People: React.FC = () => {
                     className="p-1.5 rounded hover:bg-red-50 text-red-800 disabled:opacity-30 disabled:hover:bg-transparent"
                   >
                     <Trash2 className="w-4 h-4" aria-hidden="true" />
-                  </button>
+                  </button>}
                 </li>
               );
             })}

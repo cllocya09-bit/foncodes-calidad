@@ -130,6 +130,10 @@ Reglas incluidas (contadas en `schema.sql`): {{N_TABLAS}} tablas y 1 vista; {{N_
 ### C.2 Cómo ejecutarlo
 
 ```bash
+# Opción A (recomendada): Docker. Crea MySQL, carga el esquema y los datos y levanta la API y la web (docs/DOCKER.md)
+npm run docker:secretos && npm run docker:up
+
+# Opción B: MySQL instalado en el equipo
 cp .env.example .env          # completar DB_ADMIN_PASSWORD y DB_PASSWORD
 npm run db:setup              # crea esquema, usuario y datos
 mysql -u foncodes_app -p --force foncodes_gestion < database/consultas_validacion.sql
@@ -162,9 +166,9 @@ Estos valores **no provienen de MySQL**: se calcularon con la lógica de la apli
 | Resultados esperados calculados con la lógica de la aplicación | **Calculados** (esta sección) |
 | Mismas reglas de integridad en el repositorio en memoria (contrato LSP) | **Comprobado** con pruebas ejecutadas |
 | Ejecución real del script y de las consultas en MySQL | {{ESTADO_MYSQL_CORTO}} |
-| Pruebas de integración contra MySQL real (`npm run test:db`, 10 pruebas + 12 del contrato) | {{ESTADO_MYSQL_CORTO}} |
+| Pruebas de integración contra MySQL real (`npm run test:db`, 10 pruebas + 12 del contrato) | **Comprobado:** 34 de 34 aprobadas en MySQL 8.4 (Docker) el 03/12/2026; hallaron DEF-18 y DEF-20 |
 
-> Un análisis de sintaxis no demuestra que el script funcione en el servidor: por eso la ejecución real se mantiene como pendiente hasta contar con las credenciales (riesgo R-01).
+> La ejecución real se hizo en un MySQL 8.4 dentro de Docker, con datos de demostración. Falta repetirla en el servidor de producción (riesgo R-01).
 
 ## Entregables
 

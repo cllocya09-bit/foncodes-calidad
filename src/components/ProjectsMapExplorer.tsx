@@ -1,12 +1,18 @@
-import React, { useState, useMemo } from 'react';
-import { MapPin, Search, CheckCircle, ChevronRight, X } from 'lucide-react';
+import React, { useState, useMemo, useEffect } from 'react';
+import { Crosshair, MapPin, Search } from 'lucide-react';
 import { ProjectIntervention, ProgramType } from '../types/foncodes';
-import { MOCK_PROJECTS } from '../data/mockData';
+import { useObras } from '../hooks/useObras';
 import { filterProjects } from '../lib/projects';
+import { ordenarPorCercania, type Punto } from '../lib/ubicacion';
 import { PeruMapVector } from './PeruMapVector';
+import { ProjectPreview } from './ProjectPreview';
+import { ObraCard } from './ObraCard';
+import { ObraFicha } from './ObraFicha';
 
 interface ProjectsMapExplorerProps {
   initialProgramFilter?: ProgramType | 'all';
+  /** Obras ya disponibles (pruebas o datos precargados). Si no se pasan, se piden al servidor (solo las publicadas). */
+  obras?: ProjectIntervention[];
 }
 
 const DEPARTMENTS = ['Todos', 'Cusco', 'Puno', 'Huancavelica', 'Loreto', 'Cajamarca', 'Ayacucho', 'Lima'];
@@ -20,17 +26,61 @@ const PROGRAM_LABELS: Record<string, string> = {
   mi_abrigo: 'Mi Abrigo'
 };
 
-export const ProjectsMapExplorer: React.FC<ProjectsMapExplorerProps> = ({ initialProgramFilter = 'all' }) => {
+export const ProjectsMapExplorer: React.FC<ProjectsMapExplorerProps> = ({ initialProgramFilter = 'all', obras: obrasDadas }) => {
+  const cargadas = useObras(!obrasDadas);
+  const obras = obrasDadas ?? cargadas.obras;
+  const cargando = !obrasDadas && cargadas.origen === 'cargando';
   const [selectedDept, setSelectedDept] = useState<string>('Todos');
   const [selectedProgram, setSelectedProgram] = useState<string>(initialProgramFilter);
   const [selectedStatus, setSelectedStatus] = useState<string>('Todos');
   const [searchTerm, setSearchTerm] = useState<string>('');
   const [activeProjectModal, setActiveProjectModal] = useState<ProjectIntervention | null>(null);
+  const [previewProject, setPreviewProject] = useState<ProjectIntervention | null>(null);
+  const [resaltadaId, setResaltadaId] = useState<string | null>(null);
+  const [miPosicion, setMiPosicion] = useState<Punto | null>(null);
+  const [errorUbicacion, setErrorUbicacion] = useState<string | null>(null);
+  const [buscando, setBuscando] = useState(false);
+
+  const buscarCerca = () => {
+    if (!('geolocation' in navigator)) {
+      setErrorUbicacion('Tu navegador no permite saber dónde estás.');
+      return;
+    }
+    setBuscando(true);
+    setErrorUbicacion(null);
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        setMiPosicion({ lat: pos.coords.latitude, lon: pos.coords.longitude });
+        setBuscando(false);
+      },
+      () => {
+        setErrorUbicacion('No pudimos ver tu ubicación. Revisa el permiso del navegador y vuelve a intentarlo.');
+        setBuscando(false);
+      },
+      { timeout: 8000, maximumAge: 600000 },
+    );
+  };
+
+  // Tu ubicación no sale del navegador: la distancia se calcula aquí, sin enviarla a ningún servidor.
+
+  // Enlace directo a una obra (#obra/proj-01): es el que lleva el código QR del cartel de obra
+  useEffect(() => {
+    const abrirDesdeEnlace = () => {
+      const m = /^#obra\/([\w-]+)$/.exec(window.location.hash);
+      const obra = m && obras.find((p) => p.id === m[1]);
+      if (!obra) return;
+      setActiveProjectModal(obra);
+      document.getElementById('proyectos')?.scrollIntoView();
+    };
+    abrirDesdeEnlace();
+    window.addEventListener('hashchange', abrirDesdeEnlace);
+    return () => window.removeEventListener('hashchange', abrirDesdeEnlace);
+  }, [obras]);
 
   // Compute departmental stats for the vector map
   const departmentCounts = useMemo(() => {
     const map: Record<string, { projects: number; families: number; budgetM: number }> = {};
-    MOCK_PROJECTS.forEach((p) => {
+    obras.forEach((p) => {
       if (!map[p.department]) {
         map[p.department] = { projects: 0, families: 0, budgetM: 0 };
       }
@@ -39,18 +89,23 @@ export const ProjectsMapExplorer: React.FC<ProjectsMapExplorerProps> = ({ initia
       map[p.department].budgetM += p.budgetSol / 1000000;
     });
     return map;
-  }, []);
+  }, [obras]);
 
   // Filter projects
   const filteredProjects = useMemo(
     () =>
-      filterProjects(MOCK_PROJECTS, {
+      filterProjects(obras, {
         department: selectedDept,
         program: selectedProgram as ProgramType | 'all',
         status: selectedStatus,
         search: searchTerm,
       }),
-    [selectedDept, selectedProgram, selectedStatus, searchTerm],
+    [obras, selectedDept, selectedProgram, selectedStatus, searchTerm],
+  );
+
+  const ordenadas = useMemo(
+    () => (miPosicion ? ordenarPorCercania(filteredProjects, miPosicion) : filteredProjects.map((obra) => ({ obra, km: null as number | null }))),
+    [filteredProjects, miPosicion],
   );
 
   // Total aggregated stats of current view
@@ -98,14 +153,6 @@ export const ProjectsMapExplorer: React.FC<ProjectsMapExplorerProps> = ({ initia
           </div>
         </div>
 
-        {/* Interactive Vector Map of Peru */}
-        <div className="mb-8">
-          <PeruMapVector
-            selectedDept={selectedDept}
-            onSelectDept={setSelectedDept}
-            departmentCounts={departmentCounts}
-          />
-        </div>
 
         {/* Filter Toolbar (Segmented Controls) */}
         <div className="bg-white p-4 rounded-xl border border-stone-200 shadow-2xs mb-6 space-y-4">
@@ -187,8 +234,58 @@ export const ProjectsMapExplorer: React.FC<ProjectsMapExplorerProps> = ({ initia
           </div>
         </div>
 
+        {/* Mapa a la izquierda (fijo al desplazarse) y obras a la derecha */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div className="lg:col-span-5 lg:sticky lg:top-36">
+          <PeruMapVector
+            compacto
+            selectedDept={selectedDept}
+            onSelectDept={setSelectedDept}
+            departmentCounts={departmentCounts}
+            pines={filteredProjects.map((p) => ({ id: p.id, department: p.department, name: p.name }))}
+            resaltadaId={resaltadaId}
+            onResaltar={setResaltadaId}
+            onPinClick={(id) => setPreviewProject(filteredProjects.find((p) => p.id === id) ?? null)}
+          />
+          <p className="mt-2 text-[11px] text-stone-600">Cada punto rojo es una obra. Su lugar es referencial: marca el departamento, no la comunidad.</p>
+        </div>
+        <div className="lg:col-span-7">
+        <div className="mb-4 flex flex-wrap items-center gap-3">
+          <button
+            type="button"
+            onClick={buscarCerca}
+            disabled={buscando}
+            className="inline-flex items-center gap-2 rounded-lg border border-stone-300 bg-white px-3 py-2 text-xs font-semibold text-stone-800 hover:bg-stone-50 disabled:opacity-60 cursor-pointer"
+          >
+            <Crosshair className="w-4 h-4 text-red-800" aria-hidden="true" />
+            {buscando ? 'Buscando tu ubicación…' : miPosicion ? 'Actualizar mi ubicación' : 'Obras cerca de mí'}
+          </button>
+          {miPosicion && (
+            <>
+              <span className="text-xs text-stone-600">Ordenadas de la más cercana a la más lejana.</span>
+              <button type="button" onClick={() => setMiPosicion(null)} className="text-xs underline text-stone-700 hover:text-red-800 cursor-pointer">Quitar orden</button>
+            </>
+          )}
+          {errorUbicacion && <p role="alert" className="w-full text-xs text-red-800">{errorUbicacion}</p>}
+        </div>
         {/* Project Cards Grid */}
-        {filteredProjects.length === 0 ? (
+        {cargando ? (
+          <div role="status" aria-live="polite" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <span className="sr-only">Cargando las obras…</span>
+            {[0, 1, 2].map((i) => (
+              <div key={i} aria-hidden="true" className="rounded-xl border border-stone-200 bg-white overflow-hidden animate-pulse">
+                <div className="aspect-[16/9] bg-stone-200" />
+                <div className="p-5 space-y-3"><div className="h-3 w-1/3 bg-stone-200 rounded" /><div className="h-5 w-4/5 bg-stone-200 rounded" /><div className="h-3 w-full bg-stone-100 rounded" /></div>
+              </div>
+            ))}
+          </div>
+        ) : obras.length === 0 ? (
+          <div className="bg-white rounded-xl p-12 text-center border border-stone-200">
+            <MapPin className="w-10 h-10 text-stone-500 mx-auto mb-3" aria-hidden="true" />
+            <h3 className="text-base font-semibold text-stone-800">Todavía no hay obras publicadas</h3>
+            <p className="text-xs text-stone-600 mt-1 max-w-md mx-auto">Las obras aparecerán aquí cuando el equipo de FONCODES las publique.</p>
+          </div>
+        ) : filteredProjects.length === 0 ? (
           <div className="bg-white rounded-xl p-12 text-center border border-stone-200">
             <MapPin className="w-10 h-10 text-stone-500 mx-auto mb-3" />
             <h3 className="text-base font-semibold text-stone-800">No se encontraron intervenciones con los filtros actuales</h3>
@@ -203,176 +300,35 @@ export const ProjectsMapExplorer: React.FC<ProjectsMapExplorerProps> = ({ initia
             </button>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filteredProjects.map((project) => (
-              <div
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {ordenadas.map(({ obra: project, km }) => (
+              <ObraCard
                 key={project.id}
-                className="bg-white rounded-xl border border-stone-200 hover:border-stone-300 transition-all shadow-xs hover:shadow-md flex flex-col justify-between overflow-hidden group"
-              >
-                <div className="p-5">
-                  {/* Clean unboxed metadata per frontend-design */}
-                  <div className="flex items-center justify-between text-xs text-stone-500 mb-2 font-mono">
-                    <span className="font-semibold text-stone-900">{project.code}</span>
-                    <span className="text-stone-500">·</span>
-                    <span>{project.department}</span>
-                    <span className="text-stone-500">·</span>
-                    <span className={project.status === 'Concluido y liquidado' ? 'text-emerald-700 font-semibold' : 'text-amber-700 font-semibold'}>
-                      {project.status}
-                    </span>
-                  </div>
-
-                  <h3 className="text-base font-serif font-bold text-stone-900 group-hover:text-red-800 transition-colors line-clamp-2">
-                    {project.name}
-                  </h3>
-
-                  <p className="text-xs text-stone-600 mt-2 line-clamp-3 leading-relaxed">
-                    {project.summary}
-                  </p>
-
-                  {/* Progress Bar */}
-                  <div className="mt-4 pt-4 border-t border-stone-100">
-                    <div className="flex justify-between text-xs text-stone-600 mb-1">
-                      <span>Avance Físico de Obra:</span>
-                      <span className="font-mono font-bold text-stone-900">{project.progressPercent}%</span>
-                    </div>
-                    <div className="w-full h-2 bg-stone-100 rounded-full overflow-hidden">
-                      <div
-                        className={`h-full rounded-full transition-all duration-500 ${
-                          project.progressPercent === 100 ? 'bg-emerald-600' : 'bg-red-800'
-                        }`}
-                        style={{ width: `${project.progressPercent}%` }}
-                      ></div>
-                    </div>
-                  </div>
-
-                  {/* Key Details */}
-                  <div className="mt-4 grid grid-cols-2 gap-2 text-xs">
-                    <div className="p-2 bg-stone-50 rounded-lg">
-                      <span className="text-[10px] text-stone-500 block">Presupuesto</span>
-                      <span className="font-mono font-bold text-stone-900">
-                        S/. {(project.budgetSol).toLocaleString('es-PE')}
-                      </span>
-                    </div>
-                    <div className="p-2 bg-stone-50 rounded-lg">
-                      <span className="text-[10px] text-stone-500 block">Familias</span>
-                      <span className="font-mono font-bold text-stone-900">
-                        {project.beneficiaryFamilies} hogares
-                      </span>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Footer Action */}
-                <div className="px-5 py-3 bg-stone-50 border-t border-stone-100 flex items-center justify-between">
-                  <span className="text-xs text-stone-500 truncate mr-2">
-                    {project.community} ({project.district})
-                  </span>
-                  <button
-                    onClick={() => setActiveProjectModal(project)}
-                    className="text-xs font-semibold text-red-800 hover:text-red-950 flex items-center gap-1 cursor-pointer shrink-0"
-                  >
-                    <span>Ficha Técnica</span>
-                    <ChevronRight className="w-3.5 h-3.5" />
-                  </button>
-                </div>
-              </div>
+                project={project}
+                distanciaKm={km}
+                resaltada={resaltadaId === project.id}
+                onResaltar={(activa) => setResaltadaId(activa ? project.id : null)}
+                onPreview={() => setPreviewProject(project)}
+                onOpenFicha={() => setActiveProjectModal(project)}
+              />
             ))}
           </div>
         )}
+        </div>
+        </div>
 
-        {/* Modal: Ficha Técnica Detallada (Estilo Invierte.pe / Banco de Inversiones) */}
-        {activeProjectModal && (
-          <div className="fixed inset-0 z-50 bg-stone-950/60 backdrop-blur-xs flex items-center justify-center p-4">
-            <div className="bg-white rounded-2xl max-w-2xl w-full p-6 shadow-2xl border border-stone-200 max-h-[90vh] overflow-y-auto">
-              <div className="flex items-start justify-between pb-4 border-b border-stone-200">
-                <div>
-                  <div className="flex items-center gap-2 text-xs text-stone-500 font-mono mb-1">
-                    <span className="font-bold text-stone-900">{activeProjectModal.code}</span>
-                    <span>·</span>
-                    <span>{activeProjectModal.department} ({activeProjectModal.province} - {activeProjectModal.district})</span>
-                  </div>
-                  <h3 className="text-xl font-serif font-bold text-stone-900">
-                    {activeProjectModal.name}
-                  </h3>
-                </div>
-                <button
-                  onClick={() => setActiveProjectModal(null)}
-                  aria-label="Cerrar ventana" className="p-1 rounded-lg text-stone-500 hover:text-stone-700 hover:bg-stone-100 transition-colors cursor-pointer"
-                >
-                  <X className="w-5 h-5" />
-                </button>
-              </div>
-
-              <div className="mt-5 space-y-5">
-                <div>
-                  <h4 className="text-xs font-bold text-stone-900 uppercase tracking-wider mb-1">
-                    Descripción del Proyecto Comunal
-                  </h4>
-                  <p className="text-sm text-stone-700 leading-relaxed">
-                    {activeProjectModal.summary}
-                  </p>
-                </div>
-
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
-                  <div className="p-3 bg-stone-50 rounded-lg border border-stone-200">
-                    <span className="text-stone-500 block text-[10px]">Inversión Autorizada</span>
-                    <span className="font-mono font-bold text-stone-900">S/. {activeProjectModal.budgetSol.toLocaleString('es-PE')}</span>
-                  </div>
-                  <div className="p-3 bg-stone-50 rounded-lg border border-stone-200">
-                    <span className="text-stone-500 block text-[10px]">Familias Beneficiadas</span>
-                    <span className="font-mono font-bold text-stone-900">{activeProjectModal.beneficiaryFamilies}</span>
-                  </div>
-                  <div className="p-3 bg-stone-50 rounded-lg border border-stone-200">
-                    <span className="text-stone-500 block text-[10px]">Avance Físico</span>
-                    <span className="font-mono font-bold text-red-800">{activeProjectModal.progressPercent}%</span>
-                  </div>
-                  <div className="p-3 bg-stone-50 rounded-lg border border-stone-200">
-                    <span className="text-stone-500 block text-[10px]">Estado</span>
-                    <span className="font-mono font-bold text-stone-900">{activeProjectModal.status}</span>
-                  </div>
-                </div>
-
-                <div>
-                  <h4 className="text-xs font-bold text-stone-900 uppercase tracking-wider mb-2">
-                    Componentes Técnicos y Entregables
-                  </h4>
-                  <ul className="space-y-1.5 text-xs text-stone-700">
-                    {activeProjectModal.components.map((comp, idx) => (
-                      <li key={idx} className="flex items-center gap-2">
-                        <CheckCircle className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                        <span>{comp}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div className="p-4 bg-stone-50 rounded-xl border border-stone-200 text-xs space-y-1.5">
-                  <div className="flex justify-between">
-                    <span className="text-stone-500">Núcleo Ejecutor Administrador:</span>
-                    <span className="font-semibold text-stone-900">{activeProjectModal.nucleoEjecutorName}</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span className="text-stone-500">Yachachiq / Supervisor a cargo:</span>
-                    <span className="font-semibold text-stone-900">{activeProjectModal.yachachiqLead}</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span className="text-stone-500">Periodo de Ejecución:</span>
-                    <span className="font-mono text-stone-900">{activeProjectModal.startDate} al {activeProjectModal.endDate}</span>
-                  </div>
-                </div>
-
-                <div className="pt-2 flex justify-end">
-                  <button
-                    onClick={() => setActiveProjectModal(null)}
-                    className="px-5 py-2 bg-stone-900 text-white text-xs font-medium rounded-lg hover:bg-stone-800 cursor-pointer"
-                  >
-                    Cerrar Ficha
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
+        {previewProject && (
+          <ProjectPreview
+            project={previewProject}
+            onClose={() => setPreviewProject(null)}
+            onOpenDetail={() => {
+              setActiveProjectModal(previewProject);
+              setPreviewProject(null);
+            }}
+          />
         )}
+
+        {activeProjectModal && <ObraFicha project={activeProjectModal} onClose={() => setActiveProjectModal(null)} />}
       </div>
     </section>
   );

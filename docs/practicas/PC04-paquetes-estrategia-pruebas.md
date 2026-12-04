@@ -1,6 +1,6 @@
 # Práctica de Campo 4 — Diagrama de paquetes y estrategia inicial de pruebas
 
-> Generado el 12/11/2026. La estrategia se basa en las funcionalidades reales del proyecto y en los riesgos que se quieren controlar. Las cifras de ejecución provienen de los reportes reales (ver Práctica 10).
+> Generado el 03/12/2026. La estrategia se basa en las funcionalidades reales del proyecto y en los riesgos que se quieren controlar. Las cifras de ejecución provienen de los reportes reales (ver Práctica 10).
 
 ## 1. Diagrama de paquetes UML
 
@@ -117,7 +117,7 @@ flowchart TB
 | Pantallas completas con datos simulados | Vitest + Testing Library | Formularios, tablas, pestañas, reportes | Se muestran los datos y mensajes correctos |
 | Flujo de usuario en navegador real | Playwright (Edge) | Registrar proyecto, actividad y partida; exportar CSV; modo oscuro; móvil | Flujo completo sin errores |
 | API REST | Supertest | Peticiones válidas e inválidas | Códigos 200, 201, 204, 400, 404, 409, 413, 422, 500 |
-| Base de datos | Vitest + MySQL real | UNIQUE, claves foráneas, CHECK, cascadas | MySQL rechaza lo inválido (pendiente de ejecutar) |
+| Base de datos | Vitest + MySQL real | UNIQUE, claves foráneas, CHECK, cascadas | MySQL rechaza lo inválido (ejecutado en MySQL 8.4 con Docker) |
 
 #### C. Pruebas de aceptación
 | Qué se prueba | Herramienta | Cómo |
@@ -159,19 +159,19 @@ flowchart TB
 | Accesibilidad y rendimiento | Lighthouse |
 | Integración continua | GitHub Actions (definido; sin ejecutar) |
 
-### 2.4 Estado actual de la estrategia (datos reales al 12/11/2026)
+### 2.4 Estado actual de la estrategia (datos reales al 03/12/2026)
 
 **Casos de prueba registrados**
 
 | Métrica | Valor |
 |---|---|
 | Total de casos | 47 |
-| Ejecutados | 45 |
-| Aprobados | 45 |
+| Ejecutados | 46 |
+| Aprobados | 46 |
 | Fallidos | 0 |
 | Bloqueados | 0 |
-| No ejecutados | 2 |
-| Porcentaje de ejecución | 95.7 % |
+| No ejecutados | 1 |
+| Porcentaje de ejecución | 97.9 % |
 | Porcentaje de aprobación (sobre los ejecutados) | 100.0 % |
 
 **Por suite**
@@ -184,7 +184,7 @@ flowchart TB
 | S04 Responsables | 2 | 2 | 0 | 0 |
 | S05 Evidencias | 2 | 2 | 0 | 0 |
 | S06 Reportes | 3 | 3 | 0 | 0 |
-| S07 API y base de datos | 7 | 6 | 0 | 1 |
+| S07 API y base de datos | 7 | 7 | 0 | 0 |
 | S09 Accesibilidad | 8 | 7 | 0 | 1 |
 | S08 Portal público | 6 | 6 | 0 | 0 |
 | S10 Flujo principal (Selenium) | 1 | 1 | 0 | 0 |
@@ -196,7 +196,7 @@ flowchart TB
 | Funcional | 21 | 21 | 0 | 0 |
 | Valores límite | 7 | 7 | 0 | 0 |
 | Aceptación | 5 | 5 | 0 | 0 |
-| Integración | 3 | 2 | 0 | 1 |
+| Integración | 3 | 3 | 0 | 0 |
 | Unitaria | 1 | 1 | 0 | 0 |
 | Seguridad | 3 | 3 | 0 | 0 |
 | Accesibilidad | 6 | 5 | 0 | 1 |
@@ -206,29 +206,29 @@ flowchart TB
 
 | Herramienta | Aprobadas | Fallidas | Omitidas | Total |
 |---|---|---|---|---|
-| Vitest (unitarias, componentes, API) | 210 | 0 | 22 | 232 |
+| Vitest (unitarias, componentes, API) | 235 | 0 | 0 | 235 |
 | Playwright (E2E) | 15 | 0 | 0 | 15 |
 | Cucumber JS + Playwright (BDD) | 9 | 0 | 0 | 9 |
 | Selenium WebDriver | 5 | 0 | 0 | 5 |
 | JUnit 5 (Java) | 35 | 0 | 0 | 35 |
 | Cucumber-JVM (Java) | 22 | 0 | 0 | 22 |
-| **Total** | 296 | 0 | 22 | 318 |
+| **Total** | 321 | 0 | 0 | 321 |
 
 **Defectos por severidad**
 
 | Severidad | Cantidad |
 |---|---|
 | Crítica | 1 |
-| Alta | 4 |
-| Media | 7 |
-| Baja | 3 |
-| **Total** | 15 |
+| Alta | 5 |
+| Media | 10 |
+| Baja | 4 |
+| **Total** | 20 |
 
 **Defectos por estado**
 
 | Estado | Cantidad |
 |---|---|
-| Corregido | 15 |
+| Corregido | 20 |
 
 
 ## 3. Entregables

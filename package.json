@@ -20,10 +20,16 @@
     "db:setup": "tsx scripts/db-setup.ts",
     "db:seed-sql": "tsx scripts/gen-seed-sql.ts",
     "dev:full": "run-p api dev",
-    "test:db": "vitest run server/__tests__/mysql.integration.test.ts",
+    "test:db": "vitest run --no-file-parallelism server/__tests__/mysql.integration.test.ts server/__tests__/repoContract.test.ts",
     "selenium": "npm run build && node --import tsx --test --test-reporter=spec selenium/flujo-principal.test.ts",
     "db:validar": "tsx scripts/portafolio/ejecutar-validacion-mysql.ts",
-    "portafolio": "tsx scripts/portafolio/esperados-sql.ts > docs/practicas/datos/esperados-sql.json && python scripts/portafolio/generar.py"
+    "portafolio": "tsx scripts/portafolio/esperados-sql.ts > docs/practicas/datos/esperados-sql.json && python scripts/portafolio/generar.py",
+    "docker:secretos": "node scripts/docker-secretos.mjs",
+    "docker:up": "docker compose up -d --build",
+    "docker:down": "docker compose down",
+    "db:migrar": "tsx scripts/db-migrar.ts",
+    "usuario:crear": "tsx server/cli/crear-usuario.ts",
+    "e2e:docker": "playwright test -c playwright.docker.config.ts"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.3",
@@ -31,10 +37,13 @@
     "cors": "^2.8.6",
     "dotenv": "^18.0.9",
     "express": "^5.3.0",
+    "helmet": "^8.3.0",
     "lucide-react": "^0.546.0",
     "mysql2": "^3.24.6",
+    "qrcode": "^1.5.4",
     "react": "^19.0.1",
     "react-dom": "^19.0.1",
+    "sharp": "^0.35.6",
     "vite": "^8.3.0"
   },
   "devDependencies": {
@@ -48,6 +57,7 @@
     "@types/cors": "^2.8.19",
     "@types/express": "^5.0.6",
     "@types/node": "^22.14.0",
+    "@types/qrcode": "^1.5.6",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "@types/selenium-webdriver": "^4.35.7",

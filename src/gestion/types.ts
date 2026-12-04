@@ -50,6 +50,8 @@ export interface Evidence {
   description: string;
   date: string;
   fileName?: string;
+  /** Archivo de imagen guardado por la API (se muestra en la línea de tiempo pública de la obra). */
+  photo?: string;
   authorId: string;
 }
 
@@ -71,3 +73,63 @@ export interface GestionState {
 }
 
 export const PROJECT_STATUSES: ProjectStatus[] = ['Planificado', 'En ejecución', 'Culminado', 'Paralizado'];
+
+// ---------- Publicación en el portal, cuentas y papelera ----------
+
+export type Programa = 'haku_winay' | 'agua_mas' | 'nucleos_ejecutores' | 'compras_myperu' | 'mi_abrigo';
+export const PROGRAMAS: Record<Programa, string> = {
+  haku_winay: 'Haku Wiñay / Noa Jayatai',
+  agua_mas: 'Agua Más',
+  nucleos_ejecutores: 'Núcleos Ejecutores',
+  compras_myperu: 'Compras a MYPErú',
+  mi_abrigo: 'Mi Abrigo',
+};
+
+/** Cómo aparece una obra en el portal público. Se guarda aparte del proyecto, para que editar el proyecto no borre su publicación. */
+export interface Publicacion {
+  publicado: boolean;
+  programa: Programa;
+  comunidad: string;
+  familias: number;
+  nucleoEjecutor: string;
+  yachachiq: string;
+  resumen: string;
+  componentes: string[];
+  /** Ruta de la imagen de portada: una ilustración del sitio (/obras/…) o una imagen subida (/api/media/…). */
+  portada?: string;
+  portadaAlt?: string;
+  /** Imagen del estado inicial, para el comparador "antes y después". */
+  portadaAntes?: string;
+}
+
+export type Rol = 'administrador' | 'jefe_proyecto' | 'monitor' | 'gerente';
+export const ROLES: Rol[] = ['administrador', 'jefe_proyecto', 'monitor', 'gerente'];
+export const ROL_NOMBRE: Record<Rol, string> = {
+  administrador: 'Administrador',
+  jefe_proyecto: 'Jefe de proyecto',
+  monitor: 'Monitor',
+  gerente: 'Gerente',
+};
+
+export interface Usuario {
+  id: string;
+  usuario: string;
+  nombre: string;
+  rol: Rol;
+}
+
+export interface ProyectoEnPapelera {
+  project: Project;
+  eliminadoEn: string;
+  eliminadoPor: string;
+}
+
+export interface EntradaAuditoria {
+  id: string;
+  at: string;
+  usuario: string;
+  accion: string;
+  entidad: string;
+  entidadId: string;
+  detalle: string;
+}

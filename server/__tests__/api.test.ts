@@ -1,20 +1,20 @@
 // @vitest-environment node
-import request from 'supertest';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { createApp } from '../app';
 import { createSeed } from '../../src/gestion/seed';
 import { MemoryRepo } from '../memoryRepo';
+import { agenteCon, type Agente } from './acceso';
 
 // Fecha fija: los datos demo son relativos a "hoy"; las pruebas no deben depender del día en que se ejecutan.
 const FECHA_FIJA = new Date(2026, 9, 22);
 import { splitStatements } from '../mysqlRepo';
 
 let repo: MemoryRepo;
-let api: ReturnType<typeof request>;
+let api: Agente; // cliente que ya inició sesión como administrador
 
-beforeEach(() => {
+beforeEach(async () => {
   repo = new MemoryRepo(createSeed(FECHA_FIJA));
-  api = request(createApp(repo, { allowReset: true }));
+  api = await agenteCon(createApp(repo, { allowReset: true }), repo);
 });
 
 const proyectoValido = {
@@ -43,6 +43,14 @@ describe('estado y salud', () => {
     expect(r.status).toBe(200);
     for (const k of ['people', 'projects', 'activities', 'budget', 'evidence', 'history']) expect(Array.isArray(r.body[k])).toBe(true);
     expect(r.body.projects).toHaveLength(5);
+  });
+
+  it('envía cabeceras de seguridad y no revela el framework', async () => {
+    const r = await api.get('/api/health');
+    expect(r.headers['x-content-type-options']).toBe('nosniff');
+    expect(r.headers['x-frame-options']).toBeTruthy();
+    expect(r.headers['content-security-policy']).toContain("default-src 'none'");
+    expect(r.headers['x-powered-by']).toBeUndefined();
   });
 
   it('una ruta desconocida devuelve 404 en JSON', async () => {
@@ -95,13 +103,17 @@ describe('proyectos', () => {
     expect((await api.put('/api/proyectos/no-existe').send(proyectoValido)).status).toBe(404);
   });
 
-  it('eliminar un proyecto borra en cascada sus actividades, partidas y evidencias', async () => {
+  it('eliminar un proyecto lo oculta con todo lo suyo (papelera); el borrado definitivo lo elimina en cascada', async () => {
     expect((await api.delete('/api/proyectos/pro-1')).status).toBe(204);
     const s = (await api.get('/api/gestion')).body;
     expect(s.projects.find((p: { id: string }) => p.id === 'pro-1')).toBeUndefined();
     expect(s.activities.some((a: { projectId: string }) => a.projectId === 'pro-1')).toBe(false);
     expect(s.budget.some((b: { projectId: string }) => b.projectId === 'pro-1')).toBe(false);
     expect(s.evidence.some((e: { projectId: string }) => e.projectId === 'pro-1')).toBe(false);
+    expect((await api.get('/api/papelera')).body.map((x: { project: { id: string } }) => x.project.id)).toEqual(['pro-1']);
+    expect((await api.delete('/api/papelera/pro-1')).status).toBe(204);
+    expect((await api.get('/api/papelera')).body).toEqual([]);
+    expect(await repo.listEvidencePhotos('pro-1')).toEqual([]);
   });
 });
 
@@ -211,7 +223,8 @@ describe('seguridad y robustez', () => {
     const r = await api.post('/api/demo/reset');
     expect(r.status).toBe(200);
     expect(r.body.projects).toHaveLength(5);
-    const cerrado = request(createApp(new MemoryRepo(), { allowReset: false }));
+    const repoCerrado = new MemoryRepo();
+    const cerrado = await agenteCon(createApp(repoCerrado, { allowReset: false }), repoCerrado);
     expect((await cerrado.post('/api/demo/reset')).status).toBe(403);
   });
 });

@@ -1,0 +1,38 @@
+{
+ "fecha": "2026-12-03T20:12:37.750Z",
+ "herramienta": "axe-core",
+ "pantallas": [
+  {
+   "pantalla": "Portal · inicio (claro)",
+   "violaciones": []
+  },
+  {
+   "pantalla": "Portal · inicio (oscuro)",
+   "violaciones": []
+  },
+  {
+   "pantalla": "Portal · vista previa de obra",
+   "violaciones": []
+  },
+  {
+   "pantalla": "Portal · ficha técnica de obra",
+   "violaciones": []
+  },
+  {
+   "pantalla": "Gestión · tablero",
+   "violaciones": []
+  },
+  {
+   "pantalla": "Gestión · proyectos",
+   "violaciones": []
+  },
+  {
+   "pantalla": "Gestión · detalle del proyecto",
+   "violaciones": []
+  },
+  {
+   "pantalla": "Gestión · reportes",
+   "violaciones": []
+  }
+ ]
+}

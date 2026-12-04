@@ -62,7 +62,7 @@ const ActivityForm: React.FC<{ project: Project; activity?: Activity; onClose: (
 };
 
 const ProgressEditor: React.FC<{ activity: Activity }> = ({ activity }) => {
-  const { dispatch } = useGestion();
+  const { dispatch, can } = useGestion();
   const [v, setV] = useState(String(activity.progress));
   React.useEffect(() => setV(String(activity.progress)), [activity.progress]);
   const commit = () => {
@@ -70,6 +70,7 @@ const ProgressEditor: React.FC<{ activity: Activity }> = ({ activity }) => {
     if (Number.isFinite(n) && n !== activity.progress) dispatch({ type: 'setProgress', id: activity.id, progress: n });
     else setV(String(activity.progress));
   };
+  if (!can('actividades.avance')) return <span className="font-mono text-xs">{activity.progress}%</span>;
   return (
     <input
       type="number"
@@ -86,16 +87,18 @@ const ProgressEditor: React.FC<{ activity: Activity }> = ({ activity }) => {
 };
 
 export const ActivitiesTab: React.FC<{ project: Project }> = ({ project }) => {
-  const { state, dispatch, today } = useGestion();
+  const { state, dispatch, today, can } = useGestion();
   const [editing, setEditing] = useState<Activity | 'new' | null>(null);
   const acts = state.activities.filter((a) => a.projectId === project.id);
   const person = (id: string) => state.people.find((p) => p.id === id)?.name ?? 'Sin asignar';
 
   return (
     <div className="space-y-3">
-      <div className="flex justify-end">
-        <Button onClick={() => setEditing('new')}><Plus className="w-4 h-4" aria-hidden="true" /> Nueva actividad</Button>
-      </div>
+      {can('actividades.editar') && (
+        <div className="flex justify-end">
+          <Button onClick={() => setEditing('new')}><Plus className="w-4 h-4" aria-hidden="true" /> Nueva actividad</Button>
+        </div>
+      )}
       {acts.length === 0 ? (
         <EmptyState>Este proyecto aún no tiene actividades.</EmptyState>
       ) : (
@@ -134,12 +137,14 @@ export const ActivitiesTab: React.FC<{ project: Project }> = ({ project }) => {
                       {delay > 0 && <p className="text-[11px] text-red-700 mt-1">{delay} días de atraso</p>}
                     </td>
                     <td className="p-3 whitespace-nowrap">
+                      {can('actividades.editar') && (<>
                       <button aria-label={`Editar ${a.name}`} onClick={() => setEditing(a)} className="p-1.5 rounded hover:bg-stone-100 text-stone-700"><Pencil className="w-4 h-4" aria-hidden="true" /></button>
                       <button
                         aria-label={`Eliminar ${a.name}`}
                         onClick={() => window.confirm(`¿Eliminar la actividad "${a.name}"?`) && dispatch({ type: 'deleteActivity', id: a.id })}
                         className="p-1.5 rounded hover:bg-red-50 text-red-800"
                       ><Trash2 className="w-4 h-4" aria-hidden="true" /></button>
+                      </>)}
                     </td>
                   </tr>
                 );

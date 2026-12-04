@@ -9,6 +9,10 @@ USE foncodes_gestion;
 
 -- Se borran en orden inverso a las dependencias para poder recrear el esquema.
 DROP VIEW  IF EXISTS v_resumen_presupuesto;
+DROP TABLE IF EXISTS auditoria;
+DROP TABLE IF EXISTS sesiones;
+DROP TABLE IF EXISTS usuarios;
+DROP TABLE IF EXISTS publicaciones;
 DROP TABLE IF EXISTS historial;
 DROP TABLE IF EXISTS evidencias;
 DROP TABLE IF EXISTS partidas;
@@ -44,8 +48,11 @@ CREATE TABLE proyectos (
   fecha_fin      DATE          NOT NULL,
   presupuesto    DECIMAL(14,2) NOT NULL,
   responsable_id VARCHAR(40)   NOT NULL,
+  eliminado_en   DATETIME(3)   NULL,          -- papelera: NULL = visible
+  eliminado_por  VARCHAR(120)  NULL,
   PRIMARY KEY (id),
   UNIQUE KEY uq_proyectos_codigo (codigo),
+  KEY ix_proyectos_eliminado (eliminado_en),
   KEY ix_proyectos_estado (estado),
   KEY ix_proyectos_departamento (departamento),
   KEY ix_proyectos_responsable (responsable_id),
@@ -104,6 +111,7 @@ CREATE TABLE evidencias (
   descripcion  VARCHAR(500) NOT NULL,
   fecha        DATE         NOT NULL,
   archivo      VARCHAR(255) NULL,
+  foto         VARCHAR(120) NULL,             -- nombre del archivo de imagen guardado por la API
   autor_id     VARCHAR(40)  NOT NULL,
   PRIMARY KEY (id),
   KEY ix_evidencias_proyecto (proyecto_id),
@@ -128,6 +136,70 @@ CREATE TABLE historial (
 ) ENGINE=InnoDB;
 
 -- ---------------------------------------------------------------------------
+-- Publicación de cada proyecto en el portal público (obra visible en el mapa)
+-- ---------------------------------------------------------------------------
+CREATE TABLE publicaciones (
+  proyecto_id   VARCHAR(40)  NOT NULL,
+  publicado     TINYINT(1)   NOT NULL DEFAULT 0,
+  programa      ENUM('haku_winay','agua_mas','nucleos_ejecutores','compras_myperu','mi_abrigo') NOT NULL,
+  comunidad     VARCHAR(120) NOT NULL DEFAULT '',
+  familias      INT          NOT NULL DEFAULT 0,
+  nucleo        VARCHAR(160) NOT NULL DEFAULT '',
+  yachachiq     VARCHAR(120) NOT NULL DEFAULT '',
+  resumen       VARCHAR(1200) NOT NULL DEFAULT '',
+  componentes   JSON         NULL,
+  portada       VARCHAR(120) NULL,
+  portada_alt   VARCHAR(200) NULL,
+  portada_antes VARCHAR(120) NULL,
+  actualizado_en DATETIME(3) NOT NULL,
+  PRIMARY KEY (proyecto_id),
+  KEY ix_publicaciones_publicado (publicado),
+  CONSTRAINT fk_publicaciones_proyecto FOREIGN KEY (proyecto_id) REFERENCES proyectos (id) ON DELETE CASCADE,
+  CONSTRAINT ck_publicaciones_familias CHECK (familias >= 0)
+) ENGINE=InnoDB;
+
+-- ---------------------------------------------------------------------------
+-- Cuentas de acceso al sistema (la clave se guarda con scrypt, nunca en texto)
+-- ---------------------------------------------------------------------------
+CREATE TABLE usuarios (
+  id                VARCHAR(40)  NOT NULL,
+  usuario           VARCHAR(40)  NOT NULL,
+  nombre            VARCHAR(120) NOT NULL,
+  rol               ENUM('administrador','jefe_proyecto','monitor','gerente') NOT NULL,
+  clave_hash        VARCHAR(255) NOT NULL,
+  intentos_fallidos INT          NOT NULL DEFAULT 0,
+  bloqueado_hasta   DATETIME(3)  NULL,
+  creado_en         DATETIME(3)  NOT NULL,
+  PRIMARY KEY (id),
+  UNIQUE KEY uq_usuarios_usuario (usuario)
+) ENGINE=InnoDB;
+
+-- Sesiones: se guarda solo el hash del código de la cookie, así un volcado de la base no sirve para entrar
+CREATE TABLE sesiones (
+  token_hash CHAR(64)    NOT NULL,
+  usuario_id VARCHAR(40) NOT NULL,
+  creada_en  DATETIME(3) NOT NULL,
+  expira_en  DATETIME(3) NOT NULL,
+  PRIMARY KEY (token_hash),
+  KEY ix_sesiones_usuario (usuario_id),
+  KEY ix_sesiones_expira (expira_en),
+  CONSTRAINT fk_sesiones_usuario FOREIGN KEY (usuario_id) REFERENCES usuarios (id) ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+-- Auditoría: quién hizo qué y cuándo (publicar, retirar, eliminar, restaurar, iniciar sesión…)
+CREATE TABLE auditoria (
+  id         VARCHAR(40)  NOT NULL,
+  fecha_hora DATETIME(3)  NOT NULL,
+  usuario    VARCHAR(120) NOT NULL,
+  accion     VARCHAR(80)  NOT NULL,
+  entidad    VARCHAR(40)  NOT NULL,
+  entidad_id VARCHAR(40)  NOT NULL DEFAULT '',
+  detalle    VARCHAR(500) NOT NULL DEFAULT '',
+  PRIMARY KEY (id),
+  KEY ix_auditoria_fecha (fecha_hora)
+) ENGINE=InnoDB;
+
+-- ---------------------------------------------------------------------------
 -- Vista: resumen presupuestal por proyecto (para reportes)
 -- ---------------------------------------------------------------------------
 CREATE VIEW v_resumen_presupuesto AS
@@ -144,4 +216,5 @@ SELECT
        ELSE 0 END                              AS porcentaje_ejecucion
 FROM proyectos p
 LEFT JOIN partidas b ON b.proyecto_id = p.id
+WHERE p.eliminado_en IS NULL
 GROUP BY p.id, p.codigo, p.nombre, p.presupuesto;

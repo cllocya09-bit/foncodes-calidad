@@ -23,7 +23,7 @@ Veredicto: **Verificado** = todos sus casos aprobaron · **Verificado parcialmen
 | Presupuesto programado vs ejecutado | Funciona | CP-020 a CP-022 aprobados |
 | Responsables, evidencias e historial | Funciona (evidencias: solo el nombre del archivo) | CP-025 a CP-031 aprobados |
 | Reportes e indicadores | Funciona | CP-035 a CP-037 aprobados |
-| Persistencia con API | Funciona con repositorio en memoria; **MySQL real sin comprobar** | CP-040 a CP-043, CP-045, CP-046 aprobados; CP-044 sin ejecutar |
+| Persistencia con API | Funciona con repositorio en memoria y con **MySQL 8.4 real (Docker)** | CP-040 a CP-046 aprobados |
 | Portal público | Funciona | CP-060 a CP-064 y CP-072 aprobados |
 | Accesibilidad | Estructura y contraste verificados; lector de pantalla sin probar | CP-050 a CP-053 y CP-055 aprobados; CP-054 sin ejecutar |
 
@@ -45,7 +45,7 @@ Totales: **{{COB_SENT}} % de sentencias**, {{COB_RAMAS}} % de ramas, {{COB_FUNC}
 |---|---|
 | Lógica de negocio (`logic.ts`, `reportes.ts`, `validators.ts`) | Alta (ver tabla) |
 | API y servicios (`app.ts`, `service.ts`) | Alta |
-| Repositorio MySQL (`mysqlRepo.ts`) | Baja: necesita MySQL real |
+| Repositorio MySQL (`mysqlRepo.ts`) | Alta (87 % de sentencias) al ejecutar las pruebas contra MySQL real en Docker |
 | Pantallas del portal público (`src/components`) | No medidas con cobertura; se verifican con E2E, Cucumber y Selenium |
 | Archivos con menos del 70 % de sentencias | Ver la tabla siguiente |
 
@@ -67,12 +67,13 @@ Totales: **{{COB_SENT}} % de sentencias**, {{COB_RAMAS}} % de ramas, {{COB_FUNC}
 
 ## 4. Análisis de casos fallidos
 
-**Casos fallidos hoy: {{N_FALLIDOS}}.** Para evitar un análisis vacío, se analiza también el único fallo de prueba ocurrido durante la práctica y los casos no ejecutados.
+**Casos fallidos hoy: {{N_FALLIDOS}}.** Para evitar un análisis vacío, se analizan también los fallos de prueba ocurridos durante la práctica y los casos no ejecutados.
 
 | Caso o prueba | Qué pasó | Causa | ¿Software, datos, ambiente o prueba? | Acción correctiva |
 |---|---|---|---|---|
 | Prueba de la API "crea una actividad dentro del periodo del proyecto" (12/11/2026) | Falló con 422 al repetir la ejecución semanas después | Los datos demo son relativos a la fecha actual; la prueba usaba fechas fijas | **Prueba** (y datos) | Fijar la fecha de referencia en las pruebas (DEF-13); corregido |
-| CP-044 (MySQL real) | No se ejecutó | Faltan las credenciales del servidor | **Ambiente** | Configurar `.env` y ejecutar `npm run test:db` (R-01) |
+| Prueba de integración "la API completa funciona sobre MySQL" (03/12/2026) | Falló: el historial nuevo no aparecía | `resetDemo` ejecutaba el `USE foncodes_gestion` del seed y cambiaba la base de la conexión (DEF-18) | **Software** | Omitir `USE` en `resetDemo`; la prueba pasa |
+| Suites `mysql.integration` y `repoContract` (03/12/2026) | Fallaban con "Table doesn't exist" | Ambas recreaban la misma base de pruebas en paralelo (DEF-20) | **Prueba** | `npm run test:db` las ejecuta en serie |
 | CP-054 (lector de pantalla) | No se ejecutó | Es una revisión manual no realizada | **Prueba** (pendiente) | Ejecutarla con Narrador o NVDA (R-04) |
 
 ## 5. Trazabilidad actualizada
@@ -87,7 +88,7 @@ Totales: **{{COB_SENT}} % de sentencias**, {{COB_RAMAS}} % de ramas, {{COB_FUNC}
 
 | Tipo | Riesgos |
 |---|---|
-| Comprobado | R-01 (MySQL real sin ejecutar), R-02 (API sin autenticación: es una característica conocida del código), R-03 (evidencias sin contenido) |
+| Comprobado | R-01 (MySQL solo probado en Docker local), R-02 (API sin autenticación: es una característica conocida del código), R-03 (evidencias sin contenido) |
 | Potencial | R-04 (accesibilidad con lector de pantalla), R-05 (rendimiento bajo carga real), R-06 (CI sin ejecutar), R-07 (otros navegadores), R-08 (datos reales) |
 
 Riesgos de **regresión**: mitigados por una suite automatizada de {{N_PRUEBAS_AUTO}} pruebas que se ejecuta en cada cambio (el CI está definido, pero aún no se ejecutó en un repositorio remoto).
@@ -107,7 +108,7 @@ Riesgos de **regresión**: mitigados por una suite automatizada de {{N_PRUEBAS_A
 
 ### 7.2 Mejoras necesarias (en orden de prioridad)
 
-1. Ejecutar la base de datos MySQL real y registrar el resultado (cierra R-01 y los casos CP-044).
+1. Repetir las pruebas de MySQL y de carga en el servidor de producción y programar copias de seguridad (R-01 y R-05).
 2. Agregar autenticación y roles a la API (R-02).
 3. Guardar el contenido de las evidencias (R-03).
 4. Probar la accesibilidad con un lector de pantalla (R-04).
@@ -115,7 +116,7 @@ Riesgos de **regresión**: mitigados por una suite automatizada de {{N_PRUEBAS_A
 
 ### 7.3 Conclusión
 
-El sistema cumple los requisitos **verificados por pruebas ejecutadas**. La calidad no se declara "total": quedan pendientes la verificación con MySQL real y las pruebas con personas usuarias. Cualquier porcentaje mostrado aquí proviene de herramientas que se ejecutaron, no de estimaciones.
+El sistema cumple los requisitos **verificados por pruebas ejecutadas**. La calidad no se declara "total": quedan pendientes la verificación en el servidor de producción, la autenticación de la API y las pruebas con personas usuarias. Cualquier porcentaje mostrado aquí proviene de herramientas que se ejecutaron, no de estimaciones.
 
 ## Entregables
 

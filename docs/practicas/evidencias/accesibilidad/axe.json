@@ -1,0 +1,43 @@
+{
+ "herramienta": "axe-core 4.14.0",
+ "reglas": "WCAG 2.0 y 2.1, niveles A y AA",
+ "fecha": "2026-11-27",
+ "resultados": [
+  {
+   "pantalla": "Portal público · inicio",
+   "violaciones": [],
+   "reglasAprobadas": 29,
+   "incompletas": 2
+  },
+  {
+   "pantalla": "Portal público · consulta de beneficiarios",
+   "violaciones": [],
+   "reglasAprobadas": 29,
+   "incompletas": 2
+  },
+  {
+   "pantalla": "Gestión · tablero",
+   "violaciones": [],
+   "reglasAprobadas": 24,
+   "incompletas": 0
+  },
+  {
+   "pantalla": "Gestión · proyectos",
+   "violaciones": [],
+   "reglasAprobadas": 26,
+   "incompletas": 0
+  },
+  {
+   "pantalla": "Gestión · formulario de proyecto",
+   "violaciones": [],
+   "reglasAprobadas": 26,
+   "incompletas": 0
+  },
+  {
+   "pantalla": "Gestión · reportes",
+   "violaciones": [],
+   "reglasAprobadas": 24,
+   "incompletas": 0
+  }
+ ]
+}

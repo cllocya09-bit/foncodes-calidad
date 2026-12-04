@@ -39,6 +39,106 @@ function contrato(crear: () => Promise<Repo>) {
     await expect(repo.insertPerson({ ...persona, id: 'per-dup' })).rejects.toMatchObject({ code: 'ER_DUP_ENTRY' });
   });
 
+  // ---------- Publicación, papelera, cuentas y auditoría ----------
+
+  it('publicaciones: guarda, reemplaza y lista solo las de proyectos visibles; exige que el proyecto exista', async () => {
+    const lista = await repo.listPublications();
+    expect(Object.keys(lista).sort()).toEqual(['pro-1', 'pro-2', 'pro-3', 'pro-4', 'pro-5']);
+    const actual = (await repo.getPublication('pro-1'))!;
+    expect(actual).toMatchObject({ publicado: true, programa: 'haku_winay', familias: 420 });
+    expect(actual.componentes.length).toBeGreaterThan(0);
+    await repo.savePublication('pro-1', { ...actual, resumen: 'Otro resumen', publicado: false, portadaAntes: undefined });
+    expect(await repo.getPublication('pro-1')).toMatchObject({ resumen: 'Otro resumen', publicado: false });
+    expect(await repo.getPublication('nada')).toBeNull();
+    await expect(repo.savePublication('nada', actual)).rejects.toMatchObject({ code: 'ER_NO_REFERENCED_ROW_2' });
+  });
+
+  it('papelera: oculta el proyecto con todo lo suyo, lo restaura, y el borrado definitivo lo elimina', async () => {
+    const antes = await repo.getState();
+    await repo.trashProject('pro-1', 'Ana Prueba', '2026-12-01T10:00:00.000Z');
+    expect(await repo.getProject('pro-1')).toBeNull();
+    const oculto = await repo.getState();
+    expect(oculto.projects.some((p) => p.id === 'pro-1')).toBe(false);
+    for (const k of ['activities', 'budget', 'evidence', 'history'] as const) expect(oculto[k].some((x) => x.projectId === 'pro-1')).toBe(false);
+    expect((await repo.listProjects()).some((p) => p.id === 'pro-1')).toBe(false);
+    expect(Object.keys(await repo.listPublications())).not.toContain('pro-1');
+    const papelera = await repo.listTrashed();
+    expect(papelera).toHaveLength(1);
+    expect(papelera[0]).toMatchObject({ eliminadoPor: 'Ana Prueba', eliminadoEn: '2026-12-01T10:00:00.000Z' });
+    expect(papelera[0].project.id).toBe('pro-1');
+    expect((await repo.getTrashedProject('pro-1'))?.id).toBe('pro-1');
+
+    await repo.restoreProject('pro-1');
+    const despues = await repo.getState();
+    expect(despues.projects).toHaveLength(antes.projects.length);
+    expect(despues.activities).toHaveLength(antes.activities.length);
+    expect(despues.evidence).toHaveLength(antes.evidence.length);
+    expect(await repo.listTrashed()).toEqual([]);
+
+    await repo.trashProject('pro-1', 'Ana Prueba', '2026-12-01T10:00:00.000Z');
+    await repo.deleteProject('pro-1');
+    expect(await repo.getTrashedProject('pro-1')).toBeNull();
+    expect(await repo.listTrashed()).toEqual([]);
+    expect(await repo.getPublication('pro-1')).toBeNull();
+  });
+
+  it('papelera: el código de un proyecto eliminado sigue reservado', async () => {
+    const [p] = await repo.listProjects();
+    await repo.trashProject(p.id, 'Ana', '2026-12-01T10:00:00.000Z');
+    await expect(repo.insertProject({ ...p, id: 'pro-otro' })).rejects.toMatchObject({ code: 'ER_DUP_ENTRY' });
+  });
+
+  it('fotos de evidencias: se guardan, se listan por proyecto y se quitan', async () => {
+    const ev = (await repo.getState()).evidence[0];
+    await repo.setEvidencePhoto(ev.id, '/api/media/prueba.webp');
+    expect((await repo.getEvidence(ev.id))?.photo).toBe('/api/media/prueba.webp');
+    expect(await repo.listEvidencePhotos(ev.projectId)).toContain('/api/media/prueba.webp');
+    await repo.setEvidencePhoto(ev.id, null);
+    expect((await repo.getEvidence(ev.id))?.photo).toBeUndefined();
+  });
+
+  it('cuentas: crea, busca por nombre, guarda el estado de los intentos y rechaza usuarios repetidos', async () => {
+    const usuario = `u${Math.random().toString(36).slice(2, 10)}`;
+    const u = { id: `usr-${usuario}`, usuario, nombre: 'Persona de prueba', rol: 'monitor' as const, claveHash: 'scrypt$x', intentosFallidos: 0, creadoEn: '2026-12-01T10:00:00.000Z' };
+    await repo.insertUser(u);
+    expect(await repo.findUserByName(usuario)).toMatchObject({ id: u.id, rol: 'monitor', nombre: 'Persona de prueba', intentosFallidos: 0 });
+    expect((await repo.getUser(u.id))?.usuario).toBe(usuario);
+    expect(await repo.findUserByName('no-existe-nunca')).toBeNull();
+    await expect(repo.insertUser({ ...u, id: `${u.id}-2` })).rejects.toMatchObject({ code: 'ER_DUP_ENTRY' });
+    await repo.setLoginState(u.id, 3, '2026-12-01T10:15:00.000Z');
+    expect(await repo.getUser(u.id)).toMatchObject({ intentosFallidos: 3, bloqueadoHasta: '2026-12-01T10:15:00.000Z' });
+    await repo.setLoginState(u.id, 0, null);
+    expect((await repo.getUser(u.id))?.bloqueadoHasta).toBeUndefined();
+    expect((await repo.listUsers()).some((x) => x.id === u.id)).toBe(true);
+  });
+
+  it('sesiones: se crean, devuelven al usuario, se borran y se limpian las vencidas', async () => {
+    const usuario = `s${Math.random().toString(36).slice(2, 10)}`;
+    const u = { id: `usr-${usuario}`, usuario, nombre: 'Sesión', rol: 'gerente' as const, claveHash: 'scrypt$x', intentosFallidos: 0, creadoEn: '2026-12-01T10:00:00.000Z' };
+    await repo.insertUser(u);
+    await repo.createSession(`h-${usuario}`.padEnd(64, '0').slice(0, 64), u.id, '2026-12-01T10:00:00.000Z', '2026-12-01T18:00:00.000Z');
+    const hash = `h-${usuario}`.padEnd(64, '0').slice(0, 64);
+    expect(await repo.getSession(hash)).toMatchObject({ expiraEn: '2026-12-01T18:00:00.000Z', user: { id: u.id, rol: 'gerente' } });
+    expect(await repo.getSession('x'.repeat(64))).toBeNull();
+    await expect(repo.createSession('y'.repeat(64), 'usr-inexistente', '2026-12-01T10:00:00.000Z', '2026-12-01T18:00:00.000Z')).rejects.toMatchObject({ code: 'ER_NO_REFERENCED_ROW_2' });
+    await repo.deleteExpiredSessions('2026-12-01T17:59:59.000Z');
+    expect(await repo.getSession(hash)).not.toBeNull();
+    await repo.deleteExpiredSessions('2026-12-01T18:00:00.000Z');
+    expect(await repo.getSession(hash)).toBeNull();
+    await repo.createSession(hash, u.id, '2026-12-01T10:00:00.000Z', '2026-12-01T18:00:00.000Z');
+    await repo.deleteSession(hash);
+    expect(await repo.getSession(hash)).toBeNull();
+  });
+
+  it('auditoría: agrega y lista primero lo más reciente', async () => {
+    const t = Date.now();
+    await repo.addAudit({ id: `aud-a-${t}`, at: new Date(t).toISOString(), usuario: 'Ana (ana)', accion: 'Primera', entidad: 'proyecto', entidadId: 'pro-1', detalle: 'uno' });
+    await repo.addAudit({ id: `aud-b-${t}`, at: new Date(t + 1000).toISOString(), usuario: 'Ana (ana)', accion: 'Segunda', entidad: 'proyecto', entidadId: 'pro-1', detalle: 'dos' });
+    const [ultima, anterior] = await repo.listAudit(2);
+    expect(ultima).toMatchObject({ accion: 'Segunda', detalle: 'dos' });
+    expect(anterior.accion).toBe('Primera');
+  });
+
   it('rechaza referencias a registros inexistentes (clave foránea)', async () => {
     const [p] = await repo.listProjects();
     await expect(repo.insertProject({ ...p, id: 'pro-x', code: 'PRY-X', responsibleId: 'per-999' })).rejects.toMatchObject({ code: 'ER_NO_REFERENCED_ROW_2' });

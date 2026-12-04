@@ -1,0 +1,38 @@
+// Modo sin conexión: guarda lo que ya se vio para poder abrirlo sin internet.
+// Los archivos de la aplicación van primero a la copia guardada; la lista de obras va primero a la red.
+const VERSION = 'foncodes-v1';
+const BASE = ['/', '/favicon.svg', '/manifest.webmanifest'];
+
+self.addEventListener('install', (e) => {
+  e.waitUntil(caches.open(VERSION).then((c) => c.addAll(BASE)).then(() => self.skipWaiting()));
+});
+
+self.addEventListener('activate', (e) => {
+  e.waitUntil(
+    caches.keys().then((claves) => Promise.all(claves.filter((k) => k !== VERSION).map((k) => caches.delete(k)))).then(() => self.clients.claim()),
+  );
+});
+
+self.addEventListener('fetch', (e) => {
+  const req = e.request;
+  const url = new URL(req.url);
+  if (req.method !== 'GET' || url.origin !== self.location.origin) return;
+  // Nada de gestión ni de sesiones se guarda: solo las obras publicadas y sus imágenes.
+  if (url.pathname.startsWith('/api/') && !url.pathname.startsWith('/api/publico/') && !url.pathname.startsWith('/api/media/')) return;
+
+  const guardar = (res) => {
+    if (res.ok) { const copia = res.clone(); caches.open(VERSION).then((c) => c.put(req, copia)); }
+    return res;
+  };
+
+  if (url.pathname.startsWith('/api/publico/')) {
+    e.respondWith(fetch(req).then(guardar).catch(() => caches.match(req)));
+    return;
+  }
+  // La página principal va primero a la red, para que una versión nueva se vea en cuanto haya conexión.
+  if (req.mode === 'navigate') {
+    e.respondWith(fetch(req).then(guardar).catch(() => caches.match(req).then((hit) => hit || caches.match('/'))));
+    return;
+  }
+  e.respondWith(caches.match(req).then((hit) => hit || fetch(req).then(guardar).catch(() => undefined)));
+});

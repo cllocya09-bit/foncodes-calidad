@@ -65,7 +65,7 @@ Fuente: [`diagramas/paquetes.mmd`](diagramas/paquetes.mmd)
 | Pantallas completas con datos simulados | Vitest + Testing Library | Formularios, tablas, pestañas, reportes | Se muestran los datos y mensajes correctos |
 | Flujo de usuario en navegador real | Playwright (Edge) | Registrar proyecto, actividad y partida; exportar CSV; modo oscuro; móvil | Flujo completo sin errores |
 | API REST | Supertest | Peticiones válidas e inválidas | Códigos 200, 201, 204, 400, 404, 409, 413, 422, 500 |
-| Base de datos | Vitest + MySQL real | UNIQUE, claves foráneas, CHECK, cascadas | MySQL rechaza lo inválido (pendiente de ejecutar) |
+| Base de datos | Vitest + MySQL real | UNIQUE, claves foráneas, CHECK, cascadas | MySQL rechaza lo inválido (ejecutado en MySQL 8.4 con Docker) |
 
 #### C. Pruebas de aceptación
 | Qué se prueba | Herramienta | Cómo |

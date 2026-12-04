@@ -3,6 +3,7 @@ import React from 'react';
 import { Search, MapPin, FileText, ArrowRight } from 'lucide-react';
 import { OFFICIAL_STATS } from '../data/mockData';
 import { CountUp } from './Reveal';
+import { useIdioma } from '../hooks/useIdioma';
 
 interface HeroProps {
   onQuickSearch: (dni: string) => void;
@@ -16,6 +17,7 @@ export const Hero: React.FC<HeroProps> = ({
   onNavigateSection,
 }) => {
   const [quickDni, setQuickDni] = React.useState('');
+  const { idioma, t } = useIdioma();
 
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -31,6 +33,8 @@ export const Hero: React.FC<HeroProps> = ({
       <div className="pointer-events-none absolute -top-32 -right-32 w-[28rem] h-[28rem] rounded-full bg-red-200/30 blur-3xl" aria-hidden="true" />
       <div className="pointer-events-none absolute -bottom-40 -left-24 w-[26rem] h-[26rem] rounded-full bg-amber-200/30 blur-3xl" aria-hidden="true" />
       <div className="max-w-7xl mx-auto px-4 sm:px-8">
+        <p lang={idioma} className="font-serif text-xl text-red-800 mb-1">{t('bienvenida')}</p>
+        {idioma !== 'es' && <p className="text-xs text-stone-600 mb-2">{t('avisoTraduccion')}</p>}
         {/* Subtle kicker */}
         <div className="flex items-center gap-2 text-xs font-semibold text-red-800 uppercase tracking-widest mb-3">
           <span>Fondo de Cooperación para el Desarrollo Social</span>
@@ -119,7 +123,7 @@ export const Hero: React.FC<HeroProps> = ({
                 className="px-4 py-2.5 text-sm font-semibold text-stone-800 bg-white border border-stone-300 hover:border-stone-400 hover:bg-stone-50 rounded-lg transition-colors flex items-center gap-2"
               >
                 <MapPin className="w-4 h-4 text-red-800" aria-hidden="true" />
-                <span>Explorar el mapa de obras</span>
+                <span lang={idioma}>{t('explorarMapa')}</span>
               </button>
               <button
                 onClick={() => onNavigateSection('tramites')}

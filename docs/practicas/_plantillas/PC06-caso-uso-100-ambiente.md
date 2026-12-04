@@ -37,7 +37,7 @@
 
 | Pendiente | Estado |
 |---|---|
-| Comprobar el flujo contra el servidor MySQL real | Pendiente de credenciales (R-01). El resto del flujo está verificado con la API sobre un repositorio en memoria que cumple el mismo contrato. |
+| Comprobar el flujo contra un servidor MySQL de producción | Verificado con MySQL 8.4 en Docker: la página mostró "Conectado a la base de datos MySQL" y las pruebas de integración pasaron. Falta repetirlo en el servidor real (R-01). |
 
 ## 2. Ambiente de pruebas
 
@@ -150,7 +150,8 @@ Todas son capturas reales tomadas de la aplicación compilada y ejecutada (scrip
 1. Instalar Node.js 22 o superior (y, para la base, MySQL 8.0.16 o superior).
 2. `npm install`
 3. **Solo web (modo local):** `npm run dev` y abrir http://localhost:3000/#/gestion
-4. **Con base de datos:** copiar `.env.example` a `.env`, completar `DB_ADMIN_PASSWORD` y `DB_PASSWORD`, ejecutar `npm run db:setup` y luego `npm run dev:full`. La cabecera debe decir "Conectado a la base de datos MySQL".
+4. **Con Docker (recomendado):** `npm run docker:secretos` y `npm run docker:up`; abrir `http://localhost:9080` (ver `docs/DOCKER.md`). La cabecera debe decir "Conectado a la base de datos MySQL".
+5. **Con MySQL instalado en el equipo:** copiar `.env.example` a `.env`, completar `DB_ADMIN_PASSWORD` y `DB_PASSWORD`, ejecutar `npm run db:setup` y luego `npm run dev:full`. La cabecera debe decir "Conectado a la base de datos MySQL".
 5. Pruebas: ver la tabla de comandos de la sección 2.3.
 
 ## Entregables

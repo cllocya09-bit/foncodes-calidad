@@ -64,7 +64,7 @@ export const Kpi: React.FC<{ label: string; value: string; hint?: string; tone?:
     >
       {value}
     </p>
-    {hint && <p className="mt-0.5 text-[11px] text-stone-500">{hint}</p>}
+    {hint && <p className="mt-0.5 text-[11px] text-stone-600">{hint}</p>}
   </div>
 );
 
@@ -114,7 +114,7 @@ export const TextField: React.FC<FieldBase & React.InputHTMLAttributes<HTMLInput
       {label}
     </label>
     <input id={id} aria-invalid={!!error} aria-describedby={error ? `${id}-err` : undefined} className={inputCls(error)} {...rest} />
-    {hint && !error && <p className="mt-1 text-[11px] text-stone-500">{hint}</p>}
+    {hint && !error && <p className="mt-1 text-[11px] text-stone-600">{hint}</p>}
     {error && (
       <p id={`${id}-err`} role="alert" className="mt-1 text-xs text-red-700">
         {error}
@@ -135,7 +135,7 @@ export const TextAreaField: React.FC<FieldBase & React.TextareaHTMLAttributes<HT
       {label}
     </label>
     <textarea id={id} rows={3} aria-invalid={!!error} aria-describedby={error ? `${id}-err` : undefined} className={inputCls(error)} {...rest} />
-    {hint && !error && <p className="mt-1 text-[11px] text-stone-500">{hint}</p>}
+    {hint && !error && <p className="mt-1 text-[11px] text-stone-600">{hint}</p>}
     {error && (
       <p id={`${id}-err`} role="alert" className="mt-1 text-xs text-red-700">
         {error}

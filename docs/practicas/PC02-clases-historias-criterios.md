@@ -1,6 +1,6 @@
 # Práctica de Campo 2 — Diagrama de clases de diseño y criterios de aceptación
 
-> Generado el 12/11/2026. El diagrama representa el diseño **real** del código (carpetas `src/gestion`, `server` y `database`). Los nombres de las clases son los del código (en inglés); la tabla de correspondencia con las tablas MySQL está en la Práctica 3.
+> Generado el 03/12/2026. El diagrama representa el diseño **real** del código (carpetas `src/gestion`, `server` y `database`). Los nombres de las clases son los del código (en inglés); la tabla de correspondencia con las tablas MySQL está en la Práctica 3.
 
 ## 1. Diagrama de clases de diseño
 

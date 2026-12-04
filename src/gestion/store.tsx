@@ -1,7 +1,8 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useReducer, useRef, useState } from 'react';
 import { api, ApiError, type GestionGateway } from './api';
 import { createSeed } from './seed';
-import type { Activity, BudgetEntry, Evidence, GestionState, HistoryEntry, Person, Project } from './types';
+import { puede, SOLO_CON_SERVIDOR, type Accion } from './permisos';
+import type { Activity, BudgetEntry, Evidence, GestionState, HistoryEntry, Person, Project, Usuario } from './types';
 
 export type Action =
   | { type: 'reset'; state?: GestionState }
@@ -150,9 +151,18 @@ function load(): GestionState {
 }
 
 /** 'api': los datos viven en MySQL a través de la API. 'local': sin API, los datos se guardan en este navegador. */
-export type Mode = 'connecting' | 'api' | 'local';
+export type Mode = 'connecting' | 'api' | 'local' | 'login';
 
 interface Ctx {
+  /** Persona con sesión iniciada (solo con el servidor). */
+  usuario: Usuario | null;
+  /** ¿Puede esta persona hacer esta acción? En el modo local todo está permitido salvo lo que exige servidor. */
+  can: (accion: Accion) => boolean;
+  /** Inicia sesión; devuelve el mensaje de error o null si salió bien. */
+  login: (usuario: string, clave: string) => Promise<string | null>;
+  logout: () => Promise<void>;
+  /** Vuelve a leer todos los datos del servidor (después de operaciones que no pasan por el almacén, como restaurar de la papelera). */
+  reload: () => Promise<void>;
   state: GestionState;
   dispatch: (action: Action) => void;
   today: Date;
@@ -175,6 +185,7 @@ export const GestionProvider: React.FC<ProviderProps> = ({ children, initial, ga
   const [state, localDispatch] = useReducer(reducer, initial, (i) => i ?? load());
   const [mode, setMode] = useState<Mode>(initial ? 'local' : 'connecting');
   const [error, setError] = useState<string | null>(null);
+  const [usuario, setUsuario] = useState<Usuario | null>(null);
   const today = useMemo(() => new Date(), []);
   const modeRef = useRef(mode);
   modeRef.current = mode;
@@ -186,12 +197,20 @@ export const GestionProvider: React.FC<ProviderProps> = ({ children, initial, ga
     (async () => {
       try {
         await gateway.health();
+      } catch {
+        if (!cancelled) setMode('local'); // sin servidor: modo local
+        return;
+      }
+      try {
         const fresh = await gateway.getState();
+        const yo = gateway.me ? await gateway.me().catch(() => null) : null;
         if (cancelled) return;
         localDispatch({ type: 'replace', state: fresh });
+        setUsuario(yo ?? null);
         setMode('api');
-      } catch {
-        if (!cancelled) setMode('local');
+      } catch (e) {
+        // el servidor responde pero pide iniciar sesión
+        if (!cancelled) setMode(e instanceof ApiError && e.status === 401 ? 'login' : 'local');
       }
     })();
     return () => {
@@ -221,6 +240,12 @@ export const GestionProvider: React.FC<ProviderProps> = ({ children, initial, ga
         localDispatch({ type: 'replace', state: await gateway.getState() });
         setError(null);
       } catch (e) {
+        if (e instanceof ApiError && e.status === 401) {
+          setUsuario(null);
+          setMode('login');
+          setError('Su sesión terminó. Inicie sesión de nuevo.');
+          return;
+        }
         const detail = e instanceof ApiError && e.errors ? ' ' + Object.values(e.errors).join(' ') : '';
         setError((e instanceof Error ? e.message : 'Error desconocido.') + detail);
         try {
@@ -233,7 +258,46 @@ export const GestionProvider: React.FC<ProviderProps> = ({ children, initial, ga
   }, [gateway]);
 
   const clearError = useCallback(() => setError(null), []);
-  const value = useMemo(() => ({ state, dispatch, today, mode, error, clearError }), [state, dispatch, today, mode, error, clearError]);
+
+  const login = useCallback(async (nombre: string, clave: string) => {
+    if (!gateway.login) return 'El inicio de sesión no está disponible.';
+    try {
+      const u = await gateway.login(nombre, clave);
+      const fresh = await gateway.getState();
+      localDispatch({ type: 'replace', state: fresh });
+      setUsuario(u);
+      setError(null);
+      setMode('api');
+      return null;
+    } catch (e) {
+      return e instanceof Error ? e.message : 'No se pudo iniciar sesión.';
+    }
+  }, [gateway]);
+
+  const logout = useCallback(async () => {
+    try {
+      await gateway.logout?.();
+    } finally {
+      // se vacía lo mostrado: al cerrar sesión no debe quedar información en pantalla
+      localDispatch({ type: 'replace', state: { people: [], projects: [], activities: [], budget: [], evidence: [], history: [] } });
+      setUsuario(null);
+      setMode('login');
+    }
+  }, [gateway]);
+
+  const reload = useCallback(async () => {
+    try {
+      localDispatch({ type: 'replace', state: await gateway.getState() });
+    } catch (e) {
+      if (e instanceof ApiError && e.status === 401) {
+        setUsuario(null);
+        setMode('login');
+      }
+    }
+  }, [gateway]);
+
+  const can = useCallback((accion: Accion) => (mode === 'local' ? !SOLO_CON_SERVIDOR.includes(accion) : puede(usuario?.rol, accion)), [mode, usuario]);
+  const value = useMemo(() => ({ state, dispatch, today, mode, error, clearError, usuario, can, login, logout, reload }), [state, dispatch, today, mode, error, clearError, usuario, can, login, logout, reload]);
   return <GestionContext.Provider value={value}>{children}</GestionContext.Provider>;
 };
 

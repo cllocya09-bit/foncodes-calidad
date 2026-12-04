@@ -415,6 +415,12 @@ def agregar_tabla(doc, datos, base_dir):
 
 
 # ------------------------------------------------------------------------------------------ bloques
+def limpiar_xml(t):
+    """Quita los códigos de color ANSI y los caracteres de control que Word (XML) no admite."""
+    sin_ansi = re.sub(r'\x1b\[[0-9;?]*[A-Za-z]', '', t)
+    return re.sub(r'[\x00-\x08\x0b\x0c\x0e-\x1f]', '', sin_ansi)
+
+
 def agregar_codigo(doc, lineas):
     for l in lineas or ['']:
         p = doc.add_paragraph()
@@ -422,7 +428,7 @@ def agregar_codigo(doc, lineas):
         pf.space_after, pf.space_before, pf.line_spacing = Pt(0), Pt(0), 1.0
         pf.left_indent = Cm(0.3)
         sombrear(p._p.get_or_add_pPr(), 'F5F5F4')
-        r = p.add_run(l if l else ' ')
+        r = p.add_run(limpiar_xml(l) if l else ' ')
         r.font.name = FUENTE_CODIGO
         r._r.get_or_add_rPr().rFonts.set(qn('w:eastAsia'), FUENTE_CODIGO)
         r.font.size = Pt(8)

@@ -120,7 +120,7 @@ La información de los proyectos sociales se encuentra distribuida en distintos 
 
 - Prototipo académico: no está preparado para producción (sin autenticación ni HTTPS).
 - Las pruebas de navegador se ejecutaron en Microsoft Edge (Chromium).
-- La base MySQL se ejecutó de forma verificada solo si se completan las credenciales (ver riesgo R-01).
+- La base MySQL se verificó en un contenedor Docker (MySQL 8.4) con datos de demostración; falta repetirla en un servidor de producción (ver riesgo R-01).
 
 ## 5. Usuarios
 

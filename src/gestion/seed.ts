@@ -1,5 +1,5 @@
 import { addDays, toISODate } from './logic';
-import type { GestionState } from './types';
+import type { GestionState, Publicacion } from './types';
 
 /** Datos de demostración (ficticios), con fechas relativas a "hoy" para que haya retrasos y alertas visibles. */
 export function createSeed(today: Date = new Date()): GestionState {
@@ -94,4 +94,40 @@ export function createSeed(today: Date = new Date()): GestionState {
   ];
 
   return { people, projects, activities, budget, evidence, history };
+}
+
+/** Publicaciones de demostración: 4 de los 5 proyectos aparecen en el portal; el quinto queda sin publicar. */
+export function createSeedPublicaciones(): Record<string, Publicacion> {
+  return {
+    'pro-1': {
+      publicado: true, programa: 'haku_winay', comunidad: 'Ccollana y Ausangate Alta', familias: 420, nucleoEjecutor: 'NE Ccatcca Productiva', yachachiq: 'Ing. Braulio Condori Quispe',
+      resumen: 'Biohuertos a campo abierto, riego tecnificado por aspersión familiar, crianza tecnificada de cuyes y abonos orgánicos para 420 hogares.',
+      componentes: ['420 biohuertos familiares instalados', 'Riego por aspersión en 38 hectáreas', 'Módulos de crianza de cuyes', 'Capacitación a 420 familias'],
+      portada: '/obras/proj-01.webp', portadaAlt: 'Ilustración referencial del paisaje de Cusco con andenes y cultivos',
+    },
+    'pro-2': {
+      publicado: true, programa: 'agua_mas', comunidad: 'Cangalli Centro', familias: 165, nucleoEjecutor: 'NE Agua Limpia Juli', yachachiq: 'Téc. Soledad Mamani Cutipa',
+      resumen: 'Instalación de sistema de cloración por goteo continuo, captación de manantial de ladera, cambio de tuberías de conducción y capacitación a la JASS local.',
+      componentes: ['Captación de ladera y cámara de rompepresión', 'Sistema de dosificación automática de cloro', 'Línea de conducción de 3,2 km', 'Fortalecimiento de la JASS comunal'],
+      portada: '/obras/proj-02.webp', portadaAlt: 'Ilustración referencial del paisaje de Puno con un tanque de agua y tubería junto a las casas',
+    },
+    'pro-3': {
+      publicado: true, programa: 'mi_abrigo', comunidad: 'Pucapampa', familias: 210, nucleoEjecutor: 'NE Mi Abrigo Yauli', yachachiq: 'Ing. Teodoro Huamaní Soto',
+      resumen: 'Transformación de viviendas rústicas en viviendas térmicas con muro trombe (captación solar pasiva), doble puerta aislante y piso de madera machihembrada.',
+      componentes: ['210 muros trombe instalados orientados al norte', 'Cielorrasos aislantes térmicos con paja y totora', 'Doble puerta y piso de madera', 'Capacitación en mantenimiento'],
+      portada: '/obras/proj-03.webp', portadaAntes: '/obras/proj-03-antes.webp', portadaAlt: 'Ilustración referencial del paisaje de Huancavelica con viviendas térmicas',
+    },
+    'pro-4': {
+      publicado: true, programa: 'haku_winay', comunidad: 'San Joaquín de Omaguas', familias: 510, nucleoEjecutor: 'NE Ribereños de Nauta', yachachiq: 'Lic. Marleni Ruiz Vela',
+      resumen: 'Cultivo agroecológico de camu camu, yuca y plátano; piscigranjas familiares con alevines de gamitana y paiche; y formalización de microempresas artesanales.',
+      componentes: ['120 estanques piscícolas familiares', 'Cultivos agroecológicos de camu camu', 'Formalización de 14 microempresas', 'Asistencia técnica ribereña'],
+      portada: '/obras/proj-04.webp', portadaAlt: 'Ilustración referencial del paisaje de Loreto con un río, palmeras y viviendas ribereñas',
+    },
+    'pro-5': {
+      publicado: false, programa: 'haku_winay', comunidad: 'Churucancha', familias: 380, nucleoEjecutor: 'NE Churucancha', yachachiq: 'CPC. Rosario Vásquez Mego',
+      resumen: 'Instalación de reservorios familiares con geomembrana, pastos cultivados y ganado vacuno lechero para la producción de derivados lácteos.',
+      componentes: ['Reservorios familiares con geomembrana', 'Pastos cultivados (alfalfa y rye grass)', 'Mejoramiento genético del ganado'],
+      portada: '/obras/proj-06.webp', portadaAlt: 'Ilustración referencial del paisaje de Cajamarca con andenes verdes y casas rurales',
+    },
+  };
 }

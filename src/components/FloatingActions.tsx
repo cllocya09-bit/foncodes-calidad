@@ -1,5 +1,6 @@
 import React from 'react';
 import { ArrowUp, ShieldCheck } from 'lucide-react';
+import { EscucharPagina } from './EscucharPagina';
 
 interface FloatingActionsProps {
   showTop: boolean;
@@ -18,6 +19,7 @@ export const FloatingActions: React.FC<FloatingActionsProps> = ({ showTop, onOpe
     >
       <ArrowUp className="w-5 h-5" aria-hidden="true" />
     </button>
+    <EscucharPagina />
     <button
       onClick={onOpenQualitySuite}
       aria-label="Panel de Pruebas QA"

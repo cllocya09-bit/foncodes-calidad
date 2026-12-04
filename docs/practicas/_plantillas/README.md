@@ -46,7 +46,7 @@ Archivos de apoyo: [`casos-de-prueba.xlsx`](casos-de-prueba.xlsx) (herramienta d
 
 | Pendiente | Motivo | Cómo se cierra |
 |---|---|---|
-| Ejecutar la base de datos en MySQL real | Faltan las credenciales de administración del servidor | Completar `.env`, ejecutar `npm run db:setup`, `npm run db:validar` y `npm run portafolio` |
+| Repetir MySQL y la prueba de carga en un servidor de producción | Solo se ejecutaron en Docker local (MySQL 8.4) | Ejecutar `npm run test:db`, `npm run db:validar` y JMeter allí |
 | Registrar los casos en TestLink o Testomat.io | Se usó la plantilla equivalente permitida (Excel) | Importar el libro si el docente lo exige |
 | Prueba de accesibilidad con lector de pantalla (CP-054) | Es manual | Ejecutarla con Narrador o NVDA |
 | Publicar el repositorio y ejecutar el CI | Requiere una cuenta de GitHub | Subir el repositorio y comprobar los checks |

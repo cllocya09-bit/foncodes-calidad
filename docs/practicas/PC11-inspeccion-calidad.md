@@ -1,6 +1,6 @@
 # Práctica de Campo 11 — Inspección del software y análisis de calidad de las pruebas
 
-> Generado el 12/11/2026. Las métricas provienen de las pruebas reales de las prácticas anteriores. Se distingue lo **comprobado** (ejecutado) de lo **potencial** (riesgo, no probado).
+> Generado el 03/12/2026. Las métricas provienen de las pruebas reales de las prácticas anteriores. Se distingue lo **comprobado** (ejecutado) de lo **potencial** (riesgo, no probado).
 
 ## 1. Inspección del software
 
@@ -14,7 +14,7 @@
 | M4 Responsables | 2 | 2 | 0 | 0 |
 | M5 Evidencias e historial | 2 | 2 | 0 | 0 |
 | M6 Reportes e indicadores | 3 | 3 | 0 | 0 |
-| M7 Persistencia (API y MySQL) | 7 | 6 | 0 | 1 |
+| M7 Persistencia (API y MySQL) | 7 | 7 | 0 | 0 |
 | M8 Portal público | 6 | 6 | 0 | 0 |
 | M9 Accesibilidad y calidad transversal | 8 | 7 | 0 | 1 |
 
@@ -32,7 +32,7 @@ Veredicto: **Verificado** = todos sus casos aprobaron · **Verificado parcialmen
 | RQ-06 | Responsables | 2 | 2 | 0 | 0 | Verificado |
 | RQ-07 | Evidencias e historial | 2 | 2 | 0 | 0 | Verificado |
 | RQ-08 | Reportes e indicadores | 3 | 3 | 0 | 0 | Verificado |
-| RQ-09 | Persistencia (API y MySQL) | 8 | 7 | 0 | 1 | Verificado parcialmente |
+| RQ-09 | Persistencia (API y MySQL) | 8 | 8 | 0 | 0 | Verificado |
 | RQ-10 | Accesibilidad y calidad transversal | 6 | 5 | 0 | 1 | Verificado parcialmente |
 | RQ-11 | Portal público | 5 | 5 | 0 | 0 | Verificado |
 | RQ-12 | Portal público | 2 | 2 | 0 | 0 | Verificado |
@@ -46,7 +46,7 @@ Veredicto: **Verificado** = todos sus casos aprobaron · **Verificado parcialmen
 | Presupuesto programado vs ejecutado | Funciona | CP-020 a CP-022 aprobados |
 | Responsables, evidencias e historial | Funciona (evidencias: solo el nombre del archivo) | CP-025 a CP-031 aprobados |
 | Reportes e indicadores | Funciona | CP-035 a CP-037 aprobados |
-| Persistencia con API | Funciona con repositorio en memoria; **MySQL real sin comprobar** | CP-040 a CP-043, CP-045, CP-046 aprobados; CP-044 sin ejecutar |
+| Persistencia con API | Funciona con repositorio en memoria y con **MySQL 8.4 real (Docker)** | CP-040 a CP-046 aprobados |
 | Portal público | Funciona | CP-060 a CP-064 y CP-072 aprobados |
 | Accesibilidad | Estructura y contraste verificados; lector de pantalla sin probar | CP-050 a CP-053 y CP-055 aprobados; CP-054 sin ejecutar |
 
@@ -58,19 +58,19 @@ No hay defectos abiertos. Los pendientes son riesgos (sección 6).
 
 ### 2.1 Cobertura de pruebas unitarias (V8)
 
-Totales: **89.4 % de sentencias**, 81.3 % de ramas, 87.03 % de funciones y 91.54 % de líneas.
+Totales: **92.26 % de sentencias**, 82.55 % de ramas, 92.18 % de funciones y 94.49 % de líneas.
 
 | Archivo | % Sentencias | % Ramas | % Funciones | % Líneas |
 |---|---|---|---|---|
-| server/app.ts | 90.27 | 88.23 | 87.5 | 92.72 |
+| server/app.ts | 90.41 | 88.23 | 87.5 | 92.85 |
 | server/memoryRepo.ts | 94.73 | 100 | 92.85 | 95.74 |
-| server/mysqlRepo.ts | 38.46 | 52.5 | 2.77 | 40.29 |
+| server/mysqlRepo.ts | 87.34 | 71.42 | 83.33 | 86.56 |
 | server/repo.ts | 0 | 0 | 0 | 0 |
 | server/service.ts | 82.38 | 76.38 | 91.42 | 86.36 |
 | src/gestion/GestionApp.tsx | 96 | 84.61 | 90.9 | 95.83 |
 | src/gestion/api.ts | 97.72 | 95.23 | 95.45 | 100 |
 | src/gestion/format.ts | 85.71 | 50 | 100 | 100 |
-| src/gestion/logic.ts | 94.55 | 87.73 | 100 | 98.98 |
+| src/gestion/logic.ts | 95.23 | 89.62 | 100 | 100 |
 | src/gestion/pages/Dashboard.tsx | 94.28 | 75 | 90.9 | 92 |
 | src/gestion/pages/People.tsx | 83.33 | 50 | 90 | 96.42 |
 | src/gestion/pages/ProjectDetail.tsx | 96 | 91.66 | 100 | 95.45 |
@@ -92,7 +92,7 @@ Totales: **89.4 % de sentencias**, 81.3 % de ramas, 87.03 % de funciones y 91.54
 | src/lib/validators.ts | 100 | 100 | 100 | 100 |
 | src/qa/informe.ts | 100 | 100 | 100 | 100 |
 | src/qa/testSuite.ts | 94.49 | 69.76 | 91.11 | 98.86 |
-| **TOTAL** | **89.4** | **81.3** | **87.03** | **91.54** |
+| **TOTAL** | **92.26** | **82.55** | **92.18** | **94.49** |
 
 ### 2.2 Funcionalidades cubiertas y sin cobertura
 
@@ -100,13 +100,12 @@ Totales: **89.4 % de sentencias**, 81.3 % de ramas, 87.03 % de funciones y 91.54
 |---|---|
 | Lógica de negocio (`logic.ts`, `reportes.ts`, `validators.ts`) | Alta (ver tabla) |
 | API y servicios (`app.ts`, `service.ts`) | Alta |
-| Repositorio MySQL (`mysqlRepo.ts`) | Baja: necesita MySQL real |
+| Repositorio MySQL (`mysqlRepo.ts`) | Alta (87 % de sentencias) al ejecutar las pruebas contra MySQL real en Docker |
 | Pantallas del portal público (`src/components`) | No medidas con cobertura; se verifican con E2E, Cucumber y Selenium |
 | Archivos con menos del 70 % de sentencias | Ver la tabla siguiente |
 
 | Archivo | % Sentencias | % Ramas | % Funciones |
 |---|---|---|---|
-| server/mysqlRepo.ts | 38.46 | 52.5 | 2.77 |
 | server/repo.ts | 0 | 0 | 0 |
 
 ### 2.3 Cobertura de historias de usuario
@@ -123,7 +122,7 @@ Totales: **89.4 % de sentencias**, 81.3 % de ramas, 87.03 % de funciones y 91.54
 | HU-08 | 1 | 1 | 1 | Sí |
 | HU-09 | 1 | 1 | 1 | Sí |
 | HU-10 | 3 | 3 | 3 | Sí |
-| HU-11 | 4 | 8 | 7 | Sí |
+| HU-11 | 4 | 8 | 8 | Sí |
 | HU-12 | 4 | 6 | 5 | Sí |
 | HU-13 | 4 | 5 | 5 | Sí |
 | HU-14 | 2 | 2 | 2 | Sí |
@@ -134,63 +133,64 @@ Totales: **89.4 % de sentencias**, 81.3 % de ramas, 87.03 % de funciones y 91.54
 
 | Severidad | Cantidad |
 |---|---|
-| Media | 7 |
-| Alta | 4 |
-| Baja | 3 |
+| Media | 10 |
+| Alta | 5 |
+| Baja | 4 |
 | Crítica | 1 |
 
 **Por prioridad**
 
 | Prioridad | Cantidad |
 |---|---|
-| Media | 8 |
-| Alta | 5 |
+| Media | 11 |
+| Alta | 7 |
 | Baja | 2 |
 
 **Por módulo**
 
 | Módulo | Cantidad |
 |---|---|
-| M9 | 7 |
+| M9 | 9 |
 | M8 | 6 |
-| M7 | 2 |
+| M7 | 5 |
 
 **Por estado**
 
 | Estado | Cantidad |
 |---|---|
-| Corregido | 15 |
+| Corregido | 20 |
 
 **Por tipo de problema**
 
 | Tipo de problema | Cantidad |
 |---|---|
-| Accesibilidad | 4 |
+| Accesibilidad | 6 |
+| Datos | 3 |
 | Funcional | 3 |
+| Defecto de prueba | 2 |
 | Proceso de pruebas | 1 |
-| Datos | 1 |
 | Validación | 1 |
 | Compilación | 1 |
 | SEO / consola | 1 |
 | Responsive | 1 |
-| Defecto de prueba | 1 |
 | Configuración | 1 |
 
 
 | Observación | Detalle |
 |---|---|
-| Estado | Los 15 defectos están corregidos y tienen un caso de prueba asociado que hoy aprueba (prevención de regresión). |
+| Estado | Los 20 defectos están corregidos y tienen un caso de prueba asociado que hoy aprueba (prevención de regresión). |
 | Concentración | La mayoría está en accesibilidad (M9) y en el portal público (M8): se encontraron por herramientas (ESLint, Lighthouse) más que por pruebas funcionales. |
 | Tipo | Hay problemas de accesibilidad, validación, configuración, datos y del propio proceso de pruebas. |
 
 ## 4. Análisis de casos fallidos
 
-**Casos fallidos hoy: 0.** Para evitar un análisis vacío, se analiza también el único fallo de prueba ocurrido durante la práctica y los casos no ejecutados.
+**Casos fallidos hoy: 0.** Para evitar un análisis vacío, se analizan también los fallos de prueba ocurridos durante la práctica y los casos no ejecutados.
 
 | Caso o prueba | Qué pasó | Causa | ¿Software, datos, ambiente o prueba? | Acción correctiva |
 |---|---|---|---|---|
 | Prueba de la API "crea una actividad dentro del periodo del proyecto" (12/11/2026) | Falló con 422 al repetir la ejecución semanas después | Los datos demo son relativos a la fecha actual; la prueba usaba fechas fijas | **Prueba** (y datos) | Fijar la fecha de referencia en las pruebas (DEF-13); corregido |
-| CP-044 (MySQL real) | No se ejecutó | Faltan las credenciales del servidor | **Ambiente** | Configurar `.env` y ejecutar `npm run test:db` (R-01) |
+| Prueba de integración "la API completa funciona sobre MySQL" (03/12/2026) | Falló: el historial nuevo no aparecía | `resetDemo` ejecutaba el `USE foncodes_gestion` del seed y cambiaba la base de la conexión (DEF-18) | **Software** | Omitir `USE` en `resetDemo`; la prueba pasa |
+| Suites `mysql.integration` y `repoContract` (03/12/2026) | Fallaban con "Table doesn't exist" | Ambas recreaban la misma base de pruebas en paralelo (DEF-20) | **Prueba** | `npm run test:db` las ejecuta en serie |
 | CP-054 (lector de pantalla) | No se ejecutó | Es una revisión manual no realizada | **Prueba** (pendiente) | Ejecutarla con Narrador o NVDA (R-04) |
 
 ## 5. Trazabilidad actualizada
@@ -224,9 +224,9 @@ Totales: **89.4 % de sentencias**, 81.3 % de ramas, 87.03 % de funciones y 91.54
 | RQ-09 | HU-11 | CA-11.1 | CP-040 (Aprobado), CP-042 (Aprobado) | DEF-13 |
 | RQ-09 | HU-11 | CA-11.2 | CP-041 (Aprobado), CP-045 (Aprobado), CP-046 (Aprobado), CP-071 (Aprobado) | DEF-14 |
 | RQ-09 | HU-11 | CA-11.3 | CP-043 (Aprobado) | — |
-| RQ-09 | HU-11 | CA-11.4 | CP-044 (No ejecutado) | — |
-| RQ-10 | HU-12 | CA-12.1 | CP-050 (Aprobado), CP-054 (No ejecutado), CP-055 (Aprobado) | DEF-01, DEF-07, DEF-08, DEF-09, DEF-11 |
-| RQ-10 | HU-12 | CA-12.2 | CP-051 (Aprobado) | DEF-10 |
+| RQ-09 | HU-11 | CA-11.4 | CP-044 (Aprobado) | DEF-18, DEF-19, DEF-20 |
+| RQ-10 | HU-12 | CA-12.1 | CP-050 (Aprobado), CP-054 (No ejecutado), CP-055 (Aprobado) | DEF-01, DEF-07, DEF-08, DEF-09, DEF-11, DEF-16 |
+| RQ-10 | HU-12 | CA-12.2 | CP-051 (Aprobado) | DEF-10, DEF-17 |
 | RQ-10 | HU-12 | CA-12.3 | CP-052 (Aprobado) | — |
 | RQ-10 | HU-12 | CA-12.4 | CP-053 (Aprobado) | DEF-05, DEF-12 |
 | RQ-11 | HU-13 | CA-13.1 | CP-060 (Aprobado), CP-070 (Aprobado) | DEF-02 |
@@ -242,21 +242,21 @@ Totales: **89.4 % de sentencias**, 81.3 % de ramas, 87.03 % de funciones y 91.54
 
 | ID | Tipo | Riesgo | Nivel | Acción recomendada |
 |---|---|---|---|---|
-| R-01 | Integración | Las 10 pruebas de integración con MySQL real no se han ejecutado (falta la contraseña del servidor). El SQL se validó solo sintácticamente. | Alta | Ejecutar npm run db:setup y npm run test:db y registrar el resultado. |
+| R-01 | Persistencia | MySQL se probó solo en un contenedor local (Docker, mysql:8.4) y con datos de demostración; no hay copias de seguridad automáticas ni pruebas contra el servidor de producción. | Media | Repetir db:validar y test:db en el servidor real y programar copias de seguridad. |
 | R-02 | Seguridad | La API no tiene autenticación ni autorización: cualquiera que llegue al puerto lee y modifica los datos. | Alta | Agregar inicio de sesión, roles y HTTPS antes de publicarla. |
 | R-03 | Funcional | Las evidencias solo guardan el nombre del archivo, no su contenido. | Media | Implementar la subida de archivos con límites de tipo y tamaño. |
 | R-04 | Accesibilidad | No se probó con un lector de pantalla real ni con personas usuarias (CP-054 manual sin ejecutar). | Media | Ejecutar CP-054 con Narrador/NVDA y registrar el resultado. |
-| R-05 | Rendimiento | El rendimiento móvil de Lighthouse es 76 (red lenta simulada); no hay pruebas de carga contra un servidor. | Media | Autoalojar fuentes, reducir JavaScript inicial y probar con k6 o JMeter. |
+| R-05 | Rendimiento | La prueba de carga (JMeter, hasta 200 usuarios) se hizo contra la API con datos en memoria y en la misma computadora; no se midió con MySQL real ni se buscó el punto de ruptura. | Media | Repetir JMeter contra la API con MySQL, desde otro equipo y con más usuarios. |
 | R-06 | Regresión | El flujo de integración continua (GitHub Actions) está escrito pero no se ha ejecutado en un repositorio remoto. | Media | Subir el repositorio y verificar los checks. |
 | R-07 | Compatibilidad | Las pruebas de navegador se ejecutaron solo en Microsoft Edge (Chromium). | Baja | Repetir en Firefox y Safari/WebKit con Playwright. |
 | R-08 | Datos | Todos los datos son ficticios; no se verificó con información real de FONCODES. | Baja | Validar los datos reales con la institución antes de usarlo. |
 
 | Tipo | Riesgos |
 |---|---|
-| Comprobado | R-01 (MySQL real sin ejecutar), R-02 (API sin autenticación: es una característica conocida del código), R-03 (evidencias sin contenido) |
+| Comprobado | R-01 (MySQL solo probado en Docker local), R-02 (API sin autenticación: es una característica conocida del código), R-03 (evidencias sin contenido) |
 | Potencial | R-04 (accesibilidad con lector de pantalla), R-05 (rendimiento bajo carga real), R-06 (CI sin ejecutar), R-07 (otros navegadores), R-08 (datos reales) |
 
-Riesgos de **regresión**: mitigados por una suite automatizada de 296 pruebas que se ejecuta en cada cambio (el CI está definido, pero aún no se ejecutó en un repositorio remoto).
+Riesgos de **regresión**: mitigados por una suite automatizada de 321 pruebas que se ejecuta en cada cambio (el CI está definido, pero aún no se ejecutó en un repositorio remoto).
 
 ## 7. Evaluación final
 
@@ -264,16 +264,16 @@ Riesgos de **regresión**: mitigados por una suite automatizada de 296 pruebas q
 
 | Dimensión | Evaluación basada en datos |
 |---|---|
-| Funcionalidad | 45 de 45 casos ejecutados aprobados; 0 fallidos |
-| Cobertura de código | 89.4 % de sentencias en la lógica y el servidor (mínimo exigido: 85 %) |
+| Funcionalidad | 46 de 46 casos ejecutados aprobados; 0 fallidos |
+| Cobertura de código | 92.26 % de sentencias en la lógica y el servidor (mínimo exigido: 85 %) |
 | Trazabilidad | 12 requisitos, 14 historias, 38 criterios y 47 casos enlazados |
 | Accesibilidad | Lighthouse 100 en las cuatro páginas medidas; sin prueba con lector de pantalla |
-| Defectos | 15 encontrados y corregidos; 0 abiertos |
+| Defectos | 20 encontrados y corregidos; 0 abiertos |
 | Mantenibilidad | Ver Práctica 12 (métricas antes y después) |
 
 ### 7.2 Mejoras necesarias (en orden de prioridad)
 
-1. Ejecutar la base de datos MySQL real y registrar el resultado (cierra R-01 y los casos CP-044).
+1. Repetir las pruebas de MySQL y de carga en el servidor de producción y programar copias de seguridad (R-01 y R-05).
 2. Agregar autenticación y roles a la API (R-02).
 3. Guardar el contenido de las evidencias (R-03).
 4. Probar la accesibilidad con un lector de pantalla (R-04).
@@ -281,7 +281,7 @@ Riesgos de **regresión**: mitigados por una suite automatizada de 296 pruebas q
 
 ### 7.3 Conclusión
 
-El sistema cumple los requisitos **verificados por pruebas ejecutadas**. La calidad no se declara "total": quedan pendientes la verificación con MySQL real y las pruebas con personas usuarias. Cualquier porcentaje mostrado aquí proviene de herramientas que se ejecutaron, no de estimaciones.
+El sistema cumple los requisitos **verificados por pruebas ejecutadas**. La calidad no se declara "total": quedan pendientes la verificación en el servidor de producción, la autenticación de la API y las pruebas con personas usuarias. Cualquier porcentaje mostrado aquí proviene de herramientas que se ejecutaron, no de estimaciones.
 
 ## Entregables
 

@@ -1,0 +1,162 @@
+{
+ "fecha_ejecucion": "2026-12-03T14:35:33.933Z",
+ "version_mysql": "8.4.13",
+ "base_de_datos": "foncodes_gestion",
+ "conteos": {
+  "responsables": 5,
+  "proyectos": 5,
+  "actividades": 12,
+  "partidas": 10,
+  "evidencias": 4,
+  "historial": 3
+ },
+ "estados": {
+  "Planificado": 1,
+  "En ejecución": 3,
+  "Culminado": 1
+ },
+ "huerfanos": {
+  "actividades": 0,
+  "partidas": 0,
+  "evidencias": 0,
+  "proyectos_sin_responsable": 0
+ },
+ "avance_ponderado": [
+  {
+   "codigo": "PRY-2026-001",
+   "avance_proyecto": 60
+  },
+  {
+   "codigo": "PRY-2026-002",
+   "avance_proyecto": 77
+  },
+  {
+   "codigo": "PRY-2026-003",
+   "avance_proyecto": 100
+  },
+  {
+   "codigo": "PRY-2026-004",
+   "avance_proyecto": 26
+  },
+  {
+   "codigo": "PRY-2026-005",
+   "avance_proyecto": 0
+  }
+ ],
+ "actividades_vencidas": [
+  {
+   "id": "act-5",
+   "avance": 70,
+   "dias_de_atraso": 20
+  },
+  {
+   "id": "act-9",
+   "avance": 90,
+   "dias_de_atraso": 20
+  },
+  {
+   "id": "act-6",
+   "avance": 40,
+   "dias_de_atraso": 10
+  }
+ ],
+ "resumen_presupuesto": [
+  {
+   "codigo": "PRY-2026-001",
+   "asignado": 2400000,
+   "programado": 2400000,
+   "ejecutado": 1350000,
+   "saldo": 1050000,
+   "porcentaje_ejecucion": 56
+  },
+  {
+   "codigo": "PRY-2026-002",
+   "asignado": 480000,
+   "programado": 480000,
+   "ejecutado": 490000,
+   "saldo": -10000,
+   "porcentaje_ejecucion": 102
+  },
+  {
+   "codigo": "PRY-2026-003",
+   "asignado": 1850000,
+   "programado": 1850000,
+   "ejecutado": 1838000,
+   "saldo": 12000,
+   "porcentaje_ejecucion": 99
+  },
+  {
+   "codigo": "PRY-2026-004",
+   "asignado": 1200000,
+   "programado": 1200000,
+   "ejecutado": 510000,
+   "saldo": 690000,
+   "porcentaje_ejecucion": 43
+  },
+  {
+   "codigo": "PRY-2026-005",
+   "asignado": 750000,
+   "programado": 750000,
+   "ejecutado": 0,
+   "saldo": 750000,
+   "porcentaje_ejecucion": 0
+  }
+ ],
+ "proyectos_que_exceden": [
+  "PRY-2026-002"
+ ],
+ "cumplimiento_metas": [
+  {
+   "codigo": "PRY-2026-001",
+   "cumplimiento_metas": 59
+  },
+  {
+   "codigo": "PRY-2026-002",
+   "cumplimiento_metas": 47
+  },
+  {
+   "codigo": "PRY-2026-003",
+   "cumplimiento_metas": 100
+  },
+  {
+   "codigo": "PRY-2026-004",
+   "cumplimiento_metas": 38
+  },
+  {
+   "codigo": "PRY-2026-005",
+   "cumplimiento_metas": 0
+  }
+ ],
+ "restricciones": {
+  "codigo_duplicado": {
+   "codigo": "ER_DUP_ENTRY",
+   "errno": 1062
+  },
+  "responsable_inexistente": {
+   "codigo": "ER_NO_REFERENCED_ROW_2",
+   "errno": 1452
+  },
+  "fechas_invertidas": {
+   "codigo": "ER_CHECK_CONSTRAINT_VIOLATED",
+   "errno": 3819
+  },
+  "presupuesto_cero": {
+   "codigo": "ER_CHECK_CONSTRAINT_VIOLATED",
+   "errno": 3819
+  },
+  "avance_fuera_de_rango": {
+   "codigo": "ER_CHECK_CONSTRAINT_VIOLATED",
+   "errno": 3819
+  },
+  "eliminar_responsable_asignado": {
+   "codigo": "ER_ROW_IS_REFERENCED_2",
+   "errno": 1451
+  }
+ },
+ "cascada_pro_1": {
+  "actividades": 0,
+  "partidas": 0,
+  "evidencias": 0,
+  "historial": 0
+ }
+}

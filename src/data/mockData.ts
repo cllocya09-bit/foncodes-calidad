@@ -13,6 +13,9 @@ export const OFFICIAL_STATS = {
 export const MOCK_PROJECTS: ProjectIntervention[] = [
   {
     id: 'proj-01',
+    image: '/obras/proj-01.webp',
+    imageAlt: 'Ilustración referencial del paisaje de Cusco con andenes y cultivos al pie de los cerros',
+    imageReferential: true,
     code: 'CUI-249102',
     name: 'Desarrollo de Capacidades Productivas y Emprendimientos Rurales en Ccatcca',
     program: 'haku_winay',
@@ -39,6 +42,9 @@ export const MOCK_PROJECTS: ProjectIntervention[] = [
   },
   {
     id: 'proj-02',
+    image: '/obras/proj-02.webp',
+    imageAlt: 'Ilustración referencial del paisaje de Puno con un tanque de agua y tubería junto a las casas',
+    imageReferential: true,
     code: 'CUI-250811',
     name: 'Reposición y Mantenimiento de Sistema de Agua Clorada en Chucuito',
     program: 'agua_mas',
@@ -64,6 +70,10 @@ export const MOCK_PROJECTS: ProjectIntervention[] = [
   },
   {
     id: 'proj-03',
+    image: '/obras/proj-03.webp',
+    imageAlt: 'Ilustración referencial del paisaje de Huancavelica con viviendas térmicas con humo de cocina y nieve',
+    imageBefore: '/obras/proj-03-antes.webp',
+    imageReferential: true,
     code: 'CUI-241590',
     name: 'Acondicionamiento Térmico de Viviendas Rurales frente a Heladas en Yauli',
     program: 'mi_abrigo',
@@ -89,6 +99,9 @@ export const MOCK_PROJECTS: ProjectIntervention[] = [
   },
   {
     id: 'proj-04',
+    image: '/obras/proj-04.webp',
+    imageAlt: 'Ilustración referencial del paisaje de Loreto con un río, palmeras y viviendas ribereñas',
+    imageReferential: true,
     code: 'CUI-252199',
     name: 'Noa Jayatai: Inclusión Productiva de Familias Ribereñas en Nauta',
     program: 'haku_winay',
@@ -114,6 +127,9 @@ export const MOCK_PROJECTS: ProjectIntervention[] = [
   },
   {
     id: 'proj-05',
+    image: '/obras/proj-05.webp',
+    imageAlt: 'Ilustración referencial del paisaje de Lima con un taller textil y carretes de hilo de colores',
+    imageReferential: true,
     code: 'CUI-239410',
     name: 'Adquisición de Bienes Manufacturados para la Policía Nacional del Perú',
     program: 'compras_myperu',
@@ -138,6 +154,9 @@ export const MOCK_PROJECTS: ProjectIntervention[] = [
   },
   {
     id: 'proj-06',
+    image: '/obras/proj-06.webp',
+    imageAlt: 'Ilustración referencial del paisaje de Cajamarca con andenes verdes y casas rurales',
+    imageReferential: true,
     code: 'CUI-248760',
     name: 'Fortalecimiento de la Seguridad Alimentaria y Riego en Chota',
     program: 'haku_winay',
@@ -162,6 +181,10 @@ export const MOCK_PROJECTS: ProjectIntervention[] = [
   },
   {
     id: 'proj-07',
+    image: '/obras/proj-07.webp',
+    imageAlt: 'Ilustración referencial del paisaje de Ayacucho con un tanque de agua y casas del pueblo',
+    imageBefore: '/obras/proj-07-antes.webp',
+    imageReferential: true,
     code: 'CUI-244118',
     name: 'Sistemas de Agua Potable y Cloración en Vilcashuamán',
     program: 'agua_mas',

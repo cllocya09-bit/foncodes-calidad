@@ -12,7 +12,7 @@
 | Datos de prueba | Datos demo con fecha fija (22/10/2026) en las pruebas; datos locales nuevos en cada navegador de prueba |
 | Navegador | Microsoft Edge 157 (Playwright, Selenium y Cucumber) |
 | Java | JDK 24 (compilación para Java 21) con Maven 3.9.9 |
-| Base MySQL | **No disponible** para las pruebas (faltan credenciales); el repositorio en memoria cumple el mismo contrato |
+| Base MySQL | MySQL 8.4 en Docker (`docker compose`), con las pruebas de integración y de contrato ejecutadas contra ella; el repositorio en memoria cumple el mismo contrato |
 
 ### 1.2 Cómo se ejecutó
 
@@ -45,7 +45,7 @@ Aprobado · Fallido · Bloqueado · No ejecutado. (Bloqueado: 0 casos.)
 | Casos bloqueados | 0 |
 | Casos no ejecutados | {{N_NO_EJECUTADOS}} |
 | **Porcentaje de ejecución** | **{{PCT_EJECUCION}} %** |
-| Pruebas automatizadas ejecutadas | {{N_PRUEBAS_AUTO}} (más {{N_PRUEBAS_OMITIDAS}} omitidas por requerir MySQL real) |
+| Pruebas automatizadas ejecutadas | {{N_PRUEBAS_AUTO}} ({{N_PRUEBAS_OMITIDAS}} omitidas; las de MySQL real se ejecutaron en Docker) |
 | Defectos registrados | {{N_DEFECTOS}} (todos corregidos) |
 
 {{METRICAS}}
@@ -74,7 +74,7 @@ Los {{N_DEFECTOS}} defectos fueron **encontrados y corregidos durante el desarro
 
 | Situación | Cómo se trató |
 |---|---|
-| Una prueba falló por un error del producto | Se registró como defecto (DEF-02 a DEF-12, DEF-14 y DEF-15) |
+| Una prueba falló por un error del producto | Se registró como defecto (DEF-02 a DEF-12 y DEF-14 a DEF-20) |
 | Una prueba falló por un error de la propia prueba | Se registró como "Defecto de prueba" (DEF-13) |
 | Una prueba **no se pudo ejecutar** (falta MySQL) | **No** es un defecto: figura como "No ejecutado" y como riesgo R-01 |
 | Un comportamiento intencional (por ejemplo, el modo local sin API) | No es defecto; está documentado |
@@ -99,7 +99,7 @@ El reporte está exportado en [`casos-de-prueba.xlsx`](casos-de-prueba.xlsx) (ho
 ## 7. Análisis de resultados
 
 - Se ejecutaron {{N_EJECUTADOS}} de {{N_CASOS}} casos ({{PCT_EJECUCION}} %), y todos los ejecutados aprobaron.
-- Los {{N_NO_EJECUTADOS}} casos sin ejecutar tienen causa conocida: dependen de MySQL real (CP-044) o son revisiones manuales (CP-054).
+- El caso sin ejecutar tiene causa conocida: es una revisión manual con lector de pantalla (CP-054).
 - Los defectos más graves (DEF-01, DEF-03, DEF-05, DEF-14) se encontraron por **revisión de código y por herramientas** (ESLint, Lighthouse), no por fallos visibles al usuario. En cambio DEF-15 (cifras negativas en la portada) era un defecto **visible** que ninguna prueba automática detectaba: se halló al **revisar las capturas de evidencia** de la Práctica 6. Mirar los resultados, y no solo leer "aprobado", es parte de la inspección.
 - El defecto DEF-13 (prueba que dependía de la fecha) se detectó al **repetir la ejecución en otra fecha**: conviene volver a ejecutar la suite periódicamente.
 - Una prueba que "pasa" no equivale a "sin defectos": las pruebas verifican las reglas que se pensaron; no hay garantía sobre lo que no se probó (ver riesgos).
