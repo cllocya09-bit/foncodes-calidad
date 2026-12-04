@@ -1,6 +1,6 @@
 // Modo sin conexión: guarda lo que ya se vio para poder abrirlo sin internet.
 // Los archivos de la aplicación van primero a la copia guardada; la lista de obras va primero a la red.
-const VERSION = 'foncodes-v1';
+const VERSION = 'foncodes-v2';
 // La raíz es la del alcance del service worker: '/' normalmente, '/foncodes-calidad/' en GitHub Pages.
 const RAIZ = self.registration.scope;
 const BASE = [RAIZ, RAIZ + 'favicon.svg', RAIZ + 'manifest.webmanifest'];
@@ -31,9 +31,10 @@ self.addEventListener('fetch', (e) => {
     e.respondWith(fetch(req).then(guardar).catch(() => caches.match(req)));
     return;
   }
-  // La página principal va primero a la red, para que una versión nueva se vea en cuanto haya conexión.
-  if (req.mode === 'navigate') {
-    e.respondWith(fetch(req).then(guardar).catch(() => caches.match(req).then((hit) => hit || caches.match(RAIZ))));
+  // Solo los archivos con huella en el nombre (/assets/...) son inmutables y van primero a la copia guardada.
+  // La página principal, las imágenes y lo demás van primero a la red, para que un cambio se vea en cuanto haya conexión.
+  if (req.mode === 'navigate' || !url.pathname.includes('/assets/')) {
+    e.respondWith(fetch(req, { cache: 'no-cache' }).then(guardar).catch(() => caches.match(req).then((hit) => hit || (req.mode === 'navigate' ? caches.match(RAIZ) : undefined))));
     return;
   }
   e.respondWith(caches.match(req).then((hit) => hit || fetch(req).then(guardar).catch(() => undefined)));
