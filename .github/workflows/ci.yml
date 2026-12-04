@@ -8,6 +8,22 @@ on:
 jobs:
   calidad:
     runs-on: ubuntu-latest
+    # MySQL real para las pruebas de integración y de contrato (sin él la cobertura queda bajo el mínimo)
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ROOT_PASSWORD: clave-solo-para-ci
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -uroot -pclave-solo-para-ci"
+          --health-interval=5s --health-timeout=5s --health-retries=20
+    env:
+      TEST_DB_USER: root
+      TEST_DB_PASSWORD: clave-solo-para-ci
+      TEST_DB_HOST: 127.0.0.1
+      TEST_DB_PORT: 3306
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -17,7 +33,8 @@ jobs:
       - run: npm ci --legacy-peer-deps
       - run: npm run lint
       - run: npm run typecheck
-      - run: npm run coverage
+      # En serie: las suites de MySQL comparten la misma base de pruebas
+      - run: npm run coverage -- --no-file-parallelism
       - run: npx playwright install --with-deps chromium
       - run: npm run e2e
       - run: npm run bdd
