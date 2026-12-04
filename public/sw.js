@@ -1,7 +1,9 @@
 // Modo sin conexión: guarda lo que ya se vio para poder abrirlo sin internet.
 // Los archivos de la aplicación van primero a la copia guardada; la lista de obras va primero a la red.
 const VERSION = 'foncodes-v1';
-const BASE = ['/', '/favicon.svg', '/manifest.webmanifest'];
+// La raíz es la del alcance del service worker: '/' normalmente, '/foncodes-calidad/' en GitHub Pages.
+const RAIZ = self.registration.scope;
+const BASE = [RAIZ, RAIZ + 'favicon.svg', RAIZ + 'manifest.webmanifest'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(VERSION).then((c) => c.addAll(BASE)).then(() => self.skipWaiting()));
@@ -31,7 +33,7 @@ self.addEventListener('fetch', (e) => {
   }
   // La página principal va primero a la red, para que una versión nueva se vea en cuanto haya conexión.
   if (req.mode === 'navigate') {
-    e.respondWith(fetch(req).then(guardar).catch(() => caches.match(req).then((hit) => hit || caches.match('/'))));
+    e.respondWith(fetch(req).then(guardar).catch(() => caches.match(req).then((hit) => hit || caches.match(RAIZ))));
     return;
   }
   e.respondWith(caches.match(req).then((hit) => hit || fetch(req).then(guardar).catch(() => undefined)));

@@ -41,6 +41,6 @@ createRoot(document.getElementById('root')!).render(
 // Modo sin conexión: solo en la versión publicada (en desarrollo estorbaría al recargar).
 if (import.meta.env.PROD && 'serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('/sw.js').catch(() => { /* sin modo sin conexión; la página funciona igual */ });
+    navigator.serviceWorker.register(`${import.meta.env.BASE_URL}sw.js`).catch(() => { /* sin modo sin conexión; la página funciona igual */ });
   });
 }

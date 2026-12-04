@@ -2,13 +2,13 @@
   "name": "FONCODES - Obras y programas sociales",
   "short_name": "FONCODES",
   "description": "Portal de obras y programas del Fondo de Cooperación para el Desarrollo Social. Proyecto académico.",
-  "start_url": "/",
-  "scope": "/",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#f7f4ef",
   "theme_color": "#9e1b1f",
   "lang": "es",
   "icons": [
-    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
   ]
 }

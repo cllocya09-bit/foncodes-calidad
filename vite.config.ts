@@ -3,6 +3,8 @@ import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
+  // GitHub Pages publica en /<repositorio>/: el flujo de publicación pasa VITE_BASE. En local y en Docker es '/'.
+  base: process.env.VITE_BASE ?? '/',
   plugins: [react(), tailwindcss()],
   // En desarrollo, /api se reenvía a la API (npm run api). El servidor de vista previa no la reenvía,
   // así las pruebas E2E y BDD usan el modo local y nunca modifican tu base de datos.
