@@ -17,7 +17,7 @@ export const MOCK_PROJECTS: ProjectIntervention[] = [
   {
     id: 'proj-01',
     image: `${RUTA}obras/proj-01.webp`,
-    imageAlt: 'Ilustración referencial del paisaje de Cusco con andenes y cultivos al pie de los cerros',
+    imageAlt: 'Imagen referencial generada con IA: campesinos cultivando biohuertos con riego por aspersión en los Andes del Cusco',
     imageReferential: true,
     code: 'CUI-249102',
     name: 'Desarrollo de Capacidades Productivas y Emprendimientos Rurales en Ccatcca',
@@ -46,7 +46,7 @@ export const MOCK_PROJECTS: ProjectIntervention[] = [
   {
     id: 'proj-02',
     image: `${RUTA}obras/proj-02.webp`,
-    imageAlt: 'Ilustración referencial del paisaje de Puno con un tanque de agua y tubería junto a las casas',
+    imageAlt: 'Imagen referencial generada con IA: un poblador junto a un tanque de agua con cloración y tuberías a orillas del lago Titicaca, en Puno',
     imageReferential: true,
     code: 'CUI-250811',
     name: 'Reposición y Mantenimiento de Sistema de Agua Clorada en Chucuito',
@@ -74,7 +74,7 @@ export const MOCK_PROJECTS: ProjectIntervention[] = [
   {
     id: 'proj-03',
     image: `${RUTA}obras/proj-03.webp`,
-    imageAlt: 'Ilustración referencial del paisaje de Huancavelica con viviendas térmicas con humo de cocina y nieve',
+    imageAlt: 'Imagen referencial generada con IA: una familia andina frente a su vivienda térmica con ventanal, con cordillera nevada al fondo, en Huancavelica',
     imageBefore: `${RUTA}obras/proj-03-antes.webp`,
     imageReferential: true,
     code: 'CUI-241590',
@@ -103,7 +103,7 @@ export const MOCK_PROJECTS: ProjectIntervention[] = [
   {
     id: 'proj-04',
     image: `${RUTA}obras/proj-04.webp`,
-    imageAlt: 'Ilustración referencial del paisaje de Loreto con un río, palmeras y viviendas ribereñas',
+    imageAlt: 'Imagen referencial generada con IA: pobladores cosechando gamitana en una piscigranja junto a un río de Loreto',
     imageReferential: true,
     code: 'CUI-252199',
     name: 'Noa Jayatai: Inclusión Productiva de Familias Ribereñas en Nauta',
@@ -131,7 +131,7 @@ export const MOCK_PROJECTS: ProjectIntervention[] = [
   {
     id: 'proj-05',
     image: `${RUTA}obras/proj-05.webp`,
-    imageAlt: 'Ilustración referencial del paisaje de Lima con un taller textil y carretes de hilo de colores',
+    imageAlt: 'Imagen referencial generada con IA: costureras en un taller textil de Lima confeccionando prendas de tela verde oliva',
     imageReferential: true,
     code: 'CUI-239410',
     name: 'Adquisición de Bienes Manufacturados para la Policía Nacional del Perú',
@@ -158,7 +158,7 @@ export const MOCK_PROJECTS: ProjectIntervention[] = [
   {
     id: 'proj-06',
     image: `${RUTA}obras/proj-06.webp`,
-    imageAlt: 'Ilustración referencial del paisaje de Cajamarca con andenes verdes y casas rurales',
+    imageAlt: 'Imagen referencial generada con IA: reservorio de geomembrana con pastos cultivados, ganado y agricultores en Cajamarca',
     imageReferential: true,
     code: 'CUI-248760',
     name: 'Fortalecimiento de la Seguridad Alimentaria y Riego en Chota',
@@ -185,7 +185,7 @@ export const MOCK_PROJECTS: ProjectIntervention[] = [
   {
     id: 'proj-07',
     image: `${RUTA}obras/proj-07.webp`,
-    imageAlt: 'Ilustración referencial del paisaje de Ayacucho con un tanque de agua y casas del pueblo',
+    imageAlt: 'Imagen referencial generada con IA: pobladores junto a un tanque de agua potable con grifo comunal en un pueblo de Ayacucho',
     imageBefore: `${RUTA}obras/proj-07-antes.webp`,
     imageReferential: true,
     code: 'CUI-244118',
